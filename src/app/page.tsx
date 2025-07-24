@@ -22,16 +22,15 @@ export default function Home() {
               </button>
             </div>
             
-            {/* Right Content - Placeholder */}
-            <div className="bg-white border-2 border-gray-300 rounded-lg h-80 flex items-center justify-center">
-              <div className="text-gray-400 text-center">
-                <div className="w-16 h-16 mx-auto mb-4 border-2 border-gray-300 rounded flex items-center justify-center">
-                  <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clipRule="evenodd" />
-                  </svg>
-                </div>
-                <p>Image placeholder</p>
-              </div>
+            {/* Right Content - Hero Image */}
+            <div className="relative h-80 rounded-lg overflow-hidden">
+              <Image
+                src="/hero-image.jpeg" 
+                alt="Tech solutions illustration"
+                fill
+                className="object-cover"
+                priority
+              />
             </div>
           </div>
         </div>
@@ -53,16 +52,14 @@ export default function Home() {
               </p>
             </div>
             
-            {/* Right Content - Placeholder */}
-            <div className="bg-gray-50 border-2 border-gray-300 rounded-lg h-64 flex items-center justify-center">
-              <div className="text-gray-400 text-center">
-                <div className="w-16 h-16 mx-auto mb-4 border-2 border-gray-300 rounded flex items-center justify-center">
-                  <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clipRule="evenodd" />
-                  </svg>
-                </div>
-                <p>Content placeholder</p>
-              </div>
+            {/* Right Content - About Image */}
+            <div className="relative h-64 rounded-lg overflow-hidden">
+              <Image
+                src="/about-image.jpg" 
+                alt="About our company"
+                fill
+                className="object-cover"
+              />
             </div>
           </div>
         </div>
