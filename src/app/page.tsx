@@ -25,7 +25,7 @@ export default function Home() {
             {/* Right Content - Hero Image */}
             <div className="relative h-80 rounded-lg overflow-hidden">
               <Image
-                src="/hero-image.jpeg" 
+                src="/hero_image_placeholder.jpeg" 
                 alt="Tech solutions illustration"
                 fill
                 className="object-cover"
@@ -55,7 +55,7 @@ export default function Home() {
             {/* Right Content - About Image */}
             <div className="relative h-64 rounded-lg overflow-hidden">
               <Image
-                src="/about-image.jpg" 
+                src="/about_image_placeholder.jpg" 
                 alt="About our company"
                 fill
                 className="object-cover"
