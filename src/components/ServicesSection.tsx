@@ -2,11 +2,8 @@ export default function ServicesSection() {
   return (
     <section className="bg-gradient-to-b from-gray-50 to-white py-20 px-8 lg:px-16">
       <div className="max-w-7xl mx-auto">
-        {/* Enhanced Section Header */}
+        {/*Section Header */}
         <div className="text-center mb-20">
-          {/* <div className="inline-block px-4 py-2 bg-green-100 text-green-700 rounded-full text-sm font-medium mb-6">
-            Our Expertise
-          </div> */}
           <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
             Specialized Services
           </h2>

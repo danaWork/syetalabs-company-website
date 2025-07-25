@@ -2,7 +2,7 @@ export default function GoalsSection() {
   return (
     <section className="bg-gray-100 py-20 px-8 lg:px-16">
       <div className="max-w-7xl mx-auto">
-        {/* Enhanced Section Header */}
+        {/*Section Header */}
         <div className="text-center mb-20">
           <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
             Our Goals
