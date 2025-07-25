@@ -12,12 +12,12 @@ export default function GoalsSection() {
           </p>
         </div>
 
-        {/* Goals Grid with Connection Line */}
+        {/* Goals Grid */}
         <div className="relative">
-          {/* Connection Line - Hidden on mobile, visible on large screens */}
+          {/* Connection Line*/}
           <div className="hidden lg:block absolute top-10 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-green-400 to-transparent z-0"></div>
-          
-          {/* Better Mobile Layout Grid */}
+
+          {/* Layout Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 lg:gap-8 relative z-10">
             
             {/* Goal 1 */}
