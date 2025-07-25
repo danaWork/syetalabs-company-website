@@ -18,12 +18,14 @@ export default function AboutSection() {
           </div>
           
           {/* About Image */}
-          <div className="relative h-64 rounded-lg overflow-hidden">
+          <div className="flex justify-center lg:justify-end">
             <Image
-              src="/about_image_placeholder.jpg" 
+              src="/about_image_temp.jpg" 
               alt="About our company"
-              fill
-              className="object-cover"
+              width={450}
+              height={320}
+              className="object-cover rounded-lg"
+              quality={90}
             />
           </div>
         </div>
