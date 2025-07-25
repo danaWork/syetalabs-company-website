@@ -17,7 +17,7 @@ export default function AboutSection() {
             </p>
           </div>
           
-          {/* Right Content - About Image */}
+          {/* About Image */}
           <div className="relative h-64 rounded-lg overflow-hidden">
             <Image
               src="/about_image_placeholder.jpg" 

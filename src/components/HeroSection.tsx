@@ -2,8 +2,20 @@ import Image from "next/image";
 
 export default function HeroSection() {
   return (
-    <section className="bg-gray-100 py-16 px-8 lg:px-16">
-      <div className="max-w-7xl mx-auto">
+    <section className="relative bg-gray-100 py-16 px-8 lg:px-16 overflow-hidden">
+      {/* Background Image */}
+      <div className="absolute inset-0 z-0">
+        <Image
+          src="/hero_section.png"
+          alt="Hero background"
+          fill
+          className="object-cover"
+          priority
+          quality={90}
+        />
+      </div>
+      
+      <div className="max-w-7xl mx-auto relative z-20">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Left Content */}
           <div className="space-y-6">
@@ -19,15 +31,17 @@ export default function HeroSection() {
               Contact us
             </button>
           </div>
-          
-          {/* Right Content - Hero Image */}
+
+          {/* Hero Image */}
           <div className="relative h-80 rounded-lg overflow-hidden">
             <Image
               src="/hero_image_placeholder.jpeg" 
               alt="Tech solutions illustration"
-              fill
-              className="object-cover"
+              width={640}
+              height={320}
+              className="object-cover w-full h-full"
               priority
+              quality={90}
             />
           </div>
         </div>
