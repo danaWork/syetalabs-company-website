@@ -33,13 +33,13 @@ export default function HeroSection() {
           </div>
 
           {/* Hero Image */}
-          <div className="relative h-80 rounded-lg overflow-hidden">
+          <div className="relative h-80 rounded-lg overflow-hidden flex items-center justify-center">
             <Image
-              src="/hero_image_placeholder.jpeg" 
+              src="/company-logo.png" 
               alt="Tech solutions illustration"
-              width={640}
-              height={320}
-              className="object-cover w-full h-full"
+              width={400}
+              height={400}
+              className="object-contain w-auto h-auto max-w-full max-h-full"
               priority
               quality={90}
             />
