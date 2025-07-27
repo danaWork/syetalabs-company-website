@@ -1,7 +1,20 @@
+import Image from "next/image";
+
 export default function VisionMissionSection() {
   return (
-    <section className="bg-white py-16 px-8 lg:px-16">
-      <div className="max-w-6xl mx-auto">
+    <section className="bg-gray-100 py-16 px-8 lg:px-16 relative overflow-hidden">
+      {/* Full section background pattern */}
+      <div className="absolute inset-0 opacity-30 transform rotate-[-3deg] scale-110">
+        <Image
+          src="/background-pattern-2.png"
+          alt="Background pattern"
+          fill
+          className="object-cover"
+          quality={75}
+          priority={false}
+        />
+      </div>
+      <div className="max-w-6xl mx-auto relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Vision */}
           <div className="text-center space-y-6">

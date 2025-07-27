@@ -98,8 +98,19 @@ export default function TeamSection() {
   };
 
   return (
-    <section className="py-16 bg-gray-50">
-      <div className="container mx-auto px-4">
+    <section className="py-16 bg-gray-100 relative overflow-hidden">
+      {/*Background pattern */}
+      <div className="absolute inset-0 opacity-30 transform rotate-[-3deg] scale-110">
+        <Image
+          src="/background-pattern-2.png"
+          alt="Background pattern"
+          fill
+          className="object-cover"
+          quality={75}
+          priority={false}
+        />
+      </div>
+      <div className="container mx-auto px-4 relative z-10">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
             Meet Our Team

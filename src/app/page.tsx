@@ -8,8 +8,8 @@ export default function Home() {
     <div className="font-sans">
       <HeroSection />
       <AboutSection />
-      <ServicesSection />
       <GoalsSection />
+      <ServicesSection />
     </div>
   );
 }
