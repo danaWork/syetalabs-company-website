@@ -17,12 +17,12 @@ export default function AboutSectionAboutPage() {
               laboris nisi ut aliquip ex ea commodo consequat.
             </p>
 
-            {/*Temporary link for testing*/}
+            {/* Temporary link for testing
             <div className="flex flex-col gap-2 justify-center lg:justify-start">
               <Link href="/" className="text-blue-600 underline hover:text-blue-800">
                 Home (temp-link)
               </Link>
-            </div>
+            </div> */}
             
           </div>
           
