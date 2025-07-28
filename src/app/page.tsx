@@ -7,7 +7,7 @@ import HomeHeader from '@/components/dashboard/home/HomeHeader';
 export default function Home() {
   return (
     <div className="font-sans">
-      <HomeHeader />
+      {/* <HomeHeader /> */}
       <HeroSection />
       <AboutSection />
       <GoalsSection />
