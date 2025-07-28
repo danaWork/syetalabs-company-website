@@ -44,9 +44,9 @@ const Topbar = () => {
                   className="absolute top-full left-0 mt-2 w-44 bg-[#00252D] text-white shadow-lg rounded-md z-50"
                   onMouseLeave={() => setShowServices(false)}
                 >
-                  <Link href="/services/web" className="block px-4 py-2 hover:bg-gray-100">Web</Link>
-                  <Link href="/services/mobile" className="block px-4 py-2 hover:bg-gray-100">Mobile</Link>
-                  <Link href="/services/cloud" className="block px-4 py-2 hover:bg-gray-100">Cloud</Link>
+                  <Link href="/web-service-page" className="block px-4 py-2 hover:bg-gray-100 hover:text-[#00993E]">Web</Link>
+                  <Link href="/services/mobile" className="block px-4 py-2 hover:bg-gray-100 hover:text-[#00993E]">Mobile</Link>
+                  <Link href="/services/cloud" className="block px-4 py-2 hover:bg-gray-100 hover:text-[#00993E]">Cloud</Link>
                 </div>
               )}
             </div>
