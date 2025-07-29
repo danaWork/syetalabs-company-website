@@ -15,8 +15,14 @@ export default function CaseStudiesSection() {
           {/* Project 1 */}
           <div className="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-md transition-shadow duration-300">
             {/* Placeholder Image */}
-            <div className="w-full h-40 bg-gray-100 rounded-lg flex items-center justify-center mb-6">
-              <div className="text-6xl text-gray-300">1</div>
+            <div className="w-full h-40 bg-gray-100 rounded-lg flex items-center justify-center mb-6 overflow-hidden">
+              <img
+                src="/about_Image_temp.jpg"
+                alt="Case Study 1"
+                width={400}
+                height={160}
+                className="object-cover w-full h-full"
+              />
             </div>
             
             <div className="mb-4">
@@ -33,8 +39,14 @@ export default function CaseStudiesSection() {
           {/* Project 2 */}
           <div className="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-md transition-shadow duration-300">
             {/* Placeholder Image */}
-            <div className="w-full h-40 bg-gray-100 rounded-lg flex items-center justify-center mb-6">
-              <div className="text-6xl text-gray-300">2</div>
+            <div className="w-full h-40 bg-gray-100 rounded-lg flex items-center justify-center mb-6 overflow-hidden">
+              <img
+                src="/about_Image_temp.jpg"
+                alt="Case Study 2"
+                width={400}
+                height={160}
+                className="object-cover w-full h-full"
+              />
             </div>
             
             <div className="mb-4">
@@ -51,8 +63,14 @@ export default function CaseStudiesSection() {
           {/* Project 3 */}
           <div className="bg-white border border-gray-200 rounded-lg p-6 hover:shadow-md transition-shadow duration-300">
             {/* Placeholder Image */}
-            <div className="w-full h-40 bg-gray-100 rounded-lg flex items-center justify-center mb-6">
-              <div className="text-6xl text-gray-300">3</div>
+            <div className="w-full h-40 bg-gray-100 rounded-lg flex items-center justify-center mb-6 overflow-hidden">
+              <img
+                src="/about_Image_temp.jpg"
+                alt="Case Study 3"
+                width={400}
+                height={160}
+                className="object-cover w-full h-full"
+              />
             </div>
             
             <div className="mb-4">
