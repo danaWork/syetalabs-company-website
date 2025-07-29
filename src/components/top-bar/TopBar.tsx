@@ -32,7 +32,7 @@ const Topbar = () => {
             <div className="relative">
               <button
                 onClick={() => setShowServices(prev => !prev)}
-                className={`flex items-center gap-1 focus:outline-none ${pathname.startsWith('/services') ? 'text-[#00993E]' : 'hover:text-[#00993E]'}`}
+                className={`flex items-center gap-1 focus:outline-none ${pathname.includes('-service-page') ? 'text-[#00993E]' : 'hover:text-[#00993E]'}`}
                 aria-haspopup="true"
                 aria-expanded={showServices}
               >
@@ -45,8 +45,8 @@ const Topbar = () => {
                   onMouseLeave={() => setShowServices(false)}
                 >
                   <Link href="/web-service-page" className="block px-4 py-2 hover:bg-gray-100 hover:text-[#00993E]">Web</Link>
-                  <Link href="/services/mobile" className="block px-4 py-2 hover:bg-gray-100 hover:text-[#00993E]">Mobile</Link>
-                  <Link href="/services/cloud" className="block px-4 py-2 hover:bg-gray-100 hover:text-[#00993E]">Cloud</Link>
+                  <Link href="/mobile-service-page" className="block px-4 py-2 hover:bg-gray-100 hover:text-[#00993E]">Mobile</Link>
+                  <Link href="/cloud-service-page" className="block px-4 py-2 hover:bg-gray-100 hover:text-[#00993E]">Cloud</Link>
                 </div>
               )}
             </div>
