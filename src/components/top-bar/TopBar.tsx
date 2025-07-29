@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { FaChevronDown } from 'react-icons/fa';
-import CompanyLogo from '../../../public/assets/companyLogo.png';
+import CompanyLogo from '../../../public/company-logo.png';
 import Image from 'next/image';
 
 const Topbar = () => {
