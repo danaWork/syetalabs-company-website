@@ -1,10 +1,43 @@
 'use client'
 
-import React from 'react'
+import React, { useState } from 'react'
 import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt } from 'react-icons/fa'
 import { FaFacebookF, FaTwitter, FaInstagram, FaYoutube } from 'react-icons/fa6'
 
 const ContactUs = () => {
+
+  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+
+      const result = await res.json();
+      console.log('API response:', result); // 👈 Add this line
+
+      if (res.ok) {
+        alert('Message sent successfully!');
+        setFormData({ name: '', email: '', message: '' });
+      } else {
+        alert(`Something went wrong: ${result.error || 'Unknown error'}`);
+      }
+    } catch (err) {
+      console.error('Fetch error:', err);
+      alert('Error sending message.');
+    }
+  };
+
+  
   return (
     <section className="bg-white py-16 px-4 lg:px-16 flex justify-center">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-6xl w-full">
@@ -14,39 +47,38 @@ const ContactUs = () => {
             Contact <span className="text-[#00993E]">us</span>
           </h2>
 
-          <form className="space-y-6">
-            <div>
-              <input
-                type="text"
-                placeholder="Name"
-                className="w-full bg-transparent border-b border-white focus:outline-none py-2"
-              />
-            </div>
-            <div>
-              <input
-                type="email"
-                placeholder="Email"
-                className="w-full bg-transparent border-b border-white focus:outline-none py-2"
-              />
-            </div>
-            <div>
-              <textarea
-                placeholder="Message"
-                rows={4}
-                className="w-full bg-transparent border-b border-white focus:outline-none py-2 resize-none"
-              />
-            </div>
-            <div className="flex items-center space-x-2 text-sm text-gray-300">
-              <input type="checkbox" id="newsletter" />
-              <label htmlFor="newsletter">I would like to receive the newsletter.</label>
-            </div>
-            <button
-              type="submit"
-              className="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-lg font-medium transition-colors duration-200"
-            >
-              Submit
-            </button>
-          </form>
+        <form className="space-y-6" onSubmit={handleSubmit}>
+          <input
+            name="name"
+            type="text"
+            placeholder="Name"
+            value={formData.name}
+            onChange={handleChange}
+            className="w-full bg-transparent border-b border-white focus:outline-none py-2"
+          />
+          <input
+            name="email"
+            type="email"
+            placeholder="Email"
+            value={formData.email}
+            onChange={handleChange}
+            className="w-full bg-transparent border-b border-white focus:outline-none py-2"
+          />
+          <textarea
+            name="message"
+            placeholder="Message"
+            rows={4}
+            value={formData.message}
+            onChange={handleChange}
+            className="w-full bg-transparent border-b border-white focus:outline-none py-2 resize-none"
+          />
+          <button
+            type="submit"
+            className="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-lg font-medium transition-colors duration-200"
+          >
+            Submit
+          </button>
+        </form>
         </div>
 
         {/* Right - Map & Info */}
