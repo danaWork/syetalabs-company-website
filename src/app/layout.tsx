@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   title: "Seyta Labs",
   description: "Transform your business with AI-powered blockchain solutions. Web & mobile development, digital solutions, and tech consulting.",
   icons: {
-    icon: "/assets/company_logo-hero_section.png",
+    icon: "/assets/website-title.PNG",
   },
 };
 
