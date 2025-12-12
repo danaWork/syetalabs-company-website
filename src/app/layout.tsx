@@ -15,10 +15,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Seyta Labs",
+  title: "Syeta Labs",
   description: "Transform your business with AI-powered blockchain solutions. Web & mobile development, digital solutions, and tech consulting.",
   icons: {
-    icon: "/assets/website-title.PNG",
+    icon: "/assets/website-title.ico",
   },
 };
 

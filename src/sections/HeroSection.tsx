@@ -1,14 +1,37 @@
+'use client';
+
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Button from '@/components/Button';
 
 export default function HeroSection() {
+  const phrases = [
+    'AI POWERED',
+    'BLOCK CHAIN BASED',
+    'WORKERS COOPERATIVE'
+  ];
+  
+  const [currentPhraseIndex, setCurrentPhraseIndex] = useState(0);
+  const [isTransitioning, setIsTransitioning] = useState(false);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setIsTransitioning(true);
+      setTimeout(() => {
+        setCurrentPhraseIndex((prev) => (prev + 1) % phrases.length);
+        setIsTransitioning(false);
+      }, 500);
+    }, 3000);
+
+    return () => clearInterval(interval);
+  }, []);
   return (
-    <section className="py-20" style={{ backgroundColor: '#F5FFFA' }}>
+    <section className="py-20" style={{ backgroundColor: '#e8fdf3ff' }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:grid md:grid-cols-2 gap-12 items-center">
           {/* Right Image - Appears first on mobile */}
           <div className="flex justify-center md:col-span-1 md:order-last">
-            <div className="drop-shadow-2xl animate-float" style={{ 
+            <div className="drop-shadow-2xl" style={{ 
               filter: 'drop-shadow(0 20px 40px rgba(0, 0, 0, 0.25))'
             }}>
               <Image
@@ -23,15 +46,22 @@ export default function HeroSection() {
 
           {/* Left Content */}
           <div className="md:order-first">
-            <h1 className="text-4xl md:text-5xl font-bold mb-12" 
-                          style={{ 
-                            background: 'linear-gradient(to right, #000000 20%, #05CC42 80%)',
-                            WebkitBackgroundClip: 'text',
-                            WebkitTextFillColor: 'transparent',
-                            backgroundClip: 'text'
-                          }}>
-              AI POWERED BLOCK CHAIN BASED WORKERS COOPERATIVE
-            </h1>
+            <div className="mb-12 overflow-hidden" style={{ height: '80px' }}>
+              <h1 
+                className="text-4xl md:text-5xl font-bold" 
+                style={{
+                  transform: isTransitioning ? 'translateY(-20px)' : 'translateY(0)',
+                  opacity: isTransitioning ? 0 : 1,
+                  transition: 'all 0.5s ease-in-out',
+                  background: 'linear-gradient(to right, #000000 20%, #05CC42 80%)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  backgroundClip: 'text',
+                }}
+              >
+                {phrases[currentPhraseIndex]}
+              </h1>
+            </div>
 
             {/* <p className="text-gray-600 mb-8 text-lg">
               Transform your business with cutting-edge blockchain technology and AI-powered solutions.

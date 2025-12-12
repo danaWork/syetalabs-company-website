@@ -3,68 +3,77 @@ import Link from 'next/link';
 
 export default function Footer() {
   return (
-    <footer className="bg-gray-900 text-white">
+    <footer className="text-white" style={{ backgroundColor: '#012A38' }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           {/* Brand */}
           <div>
             <div className="flex items-center gap-2 mb-4">
               <Image
-                src="/assets/company_logo-hero_section.svg"
-                alt="Seyta Labs"
-                width={40}
-                height={40}
+                src="/assets/SyetaLogo-Alternative.png"
+                alt="Syeta Labs"
+                width={100}
+                height={100}
               />
-              <span className="font-bold text-lg">Seyta Labs</span>
             </div>
-            <div className="flex gap-4">
-              <a href="#" className="hover:opacity-80 transition">
-                <Image src="/assets/github_footer.svg" alt="GitHub" width={20} height={20} />
+            <p className="text-gray-400 text-sm mb-4 leading-relaxed">
+              Transforming ideas into cutting-edge technology solutions.
+            </p>
+            <div className="flex gap-3">
+              <a href="https://web.facebook.com/syetalabsofficial" className="hover:opacity-80 transition focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0">
+                <Image src="/assets/facebook_footer.svg" alt="Facebook" width={20} height={20} />
               </a>
-              <a href="#" className="hover:opacity-80 transition">
+              <a href="https://www.linkedin.com/company/syetalabs" className="hover:opacity-80 transition focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0">
                 <Image src="/assets/linkedin_footer.svg" alt="LinkedIn" width={20} height={20} />
               </a>
-              <a href="#" className="hover:opacity-80 transition">
+              <a href="#" className="hover:opacity-80 transition focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0">
                 <Image src="/assets/twitter_footer.svg" alt="Twitter" width={20} height={20} />
+              </a>
+              <a href="#" className="hover:opacity-80 transition focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0">
+                <Image src="/assets/github_footer.svg" alt="GitHub" width={20} height={20} />
+              </a>
+              <a href="#" className="hover:opacity-80 transition focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0">
+                <Image src="/assets/upwork_footer.svg" alt="Upwork" width={20} height={20} />
               </a>
             </div>
           </div>
 
           {/* Services */}
           <div>
-            <h4 className="font-semibold mb-4">Services</h4>
-            <ul className="space-y-2 text-sm text-gray-300">
-              <li><Link href="#" className="hover:text-white transition">Web Development</Link></li>
-              <li><Link href="#" className="hover:text-white transition">Mobile Apps</Link></li>
-              <li><Link href="#" className="hover:text-white transition">AI Solutions</Link></li>
-              <li><Link href="#" className="hover:text-white transition">Consulting</Link></li>
+            <h4 className="font-semibold mb-4 text-white">Services</h4>
+            <ul className="space-y-2 text-sm text-gray-400">
+              <li><Link href="#" className="hover:text-green-500 transition focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0">Web Development</Link></li>
+              <li><Link href="#" className="hover:text-green-500 transition focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0">Mobile Apps</Link></li>
+              <li><Link href="#" className="hover:text-green-500 transition focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0">Cloud Solutions</Link></li>
+              <li><Link href="#" className="hover:text-green-500 transition focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0">AI Integration</Link></li>
             </ul>
           </div>
 
           {/* Company */}
           <div>
-            <h4 className="font-semibold mb-4">Company</h4>
-            <ul className="space-y-2 text-sm text-gray-300">
-              <li><Link href="#" className="hover:text-white transition">About</Link></li>
-              <li><Link href="#" className="hover:text-white transition">Blog</Link></li>
-              <li><Link href="#" className="hover:text-white transition">Careers</Link></li>
-              <li><Link href="#" className="hover:text-white transition">Press</Link></li>
+            <h4 className="font-semibold mb-4 text-white">Company</h4>
+            <ul className="space-y-2 text-sm text-gray-400">
+              <li><Link href="#" className="hover:text-green-500 transition focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0">About Us</Link></li>
+              <li><Link href="#" className="hover:text-green-500 transition focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0">Careers</Link></li>
+              <li><Link href="#" className="hover:text-green-500 transition focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0">Blog</Link></li>
+              <li><Link href="#" className="hover:text-green-500 transition focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0">Contact</Link></li>
             </ul>
           </div>
 
           {/* Support */}
           <div>
-            <h4 className="font-semibold mb-4">Support</h4>
-            <ul className="space-y-2 text-sm text-gray-300">
-              <li><Link href="#" className="hover:text-white transition">Privacy Policy</Link></li>
-              <li><Link href="#" className="hover:text-white transition">Terms of Service</Link></li>
-              <li><Link href="#" className="hover:text-white transition">Contact Support</Link></li>
+            <h4 className="font-semibold mb-4 text-white">Support</h4>
+            <ul className="space-y-2 text-sm text-gray-400">
+              <li><Link href="#" className="hover:text-green-500 transition focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0">Documentation</Link></li>
+              <li><Link href="#" className="hover:text-green-500 transition focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0">Help Center</Link></li>
+              <li><Link href="#" className="hover:text-green-500 transition focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0">Privacy Policy</Link></li>
+              <li><Link href="#" className="hover:text-green-500 transition focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0">Terms of Service</Link></li>
             </ul>
           </div>
         </div>
 
-        <div className="border-t border-gray-800 pt-8 text-center text-sm text-gray-400">
-          <p>&copy; 2025 Seyta Labs. All rights reserved.</p>
+        <div className="border-t border-gray-700 pt-8 text-center text-sm text-gray-500">
+          <p>&copy; {new Date().getFullYear()} Syeta Labs. All rights reserved.</p>
         </div>
       </div>
     </footer>

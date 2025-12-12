@@ -1,0 +1,23 @@
+* text=auto eol=lf
+
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+*.png -text
+*.jpg -text
+*.jpeg -text
+*.gif -text
+*.webp -text
+*.ico -text
+*.pdf -text
+*.zip -text
+*.jar -text
+*.ttf -text
+*.otf -text
+*.woff -text
+*.woff2 -text
+
+*.svg text eol=lf
+
+package-lock.json -text
+pnpm-lock.yaml -text
