@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 import Image from "next/image";
 import { Geist, Geist_Mono } from "next/font/google";
 import Button from "@/components/Button";
+||||||| Stash base
+import { Geist, Geist_Mono } from "next/font/google";
+=======
+>>>>>>> Stashed changes
 ||||||| Stash base
 import { Geist, Geist_Mono } from "next/font/google";
 =======
