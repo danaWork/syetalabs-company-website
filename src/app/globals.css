@@ -1,25 +1,27 @@
 @import "tailwindcss";
 
-/* 1. Define the Inter Font using @font-face */
-@font-face {
-  font-family: "Inter Custom"; /* Give it a unique, recognizable name */
-  src: url("/fonts/inter-variablefont_opsz,wght.ttf")
-    format("truetype-variations"); /* Use the path relative to the 'public' folder */
-  font-weight: 100 900; /* Define the range of weights available in the variable font */
-  font-display: swap; /* Recommended for better loading performance */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #ffffff;
-    --foreground: #000000;
+    --background: #0a0a0a;
+    --foreground: #ededed;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-<<<<<<< Updated upstream
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
     "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
     sans-serif;
@@ -77,10 +79,4 @@ a:focus,
 button:focus {
   outline: 2px solid #10b981;
   outline-offset: 2px;
-||||||| Stash base
-  font-family: Arial, Helvetica, sans-serif;
-=======
-  /* 2. Apply the custom font globally */
-  font-family: "Inter Custom", Arial, Helvetica, sans-serif;
->>>>>>> Stashed changes
 }
