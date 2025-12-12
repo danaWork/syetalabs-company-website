@@ -20,7 +20,6 @@ body {
   background: var(--background);
   color: var(--foreground);
 <<<<<<< Updated upstream
-<<<<<<< Updated upstream
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
     "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
     sans-serif;
@@ -78,12 +77,6 @@ a:focus,
 button:focus {
   outline: 2px solid #10b981;
   outline-offset: 2px;
-||||||| Stash base
-  font-family: Arial, Helvetica, sans-serif;
-=======
-  /* 2. Apply the custom font globally */
-  font-family: "Inter Custom", Arial, Helvetica, sans-serif;
->>>>>>> Stashed changes
 ||||||| Stash base
   font-family: Arial, Helvetica, sans-serif;
 =======
