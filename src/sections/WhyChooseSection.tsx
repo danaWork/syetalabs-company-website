@@ -28,7 +28,12 @@ export default function WhyChooseSection() {
       style={{ backgroundColor: '#F5FFFA' }}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-4">
+        <h2 className="text-3xl md:text-4xl font-bold text-center mb-4" style={{
+          background: 'linear-gradient(to right, #000000 20%, #05CC42 80%)',
+          WebkitBackgroundClip: 'text',
+          WebkitTextFillColor: 'transparent',
+          backgroundClip: 'text',
+        }}>
           Why Choose Seyta Labs?
         </h2>
         <p className="text-center text-gray-600 mb-16 max-w-2xl mx-auto">

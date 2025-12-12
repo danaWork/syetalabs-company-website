@@ -1,6 +1,26 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async rewrites() {
+    return [
+      {
+        source: "/favicon.ico",
+        destination: "/assets/website-title.ico",
+      },
+      {
+        source: "/apple-touch-icon.png",
+        destination: "/assets/website-title.png",
+      },
+      {
+        source: "/favicon-32x32.png",
+        destination: "/assets/website-title.png",
+      },
+      {
+        source: "/favicon-16x16.png",
+        destination: "/assets/website-title.png",
+      },
+    ];
+  },
   /* config options here */
 };
 

@@ -26,13 +26,16 @@ export default function Footer() {
               <a href="https://www.linkedin.com/company/syetalabs" className="hover:opacity-80 transition focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0">
                 <Image src="/assets/linkedin_footer.svg" alt="LinkedIn" width={20} height={20} />
               </a>
-              <a href="#" className="hover:opacity-80 transition focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0">
+              <a href="https://www.instagram.com/syetalabs" className="hover:opacity-80 transition focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0">
+                <Image src="/assets/instagram_footer.svg" alt="Instagram" width={20} height={20} />
+              </a>
+              <a href="https://x.com/syetalabs" className="hover:opacity-80 transition focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0">
                 <Image src="/assets/twitter_footer.svg" alt="Twitter" width={20} height={20} />
               </a>
-              <a href="#" className="hover:opacity-80 transition focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0">
+              <a href="https://github.com/syetalabs" className="hover:opacity-80 transition focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0">
                 <Image src="/assets/github_footer.svg" alt="GitHub" width={20} height={20} />
               </a>
-              <a href="#" className="hover:opacity-80 transition focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0">
+              <a href="https://www.upwork.com/agencies/1372270430554996736/" className="hover:opacity-80 transition focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0">
                 <Image src="/assets/upwork_footer.svg" alt="Upwork" width={20} height={20} />
               </a>
             </div>

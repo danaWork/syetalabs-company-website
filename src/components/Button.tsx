@@ -4,6 +4,8 @@ interface ButtonProps {
   onClick?: () => void;
   href?: string;
   style?: React.CSSProperties;
+  target?: string;
+  rel?: string;
 }
 
 export default function Button({
@@ -12,6 +14,8 @@ export default function Button({
   onClick,
   href,
   style: customStyle,
+  target,
+  rel,
 }: ButtonProps) {
   const baseClasses = 'px-6 py-2 font-medium transition inline-block';
 
@@ -30,7 +34,7 @@ export default function Button({
 
   if (href) {
     return (
-      <a href={href} className={variants[variant]} style={style}>
+      <a href={href} className={variants[variant]} style={style} target={target} rel={rel}>
         {children}
       </a>
     );
