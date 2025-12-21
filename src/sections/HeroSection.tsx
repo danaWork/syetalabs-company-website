@@ -68,7 +68,7 @@ export default function HeroSection() {
             </p> */}
 
             <div className="flex gap-4">
-              <Button variant="primary" style={{ borderRadius: '12px' }}>Start Your Project</Button>
+              <Button variant="primary" href="/contact" style={{ borderRadius: '12px' }}>Start Your Project</Button>
               <Button variant="secondary" href="https://www.canva.com/design/DAG7AR0ruu0/0hMZOBHPeUByv4rdrOWnxw/view?utm_content=DAG7AR0ruu0&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hc8aa6f09ad" 
                       target="_blank" rel="noopener noreferrer">Learn More</Button>
             </div>

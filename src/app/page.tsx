@@ -5,6 +5,7 @@ import GoalsSection from '@/sections/GoalsSection';
 import ServicesSection from '@/sections/ServicesSection';
 import HowWeWorkSection from '@/sections/HowWeWorkSection';
 import WhyChooseSection from '@/sections/WhyChooseSection';
+import EventsSection from '@/sections/EventsSection';
 import CTASection from '@/sections/CTASection';
 
 export default function Home() {
@@ -17,6 +18,7 @@ export default function Home() {
         <ServicesSection />
         <HowWeWorkSection />
         <WhyChooseSection />
+        <EventsSection />
         <CTASection />
       </main>
       <Footer />
