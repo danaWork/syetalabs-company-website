@@ -10,14 +10,8 @@ type Props = {
   phoneNumber?: string; // E.g., +14155552671
 };
 
-function formatWhatsAppNumber(num?: string) {
-  if (!num) return "";
-  // wa.me expects digits only, no plus or spaces
-  return (num || "").replace(/[^0-9]/g, "");
-}
-
 export default function ContactQuickCard({
-  whatsappNumber = "+0000000000",
+  _whatsappNumber = "+0000000000",
   email = "contact@syetalabs.org",
   presetMessage = "Hi Syeta Labs, I'd like to connect.",
   phoneNumber = "+0000000000",
@@ -38,12 +32,7 @@ export default function ContactQuickCard({
     return () => document.removeEventListener("mousedown", onClickOutside);
   }, [open]);
 
-  const waNumber = formatWhatsAppNumber(whatsappNumber);
   const encodedMsg = encodeURIComponent(presetMessage);
-
-  const whatsappHref = waNumber
-    ? `https://wa.me/${waNumber}?text=${encodedMsg}`
-    : `https://wa.me/?text=${encodedMsg}`;
   const mailHref = `mailto:${email}?subject=${encodeURIComponent(
     "Inquiry"
   )}&body=${encodedMsg}`;
@@ -74,29 +63,7 @@ export default function ContactQuickCard({
           aria-label="Quick contact options"
         >
           <div className="flex flex-col gap-2">
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                width="20"
-                height="20"
-                aria-hidden
-              >
-                <path
-                  fill="#25D366"
-                  d="M12 2C6.48 2 2 6.26 2 11.5c0 2.02.65 3.9 1.76 5.44L3 22l5.24-1.72A10.06 10.06 0 0 0 12 21c5.52 0 10-4.26 10-9.5S17.52 2 12 2Zm0 17.5c-1.4 0-2.72-.36-3.88-1.05l-.28-.16-3.08.99.99-3.01-.18-.3A7.49 7.49 0 1 1 19.5 11.5c0 4.14-3.36 7.5-7.5 7.5Zm4.26-5.38c-.23-.12-1.36-.67-1.57-.74-.21-.08-.36-.12-.53.12-.16.24-.61.74-.75.9-.14.16-.28.18-.52.06-.23-.12-.98-.36-1.86-1.15-.69-.61-1.15-1.36-1.29-1.59-.13-.24-.01-.36.11-.48.12-.12.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.53-1.27-.73-1.75-.19-.46-.39-.39-.53-.39h-.45c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2.01s.86 2.33 1 2.49c.12.16 1.69 2.58 4.1 3.52 1.43.55 2 .6 2.73.51.44-.06 1.36-.55 1.55-1.08.19-.53.19-.98.13-1.08-.06-.1-.21-.16-.44-.28Z"
-                />
-              </svg>
-              <div>
-                <div className="text-sm font-semibold text-[#244853]">WhatsApp</div>
-                <div className="text-xs text-gray-600">Chat with us</div>
-              </div>
-            </a>
+            {/* WhatsApp option removed */}
 
 
             <a
