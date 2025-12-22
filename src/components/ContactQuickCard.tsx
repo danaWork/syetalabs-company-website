@@ -11,7 +11,7 @@ type Props = {
 };
 
 export default function ContactQuickCard({
-  whatsappNumber = "+0000000000",
+  _whatsappNumber = "+0000000000",
   email = "contact@syetalabs.org",
   presetMessage = "Hi Syeta Labs, I'd like to connect.",
   phoneNumber = "+0000000000",
