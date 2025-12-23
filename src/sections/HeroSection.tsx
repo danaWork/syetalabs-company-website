@@ -1,30 +1,14 @@
 'use client';
 
-import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Button from '@/components/Button';
 
 export default function HeroSection() {
-  const phrases = [
+  const heroPhrases = [
     'AI POWERED',
     'BLOCK CHAIN BASED',
     'WORKERS COOPERATIVE'
   ];
-  
-  const [currentPhraseIndex, setCurrentPhraseIndex] = useState(0);
-  const [isTransitioning, setIsTransitioning] = useState(false);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setIsTransitioning(true);
-      setTimeout(() => {
-        setCurrentPhraseIndex((prev) => (prev + 1) % phrases.length);
-        setIsTransitioning(false);
-      }, 500);
-    }, 3000);
-
-    return () => clearInterval(interval);
-  }, []);
   return (
     <section className="py-20" style={{ backgroundColor: '#f2fff9ff' }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -46,21 +30,21 @@ export default function HeroSection() {
 
           {/* Left Content */}
           <div className="md:order-first">
-            <div className="mb-12 overflow-hidden" style={{ height: '80px' }}>
-              <h1 
-                className="text-4xl md:text-5xl font-bold" 
-                style={{
-                  transform: isTransitioning ? 'translateY(-20px)' : 'translateY(0)',
-                  opacity: isTransitioning ? 0 : 1,
-                  transition: 'all 0.5s ease-in-out',
-                  background: 'linear-gradient(to right, #000000 20%, #05CC42 80%)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  backgroundClip: 'text',
-                }}
-              >
-                {phrases[currentPhraseIndex]}
-              </h1>
+            <div className="mb-12 space-y-2">
+              {heroPhrases.map((phrase) => (
+                <h1 
+                  key={phrase}
+                  className="text-4xl md:text-5xl font-bold"
+                  style={{
+                    background: 'linear-gradient(to right, #000000 20%, #05CC42 80%)',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                    backgroundClip: 'text',
+                  }}
+                >
+                  {phrase}
+                </h1>
+              ))}
             </div>
 
             {/* <p className="text-gray-600 mb-8 text-lg">
@@ -70,7 +54,7 @@ export default function HeroSection() {
             <div className="flex gap-4">
               <Button variant="primary" href="/contact" style={{ borderRadius: '12px' }}>Start Your Project</Button>
               <Button variant="secondary" href="https://www.canva.com/design/DAG7AR0ruu0/0hMZOBHPeUByv4rdrOWnxw/view?utm_content=DAG7AR0ruu0&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hc8aa6f09ad" 
-                      target="_blank" rel="noopener noreferrer">Learn More</Button>
+                      target="_blank" rel="noopener noreferrer">Pitch Deck</Button>
             </div>
           </div>
         </div>
