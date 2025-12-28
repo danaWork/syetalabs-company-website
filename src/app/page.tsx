@@ -1,6 +1,7 @@
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import HeroSection from '@/sections/HeroSection';
+import VisionMissionSection from '@/sections/VisionMissionSection';
 import GoalsSection from '@/sections/GoalsSection';
 import ServicesSection from '@/sections/ServicesSection';
 import HowWeWorkSection from '@/sections/HowWeWorkSection';
@@ -14,6 +15,7 @@ export default function Home() {
       <Header />
       <main>
         <HeroSection />
+        <VisionMissionSection />
         <GoalsSection />
         <ServicesSection />
         <HowWeWorkSection />
