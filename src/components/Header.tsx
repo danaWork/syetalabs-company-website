@@ -20,10 +20,10 @@ export default function Header() {
         </div>
 
         {/* Center Navigation */}
-        <ul className="hidden md:flex items-center gap-8 text-sm text-gray-600 ml-auto mr-8">
-          <li><Link href="/#events" className="hover:text-gray-900 transition">Events</Link></li>
-          <li><a href="#" className="hover:text-gray-900 transition">Privacy Policy</a></li>
-          <li><a href="#" className="hover:text-gray-900 transition">Terms & conditions</a></li>
+        <ul className="hidden md:flex items-center gap-8 text-base text-gray-600 ml-auto mr-8">
+          <li><Link href="/#events" className="hover:text-gray-900 transition font-medium">Events</Link></li>
+          {/* <li><a href="#" className="hover:text-gray-900 transition">Privacy Policy</a></li>
+          <li><a href="#" className="hover:text-gray-900 transition">Terms & conditions</a></li> */}
           
           {/* <li><a href="#" className="hover:text-gray-900 transition">Contact</a></li> */}
         </ul>

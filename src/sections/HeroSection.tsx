@@ -10,19 +10,34 @@ export default function HeroSection() {
     'WORKERS COOPERATIVE'
   ];
   return (
-    <section className="py-20" style={{ backgroundColor: '#f2fff9ff' }}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-32 md:py-40 min-h-screen relative overflow-hidden">
+      {/* Background Image */}
+      <div className="absolute inset-0 z-0">
+        <Image
+          src="/assets/michael-dziedzic-nbW-kaz2BlE-unsplash.webp"
+          alt="Background"
+          fill
+          priority
+          className="object-cover"
+          quality={90}
+        />
+        {/* Overlay for readability */}
+        <div className="absolute inset-0 bg-gradient-to-br from-[#f2fff9ff]/50 via-[#f2fff9ff]/50 to-[#f2fff9ff]/30" />
+      </div>
+
+      {/* Content */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="flex flex-col md:grid md:grid-cols-2 gap-12 items-center">
           {/* Right Image - Appears first on mobile */}
-          <div className="flex justify-center md:col-span-1 md:order-last">
+          <div className="flex justify-end md:col-span-1 md:order-last">
             <div className="drop-shadow-2xl" style={{ 
               filter: 'drop-shadow(0 30px 60px rgba(0, 0, 0, 0.35))'
             }}>
               <Image
                 src="/assets/company_logo-hero_section.png"
                 alt="Seyta Labs Hero"
-                width={500}
-                height={500}
+                width={600}
+                height={600}
                 priority
               />
             </div>
@@ -34,9 +49,9 @@ export default function HeroSection() {
               {heroPhrases.map((phrase) => (
                 <h1 
                   key={phrase}
-                  className="text-4xl md:text-5xl font-bold"
+                  className="text-5xl md:text-6xl font-bold drop-shadow-md md:drop-shadow-lg"
                   style={{
-                    background: 'linear-gradient(to right, #000000 20%, #05CC42 80%)',
+                    background: 'linear-gradient(to right, #012a38 20%, #04d442ff 80%)',
                     WebkitBackgroundClip: 'text',
                     WebkitTextFillColor: 'transparent',
                     backgroundClip: 'text',
