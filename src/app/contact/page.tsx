@@ -177,8 +177,6 @@ export default function ContactPage() {
                   <option value="Business / Partnerships" className="text-gray-900">Business / Partnerships</option>
                   <option value="Support" className="text-gray-900">Support</option>
                   <option value="Feedback" className="text-gray-900">Feedback</option>
-                  <option value="Feature Request" className="text-gray-900">Feature Request</option>
-                  <option value="Other" className="text-gray-900">Other</option>
                 </select>
                 <p className="text-xs text-gray-500">Choose the best fit so we route you faster.</p>
               </div>

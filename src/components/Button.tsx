@@ -17,7 +17,7 @@ export default function Button({
   target,
   rel,
 }: ButtonProps) {
-  const baseClasses = 'px-6 py-2 font-medium inline-block transition duration-200 shadow-md hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#244853]/30 active:shadow-md';
+  const baseClasses = 'px-6 py-2 font-medium transition inline-block';
 
   const variants = {
     primary: `${baseClasses} text-white hover:opacity-90 rounded-full`,

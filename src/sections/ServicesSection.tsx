@@ -34,11 +34,6 @@ const services = [
     description: 'Expert guidance to navigate your digital transformation journey.',
     image: 'TechConsulting.png',
   },
-  {
-    title: 'Web3 Solutions',
-    description: 'Build decentralized applications and blockchain-based solutions.',
-    image: 'Web3Solutions.jpg',
-  },
 ];
 
 const additionalServices = [
@@ -85,40 +80,8 @@ export default function ServicesSection() {
           </h3>
         </div>
 
-        {/* Additional Services */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-          {additionalServices.map((service, index) => (
-            <div
-              key={index}
-              className="bg-white rounded-xl p-8 shadow-sm transition duration-300 text-center"
-              style={{
-                boxShadow: '0 2px 8px rgba(0, 0, 0, 0.08)',
-                transition: 'all 300ms ease-in-out',
-              }}
-              onMouseEnter={(e) => e.currentTarget.style.boxShadow = '0 20px 40px rgba(0, 0, 0, 0.15)'}
-              onMouseLeave={(e) => e.currentTarget.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.08)'}
-            >
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                {service.title}
-              </h3>
-              <p className="text-gray-600 text-sm">
-                {service.description}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        <div className="flex justify-start mb-12">
-          <h3
-            className="inline-block px-6 py-2 font-medium text-white rounded-full"
-            style={{ backgroundColor: '#244853' }}
-          >
-            Specialized Services
-          </h3>
-        </div>
-
         {/* Main Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
           {services.map((service, index) => (
             <div key={index} className="group overflow-hidden rounded-xl shadow-sm hover:shadow-lg transition duration-300 hover:scale-105 hover:-translate-y-2 bg-white">
               <div className="relative h-48 overflow-hidden bg-gray-200">
@@ -137,6 +100,38 @@ export default function ServicesSection() {
                   {service.description}
                 </p>
               </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="flex justify-start mb-12">
+          <h3
+            className="inline-block px-6 py-2 font-medium text-white rounded-full"
+            style={{ backgroundColor: '#244853' }}
+          >
+            Specialized Services
+          </h3>
+        </div>
+
+        {/* Additional Services */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {additionalServices.map((service, index) => (
+            <div
+              key={index}
+              className="bg-white rounded-xl p-8 shadow-sm transition duration-300 text-center"
+              style={{
+                boxShadow: '0 2px 8px rgba(0, 0, 0, 0.08)',
+                transition: 'all 300ms ease-in-out',
+              }}
+              onMouseEnter={(e) => e.currentTarget.style.boxShadow = '0 20px 40px rgba(0, 0, 0, 0.15)'}
+              onMouseLeave={(e) => e.currentTarget.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.08)'}
+            >
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                {service.title}
+              </h3>
+              <p className="text-gray-600 text-sm">
+                {service.description}
+              </p>
             </div>
           ))}
         </div>

@@ -3,7 +3,6 @@ import Image from "next/image";
 import { Geist, Geist_Mono } from "next/font/google";
 import Button from "@/components/Button";
 import TopBanner from "@/components/TopBanner";
-import SeasonalGreetingBar from "@/components/SeasonalGreetingBar";
 import ContactQuickCard from "@/components/ContactQuickCard";
 import "./globals.css";
 
@@ -50,7 +49,6 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {/* <SeasonalGreetingBar /> */}
         <TopBanner />
         {children}
         <ContactQuickCard
