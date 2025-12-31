@@ -58,7 +58,7 @@ export default function ContactPage() {
   return (
     <main className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
       {/* Announcement banner */}
-      <div
+      {/* <div
         role="status"
         aria-live="polite"
         className="bg-red-100 text-red-900 border-b border-red-300 shadow-sm"
@@ -80,7 +80,8 @@ export default function ContactPage() {
             Please use the floating contact button on the right corner for now.
           </p>
         </div>
-      </div>
+      </div> */}
+
       {/* Header with back button */}
       <header className="sticky top-0 z-40 bg-white border-b border-gray-200">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
