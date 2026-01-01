@@ -19,7 +19,7 @@ export default function HeroSection() {
           fill
           priority
           className="object-cover"
-          quality={90}
+          quality={75}
         />
         {/* Overlay for readability */}
         <div className="absolute inset-0 bg-gradient-to-br from-[#f2fff9ff]/50 via-[#f2fff9ff]/50 to-[#f2fff9ff]/30" />

@@ -6,6 +6,7 @@ import TopBanner from "@/components/TopBanner";
 import SeasonalGreetingBar from "@/components/SeasonalGreetingBar";
 import ContactQuickCard from "@/components/ContactQuickCard";
 import "./globals.css";
+import Footer from "@/components/Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -20,6 +21,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Syeta Labs",
   description: "Transform your business with AI-powered blockchain solutions. Web & mobile development, digital solutions, and tech consulting.",
+  metadataBase: new URL("https://syetalabs.org"),
   icons: {
     icon: [
       { url: "/assets/website-title.ico", type: "image/x-icon", sizes: "any" },
@@ -52,12 +54,14 @@ export default function RootLayout({
       >
         <SeasonalGreetingBar />
         <TopBanner />
+        
         {children}
         <ContactQuickCard
           email="hello@syetalabs.com"
           whatsappNumber="+0000000000"
           phoneNumber="+94113613377"
         />
+        <Footer/>
       </body>
     </html>
   );
