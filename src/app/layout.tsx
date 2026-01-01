@@ -21,6 +21,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Syeta Labs",
   description: "Transform your business with AI-powered blockchain solutions. Web & mobile development, digital solutions, and tech consulting.",
+  metadataBase: new URL("https://syetalabs.org"),
   icons: {
     icon: [
       { url: "/assets/website-title.ico", type: "image/x-icon", sizes: "any" },
