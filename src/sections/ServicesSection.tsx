@@ -7,37 +7,37 @@ const services = [
   {
     title: 'Web App Development',
     description: 'Build robust and scalable web applications with cutting-edge technologies.',
-    image: 'WebAppDevelopment.png',
+    image: 'WebAppDevelop.png',
   },
   {
     title: 'Mobile App Development',
     description: 'Tailored to your needs. Optimize performance and user satisfaction.',
-    image: 'MobileAppDevelopment.png',
+    image: 'MobileAppDevelop.png',
   },
   {
     title: 'UI/UX Design',
     description: 'Beautiful, intuitive designs that captivate and engage your users.',
-    image: 'UI-UX_Design.png',
+    image: 'UI-UX_.png',
   },
   {
     title: 'AI/ML Solutions',
     description: 'Leverage AI and machine learning to accelerate business growth.',
-    image: 'Ai-Ml_Solutions.png',
+    image: 'Ai-ML_Solutions.png',
   },
   {
     title: 'Digital Solutions',
     description: 'Digital transformation to enhance efficiency and competitiveness.',
-    image: 'DigitalSolutions.png',
+    image: 'Digital.png',
   },
   {
     title: 'Tech Consulting',
     description: 'Expert guidance to navigate your digital transformation journey.',
-    image: 'TechConsulting.png',
+    image: 'Tech.png',
   },
   {
     title: 'Web3 Solutions',
     description: 'Build decentralized applications and blockchain-based solutions.',
-    image: 'Web3Solutions.jpg',
+    image: 'Web3Solutions.png',
   },
 ];
 
@@ -90,7 +90,7 @@ export default function ServicesSection() {
           {additionalServices.map((service, index) => (
             <div
               key={index}
-              className="bg-white rounded-xl p-8 shadow-sm transition duration-300 text-center"
+              className="bg-[#84f29a] rounded-xl p-8 shadow-sm transition duration-300 text-center"
               style={{
                 boxShadow: '0 2px 8px rgba(0, 0, 0, 0.08)',
                 transition: 'all 300ms ease-in-out',
@@ -129,14 +129,14 @@ export default function ServicesSection() {
                   className="object-cover group-hover:scale-110 transition duration-300"
                 />
               </div>
-              <div className="p-6">
+              {/* <div className="p-6">
                 <h3 className="text-lg font-semibold text-gray-900 mb-2">
                   {service.title}
                 </h3>
                 <p className="text-gray-600 text-sm">
                   {service.description}
                 </p>
-              </div>
+              </div> */}
             </div>
           ))}
         </div>
