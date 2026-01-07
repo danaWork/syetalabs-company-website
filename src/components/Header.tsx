@@ -23,12 +23,35 @@ export default function Header() {
           </Link>
         </div>
 
-        {/* Desktop Navigation */}
-        <ul className="hidden md:flex items-center gap-8 text-base text-gray-600 ml-auto mr-8">
+        {/* Desktop Navigation - Centered */}
+        <ul className="hidden md:flex items-center gap-8 text-base text-gray-600 absolute left-1/2 transform -translate-x-1/2">
           <li><Link href="/#events" className="hover:text-gray-900 transition font-medium">Events</Link></li>
           <li><Link href="https://fund.syetalabs.org/" className="hover:text-gray-900 transition font-medium">Funding</Link></li>
           <li><Link href="#" className="hover:text-gray-900 transition font-medium">Blog</Link></li>
         </ul>
+
+        {/* Social Links - Right Corner */}
+        <div className="hidden md:flex items-center gap-4">
+          <Link href="https://www.upwork.com/agencies/syetalabs/" target="_blank" rel="noopener noreferrer" aria-label="Upwork">
+            <Image
+              src="/assets/upwork_headder.svg"
+              alt="Upwork"
+              width={24}
+              height={24}
+              className="hover:opacity-70 transition"
+              style={{ filter: 'brightness(0) saturate(100%) invert(20%) sepia(12%) saturate(1157%) hue-rotate(179deg) brightness(97%) contrast(91%)' }}
+            />
+          </Link>
+          <Link href="https://github.com/syetalabs" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <Image
+              src="/assets/github_header.svg"
+              alt="GitHub"
+              width={24}
+              height={24}
+              className="hover:opacity-70 transition"
+            />
+          </Link>
+        </div>
 
         {/* Mobile Menu Button */}
         <button
