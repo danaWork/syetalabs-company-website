@@ -65,6 +65,16 @@ export default function ContactQuickCard({
           <div className="flex flex-col gap-2">
             {/* WhatsApp option removed */}
 
+            <a
+              href="/contact"
+              className="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50"
+            >
+              <Image src="/assets/contact_us.svg" alt="Contact form" width={20} height={20} style={{ filter: "brightness(0) saturate(100%) invert(26%) sepia(38%) saturate(476%) hue-rotate(158deg)" }} />
+              <div>
+                <div className="text-sm font-semibold text-[#244853]">Contact Form</div>
+                <div className="text-xs text-gray-600">Send us a message</div>
+              </div>
+            </a>
 
             <a
               href={mailHref}

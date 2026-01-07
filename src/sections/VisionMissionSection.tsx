@@ -21,9 +21,15 @@ export default function VisionMissionSection() {
 				<div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-6xl mx-auto">
 					{/* Vision Card */}
 					<div
-						className="bg-white rounded-2xl p-8 md:p-10 shadow-md hover:shadow-xl transition-all duration-300 hover:scale-[1.02]"
+						className="bg-white rounded-2xl p-8 md:p-10 shadow-md hover:shadow-xl transition-all duration-300 hover:scale-[1.02] hover:bg-green-50"
 						style={{
 							border: '2px solid rgba(5, 204, 66, 0.1)',
+						}}
+						onMouseEnter={(e) => {
+							e.currentTarget.style.borderColor = 'rgba(5, 204, 66, 0.5)';
+						}}
+						onMouseLeave={(e) => {
+							e.currentTarget.style.borderColor = 'rgba(5, 204, 66, 0.1)';
 						}}
 					>
 						<div className="flex items-center gap-4 mb-6">
@@ -68,9 +74,15 @@ export default function VisionMissionSection() {
 
 					{/* Mission Card */}
 					<div
-						className="bg-white rounded-2xl p-8 md:p-10 shadow-md hover:shadow-xl transition-all duration-300 hover:scale-[1.02]"
+						className="bg-white rounded-2xl p-8 md:p-10 shadow-md hover:shadow-xl transition-all duration-300 hover:scale-[1.02] hover:bg-gray-50"
 						style={{
 							border: '2px solid rgba(36, 72, 83, 0.1)',
+						}}
+						onMouseEnter={(e) => {
+							e.currentTarget.style.borderColor = 'rgba(36, 72, 83, 0.5)';
+						}}
+						onMouseLeave={(e) => {
+							e.currentTarget.style.borderColor = 'rgba(36, 72, 83, 0.1)';
 						}}
 					>
 						<div className="flex items-center gap-4 mb-6">
