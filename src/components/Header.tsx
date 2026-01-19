@@ -27,7 +27,7 @@ export default function Header() {
         <ul className="hidden md:flex items-center gap-8 text-base text-gray-600 absolute left-1/2 transform -translate-x-1/2">
           <li><Link href="/#events" className="hover:text-gray-900 transition font-medium">Events</Link></li>
           <li><Link href="https://fund.syetalabs.org/" className="hover:text-gray-900 transition font-medium">Funding</Link></li>
-          <li><Link href="#" className="hover:text-gray-900 transition font-medium">Blog</Link></li>
+          <li><Link href="https://blog.syetalabs.org/" className="hover:text-gray-900 transition font-medium">Blog</Link></li>
         </ul>
 
         {/* Social Links - Right Corner */}

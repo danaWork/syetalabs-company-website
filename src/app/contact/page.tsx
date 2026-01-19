@@ -116,8 +116,10 @@ export default function ContactPage() {
           </div>
         ) : (
           <div className="bg-white rounded-3xl shadow-2xl border border-gray-100 p-8 lg:p-10 space-y-6">
-            <div className="flex items-start gap-3">
-              <div className="h-10 w-10 rounded-2xl bg-[#e9f6f0] flex items-center justify-center text-[#244853] font-bold">★</div>
+            <div className="flex items-start gap-4">
+              <div className="h-14 w-14 rounded-2xl bg-[#e9f6f0] flex items-center justify-center overflow-hidden p-2">
+                <Image src="/assets/website-title.PNG" alt="Syeta Labs" width={56} height={56} className="object-contain" />
+              </div>
               <div>
                 <p className="text-sm uppercase tracking-[0.12em] text-[#244853] font-semibold mb-1">Contact Syeta Labs</p>
                 <h2 className="text-2xl font-bold text-[#0f1f26]">Tell us about your project</h2>
