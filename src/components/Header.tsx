@@ -25,6 +25,7 @@ export default function Header() {
 
         {/* Desktop Navigation - Centered */}
         <ul className="hidden md:flex items-center gap-8 text-base text-gray-600 absolute left-1/2 transform -translate-x-1/2">
+          <li><Link href="https://blog.syetalabs.org/blog/wtf-is-an-ai-powered-blockchain-based-workers-cooperative-1/" className="hover:text-gray-900 transition font-medium">About Us</Link></li>
           <li><Link href="/#events" className="hover:text-gray-900 transition font-medium">Events</Link></li>
           <li><Link href="https://fund.syetalabs.org/" className="hover:text-gray-900 transition font-medium">Funding</Link></li>
           <li><Link href="https://blog.syetalabs.org/" className="hover:text-gray-900 transition font-medium">Blog</Link></li>
@@ -68,9 +69,10 @@ export default function Header() {
         {isMenuOpen && (
           <div className="absolute top-full left-0 right-0 mt-2 mx-4 bg-white/10 backdrop-blur-xl rounded-xl border border-white/20 md:hidden" style={{ boxShadow: '0 8px 32px rgba(0, 0, 0, 0.1)' }}>
             <ul className="flex flex-col gap-4 p-6 text-gray-600">
+              <li><Link href="https://blog.syetalabs.org/blog/wtf-is-an-ai-powered-blockchain-based-workers-cooperative-1/" onClick={() => setIsMenuOpen(false)} className="hover:text-gray-900 transition font-medium">About Us</Link></li>
               <li><Link href="/#events" onClick={() => setIsMenuOpen(false)} className="hover:text-gray-900 transition font-medium">Events</Link></li>
               <li><Link href="https://fund.syetalabs.org/" onClick={() => setIsMenuOpen(false)} className="hover:text-gray-900 transition font-medium">Funding</Link></li>
-              <li><Link href="#" onClick={() => setIsMenuOpen(false)} className="hover:text-gray-900 transition font-medium">Blog</Link></li>
+              <li><Link href="https://blog.syetalabs.org/" onClick={() => setIsMenuOpen(false)} className="hover:text-gray-900 transition font-medium">Blog</Link></li>
             </ul>
           </div>
         )}
