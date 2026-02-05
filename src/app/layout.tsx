@@ -7,6 +7,7 @@ import SeasonalGreetingBar from "@/components/SeasonalGreetingBar";
 import ContactQuickCard from "@/components/ContactQuickCard";
 import "./globals.css";
 import Footer from "@/components/Footer";
+import SmoothScrolling from "@/components/SmoothScrolling";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -52,16 +53,18 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {/* <SeasonalGreetingBar /> */}
-        {/* <TopBanner /> */}
-        
-        {children}
-        <ContactQuickCard
-          email="hello@syetalabs.com"
-          whatsappNumber="+0000000000"
-          phoneNumber="+94113613377"
-        />
-        <Footer/>
+        <SmoothScrolling>
+          {/* <SeasonalGreetingBar /> */}
+          {/* <TopBanner /> */}
+          
+          {children}
+          <ContactQuickCard
+            email="hello@syetalabs.com"
+            whatsappNumber="+0000000000"
+            phoneNumber="+94113613377"
+          />
+          <Footer/>
+        </SmoothScrolling>
       </body>
     </html>
   );

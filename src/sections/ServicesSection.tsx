@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import Button from '@/components/Button';
+import Reveal from '@/components/Reveal';
 
 const services = [
   {
@@ -72,9 +73,11 @@ export default function ServicesSection() {
         }}>
           Our Services
         </h2>
-        <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
-          Comprehensive digital solutions designed to accelerate your business growth and transform your ideas into reality.
-        </p>
+        <Reveal width="100%">
+            <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+            Comprehensive digital solutions designed to accelerate your business growth and transform your ideas into reality.
+            </p>
+        </Reveal>
 
         <div className="flex justify-start mb-12">
           <h3
@@ -88,23 +91,24 @@ export default function ServicesSection() {
         {/* Additional Services */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
           {additionalServices.map((service, index) => (
-            <div
-              key={index}
-              className="bg-[#84f29a] rounded-xl p-8 shadow-sm transition duration-300 text-center"
-              style={{
-                boxShadow: '0 2px 8px rgba(0, 0, 0, 0.08)',
-                transition: 'all 300ms ease-in-out',
-              }}
-              onMouseEnter={(e) => e.currentTarget.style.boxShadow = '0 20px 40px rgba(0, 0, 0, 0.15)'}
-              onMouseLeave={(e) => e.currentTarget.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.08)'}
-            >
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                {service.title}
-              </h3>
-              <p className="text-gray-600 text-sm">
-                {service.description}
-              </p>
-            </div>
+            <Reveal key={index} width="100%" delay={index * 0.1}>
+                <div
+                className="bg-[#84f29a] rounded-xl p-8 shadow-sm transition duration-300 text-center h-full"
+                style={{
+                    boxShadow: '0 2px 8px rgba(0, 0, 0, 0.08)',
+                    transition: 'all 300ms ease-in-out',
+                }}
+                onMouseEnter={(e) => e.currentTarget.style.boxShadow = '0 20px 40px rgba(0, 0, 0, 0.15)'}
+                onMouseLeave={(e) => e.currentTarget.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.08)'}
+                >
+                <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                    {service.title}
+                </h3>
+                <p className="text-gray-600 text-sm">
+                    {service.description}
+                </p>
+                </div>
+            </Reveal>
           ))}
         </div>
 
@@ -120,24 +124,26 @@ export default function ServicesSection() {
         {/* Main Services Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {services.map((service, index) => (
-            <div key={index} className="group overflow-hidden rounded-xl shadow-sm hover:shadow-lg transition duration-300 hover:scale-105 hover:-translate-y-2 bg-white">
-              <div className="relative h-48 overflow-hidden bg-gray-200">
-                <Image
-                  src={`/assets/${service.image}`}
-                  alt={service.title}
-                  fill
-                  className="object-cover group-hover:scale-110 transition duration-300"
-                />
-              </div>
-              {/* <div className="p-6">
-                <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                  {service.title}
-                </h3>
-                <p className="text-gray-600 text-sm">
-                  {service.description}
-                </p>
-              </div> */}
-            </div>
+            <Reveal key={index} width="100%" delay={index * 0.1}>
+                <div className="group overflow-hidden rounded-xl shadow-sm hover:shadow-lg transition duration-300 hover:scale-105 hover:-translate-y-2 bg-white">
+                <div className="relative h-48 overflow-hidden bg-gray-200">
+                    <Image
+                    src={`/assets/${service.image}`}
+                    alt={service.title}
+                    fill
+                    className="object-cover group-hover:scale-110 transition duration-300"
+                    />
+                </div>
+                {/* <div className="p-6">
+                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                    {service.title}
+                    </h3>
+                    <p className="text-gray-600 text-sm">
+                    {service.description}
+                    </p>
+                </div> */}
+                </div>
+            </Reveal>
           ))}
         </div>
       </div>

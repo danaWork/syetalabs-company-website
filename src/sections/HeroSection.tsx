@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import Button from '@/components/Button';
+import { motion } from 'framer-motion';
 
 export default function HeroSection() {
   const heroPhrases = [
@@ -46,9 +47,12 @@ export default function HeroSection() {
           {/* Left Content */}
           <div className="md:order-first">
             <div className="mb-12 space-y-2">
-              {heroPhrases.map((phrase) => (
-                <h1 
+              {heroPhrases.map((phrase, index) => (
+                <motion.h1 
                   key={phrase}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8, delay: index * 0.2, ease: "easeOut" }}
                   className="text-5xl md:text-6xl font-bold drop-shadow-md md:drop-shadow-lg"
                   style={{
                     background: 'linear-gradient(to right, #012a38 20%, #04d442ff 80%)',
@@ -58,7 +62,7 @@ export default function HeroSection() {
                   }}
                 >
                   {phrase}
-                </h1>
+                </motion.h1>
               ))}
             </div>
 
@@ -66,11 +70,16 @@ export default function HeroSection() {
               Transform your business with cutting-edge blockchain technology and AI-powered solutions.
             </p> */}
 
-            <div className="flex gap-4">
+            <motion.div 
+              className="flex gap-4"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.8, ease: "easeOut" }}
+            >
               <Button variant="primary" href="/contact" style={{ borderRadius: '12px' }}>Start Your Project</Button>
               <Button variant="secondary" href="https://www.canva.com/design/DAG7AR0ruu0/0hMZOBHPeUByv4rdrOWnxw/view?utm_content=DAG7AR0ruu0&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hc8aa6f09ad" 
                       target="_blank" rel="noopener noreferrer">Pitch Deck</Button>
-            </div>
+            </motion.div>
           </div>
         </div>
       </div>

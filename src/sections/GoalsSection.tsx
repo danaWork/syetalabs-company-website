@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Reveal from '@/components/Reveal';
 
 const goals = [
 	{
@@ -49,35 +50,36 @@ export default function GoalsSection() {
 				<div className="flex justify-center">
 					<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12 w-full max-w-5xl">
 						{goals.map((goal, index) => (
-							<div
-								key={index}
-								className="bg-gray-50 rounded-xl p-6 transition duration-300 hover:scale-105 hover:-translate-y-2 cursor-pointer"
-								style={{
-									boxShadow: '0 2px 8px rgba(0, 0, 0, 0.08)',
-									transition: 'all 300ms ease-in-out',
-								}}
-								onMouseEnter={(e) => e.currentTarget.style.boxShadow = '0 20px 40px rgba(0, 0, 0, 0.15)'}
-								onMouseLeave={(e) => e.currentTarget.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.08)'}
-							>
-								<h3
-									className="text-lg font-semibold mb-3"
-									style={{ color: '#244853' }}
+							<Reveal key={index} delay={index * 0.1}>
+								<div
+									className="bg-gray-50 rounded-xl p-6 transition duration-300 hover:scale-105 hover:-translate-y-2 cursor-pointer h-full"
+									style={{
+										boxShadow: '0 2px 8px rgba(0, 0, 0, 0.08)',
+										transition: 'all 300ms ease-in-out',
+									}}
+									onMouseEnter={(e) => e.currentTarget.style.boxShadow = '0 20px 40px rgba(0, 0, 0, 0.15)'}
+									onMouseLeave={(e) => e.currentTarget.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.08)'}
 								>
-									{goal.title}
-								</h3>
-								<p className="text-gray-600 text-sm leading-relaxed whitespace-pre-line">
-									{goal.description}
-								</p>
-							</div>
+									<h3
+										className="text-lg font-semibold mb-3"
+										style={{ color: '#244853' }}
+									>
+										{goal.title}
+									</h3>
+									<p className="text-gray-600 text-sm leading-relaxed whitespace-pre-line">
+										{goal.description}
+									</p>
+								</div>
+							</Reveal>
 						))}
-						<div className="hidden lg:flex justify-center lg:col-start-3 lg:row-start-2 motion-safe:animate-[spin_8s_linear_infinite]">
+						<Reveal className="hidden lg:flex justify-center lg:col-start-3 lg:row-start-2 motion-safe:animate-[spin_8s_linear_infinite]">
 							<Image
 								src="/assets/goal.svg"
 								alt="Goals"
 								width={200}
 								height={200}
 							/>
-						</div>
+						</Reveal>
 					</div>
 				</div>
 			</div>

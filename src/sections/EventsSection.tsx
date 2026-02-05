@@ -1,4 +1,5 @@
 'use client';
+import Reveal from '@/components/Reveal';
 
 export default function EventsSection() {
   return (
@@ -20,22 +21,24 @@ export default function EventsSection() {
           </p>
         </div>
 
-        <div className="bg-gray-50 border border-[#bfcbda88] rounded-2xl shadow-sm p-4 md:p-6">
-          <div className="w-full overflow-hidden rounded-xl border border-[#bfcbda88]">
-            <iframe
-              src="https://luma.com/embed/calendar/cal-amLdlFamt27Bbo3/events?lt=light"
-              width="100%"
-              height="540"
-              frameBorder="0"
-              style={{ border: '0', minHeight: '540px' }}
-              allowFullScreen
-              aria-hidden="false"
-              tabIndex={0}
-              loading="lazy"
-              title="Syeta Labs Events"
-            ></iframe>
+        <Reveal width="100%">
+          <div className="bg-gray-50 border border-[#bfcbda88] rounded-2xl shadow-sm p-4 md:p-6">
+            <div className="w-full overflow-hidden rounded-xl border border-[#bfcbda88]">
+              <iframe
+                src="https://luma.com/embed/calendar/cal-amLdlFamt27Bbo3/events?lt=light"
+                width="100%"
+                height="540"
+                frameBorder="0"
+                style={{ border: '0', minHeight: '540px' }}
+                allowFullScreen
+                aria-hidden="false"
+                tabIndex={0}
+                loading="lazy"
+                title="Syeta Labs Events"
+              ></iframe>
+            </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

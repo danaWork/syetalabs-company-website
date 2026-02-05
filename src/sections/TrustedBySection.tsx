@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Reveal from '@/components/Reveal';
 
 const companies = [
   { name: 'Axi', logo: 'axi.png' },
@@ -35,10 +36,10 @@ export default function TrustedBySection() {
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-10 justify-items-center items-center">
           {companies.map((company, index) => (
-            <div
-              key={index}
-              className="flex items-center justify-center w-40 h-40 relative hover:scale-110 hover:-translate-y-2 transition duration-300"
-            >
+            <Reveal key={index} delay={index * 0.1}>
+              <div
+                className="flex items-center justify-center w-40 h-40 relative hover:scale-110 hover:-translate-y-2 transition duration-300"
+              >
               <Image
                 src={`/assets/other-companies/${company.logo}`}
                 alt={company.name}
@@ -47,6 +48,7 @@ export default function TrustedBySection() {
                 className="object-contain grayscale hover:grayscale-0 transition duration-300"
               />
             </div>
+            </Reveal>
           ))}
         </div>
       </div>
