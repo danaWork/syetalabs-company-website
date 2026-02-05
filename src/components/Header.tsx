@@ -3,12 +3,32 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
+import { motion, useScroll, useMotionValueEvent } from 'framer-motion';
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const { scrollY } = useScroll();
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    const previous = scrollY.getPrevious() || 0;
+    if (latest > previous && latest > 150) {
+      setHidden(true);
+    } else {
+      setHidden(false);
+    }
+  });
 
   return (
-    <nav className="fixed top-4 left-0 right-0 z-50 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between rounded-2xl border border-white/20 bg-white/10 backdrop-blur-xl shadow-lg" style={{ boxShadow: '0 8px 32px rgba(0, 0, 0, 0.1)' }}>
+    <motion.nav 
+      variants={{
+        visible: { y: 0 },
+        hidden: { y: "-150%" },
+      }}
+      animate={hidden ? "hidden" : "visible"}
+      transition={{ duration: 0.35, ease: "easeInOut" }}
+      className="fixed top-4 left-0 right-0 z-50 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between rounded-2xl border border-white/20 bg-white/10 backdrop-blur-xl shadow-lg" style={{ boxShadow: '0 8px 32px rgba(0, 0, 0, 0.1)' }}
+    >
         {/* Brand */}
         <div className="flex items-center gap-3">
           <Link href="/" aria-label="Back to home" className="flex items-center">
@@ -76,6 +96,6 @@ export default function Header() {
             </ul>
           </div>
         )}
-      </nav>
+      </motion.nav>
     );
 }
