@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { COMPANY } from './LegalPage';
 
 export default function Footer() {
   return (
@@ -59,7 +60,7 @@ export default function Footer() {
               <li><Link href="#" className="hover:text-green-500 transition focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0">About Us</Link></li>
               <li><Link href="#" className="hover:text-green-500 transition focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0">Careers</Link></li>
               <li><Link href="#" className="hover:text-green-500 transition focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0">Blog</Link></li>
-              <li><Link href="#" className="hover:text-green-500 transition focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0">Contact</Link></li>
+              <li><Link href="/contact" className="hover:text-green-500 transition focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0">Contact</Link></li>
             </ul>
           </div>
 
@@ -69,13 +70,17 @@ export default function Footer() {
             <ul className="space-y-2 text-sm text-gray-400">
               <li><Link href="#" className="hover:text-green-500 transition focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0">Documentation</Link></li>
               <li><Link href="#" className="hover:text-green-500 transition focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0">Help Center</Link></li>
-              <li><Link href="#" className="hover:text-green-500 transition focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0">Privacy Policy</Link></li>
-              <li><Link href="#" className="hover:text-green-500 transition focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0">Terms of Service</Link></li>
+              <li><Link href="/privacy" className="hover:text-green-500 transition focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0">Privacy Policy</Link></li>
+              <li><Link href="/terms" className="hover:text-green-500 transition focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0">Terms of Service</Link></li>
             </ul>
           </div>
         </div>
 
         <div className="border-t border-gray-700 pt-8 text-center text-sm text-gray-500">
+          <p className="mb-2">
+            {COMPANY.legalName} · Reg. no. {COMPANY.regNo} · {COMPANY.address} ·{' '}
+            <a href={`mailto:${COMPANY.email}`} className="hover:text-green-500">{COMPANY.email}</a>
+          </p>
           <p>&copy; {new Date().getFullYear()} Syeta Labs. All rights reserved.</p>
         </div>
       </div>
