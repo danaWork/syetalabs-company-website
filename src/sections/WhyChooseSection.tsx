@@ -34,7 +34,7 @@ export default function WhyChooseSection() {
           WebkitTextFillColor: 'transparent',
           backgroundClip: 'text',
         }}>
-          Why Choose Seyta Labs?
+          Why Choose Syeta Labs?
         </h2>
         <p className="text-center text-gray-600 mb-16 max-w-2xl mx-auto">
           We deliver innovative solutions that transform your business with cutting-edge technology and expert craftsmanship.

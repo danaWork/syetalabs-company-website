@@ -35,7 +35,7 @@ export default function HeroSection() {
             }}>
               <Image
                 src="/assets/company_logo-hero_section.png"
-                alt="Seyta Labs Hero"
+                alt="Syeta Labs Hero"
                 width={600}
                 height={600}
                 priority
