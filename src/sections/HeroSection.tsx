@@ -1,78 +1,68 @@
-'use client';
+import Link from 'next/link';
 
-import Image from 'next/image';
-import Button from '@/components/Button';
+const facts = [
+  { label: 'Based in', value: 'Kandy, Sri Lanka' },
+  { label: 'Building software since', value: '2020' },
+  { label: 'People we can call on', value: 'About 50, mostly senior engineers and tech leads' },
+  { label: 'Upwork job success', value: '100%' },
+];
 
 export default function HeroSection() {
-  const heroPhrases = [
-    'AI POWERED',
-    'BLOCK CHAIN BASED',
-    'WORKERS COOPERATIVE'
-  ];
   return (
-    <section className="py-32 md:py-40 min-h-screen relative overflow-hidden">
-      {/* Background Image */}
-      <div className="absolute inset-0 z-0">
-        <Image
-          src="/assets/michael-dziedzic-nbW-kaz2BlE-unsplash.webp"
-          alt="Background"
-          fill
-          priority
-          className="object-cover"
-          quality={75}
-        />
-        {/* Overlay for readability */}
-        <div className="absolute inset-0 bg-gradient-to-br from-[#f2fff9ff]/50 via-[#f2fff9ff]/50 to-[#f2fff9ff]/30" />
-      </div>
-
-      {/* Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="flex flex-col md:grid md:grid-cols-2 gap-12 items-center">
-          {/* Right Image - Appears first on mobile */}
-          <div className="flex justify-end md:col-span-1 md:order-last">
-            <div className="drop-shadow-2xl" style={{ 
-              filter: 'drop-shadow(0 30px 60px rgba(0, 0, 0, 0.35))'
-            }}>
-              <Image
-                src="/assets/company_logo-hero_section.png"
-                alt="Syeta Labs Hero"
-                width={600}
-                height={600}
-                priority
-              />
-            </div>
-          </div>
-
-          {/* Left Content */}
-          <div className="md:order-first">
-            <div className="mb-12 space-y-2">
-              {heroPhrases.map((phrase) => (
-                <h1 
-                  key={phrase}
-                  className="text-5xl md:text-6xl font-bold drop-shadow-md md:drop-shadow-lg"
-                  style={{
-                    background: 'linear-gradient(to right, #012a38 20%, #04d442ff 80%)',
-                    WebkitBackgroundClip: 'text',
-                    WebkitTextFillColor: 'transparent',
-                    backgroundClip: 'text',
-                  }}
-                >
-                  {phrase}
-                </h1>
-              ))}
-            </div>
-
-            {/* <p className="text-gray-600 mb-8 text-lg">
-              Transform your business with cutting-edge blockchain technology and AI-powered solutions.
-            </p> */}
-
-            <div className="flex gap-4">
-              <Button variant="primary" href="/contact" style={{ borderRadius: '12px' }}>Start Your Project</Button>
-              <Button variant="secondary" href="https://www.canva.com/design/DAG7AR0ruu0/0hMZOBHPeUByv4rdrOWnxw/view?utm_content=DAG7AR0ruu0&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hc8aa6f09ad" 
-                      target="_blank" rel="noopener noreferrer">Pitch Deck</Button>
-            </div>
+    <section className="relative overflow-hidden">
+      <div className="mx-auto grid max-w-6xl gap-14 px-5 pt-16 pb-20 sm:px-8 md:pt-24 lg:grid-cols-[1.35fr_1fr] lg:gap-16 lg:pb-28">
+        <div>
+          <p className="mb-6 text-sm font-medium tracking-wide text-moss">
+            A small software studio in Sri Lanka
+          </p>
+          <h1 className="font-serif text-[2.6rem] leading-[1.08] font-medium tracking-tight text-ink sm:text-6xl">
+            Experienced people for your team, and a few{' '}
+            <span className="scribble italic">useful</span> products of our own.
+          </h1>
+          <p className="mt-7 max-w-xl text-lg leading-relaxed text-ink-soft">
+            We put senior developers, designers and finance people on your
+            project, by the hour or as a whole team. We also build simple AI
+            tools for small businesses, starting with a WhatsApp assistant
+            that answers your customers in Sinhala, Tamil or English.
+          </p>
+          <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <Link
+              href="/contact"
+              className="rounded-full bg-ink px-6 py-3 font-medium text-paper transition hover:bg-moss"
+            >
+              Tell us what you&apos;re building
+            </Link>
+            <Link
+              href="#teams"
+              className="font-medium text-ink underline decoration-leaf decoration-2 underline-offset-[6px] hover:decoration-ink"
+            >
+              See how teams work
+            </Link>
           </div>
         </div>
+
+        <aside className="self-center">
+          <div className="rotate-[0.6deg] rounded-sm border border-line bg-[#fffdf8] p-7 shadow-[0_1px_0_#ddd3c3,0_18px_40px_-24px_rgba(1,42,56,0.35)]">
+            <p className="font-serif text-xl leading-snug text-ink">
+              &ldquo;When you write to us, I read it, and I&apos;ll tell you
+              honestly whether we&apos;re the right people for the job.&rdquo;
+            </p>
+            <p className="mt-4 text-sm text-ink-soft">
+              Danushka Ariyarathne, founder
+            </p>
+          </div>
+
+          <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-6">
+            {facts.map((f) => (
+              <div key={f.label}>
+                <dt className="text-xs uppercase tracking-wider text-ink-soft/80">
+                  {f.label}
+                </dt>
+                <dd className="mt-1 text-[15px] font-medium text-ink">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </aside>
       </div>
     </section>
   );

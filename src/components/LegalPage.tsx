@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Header from "./Header";
 
 export const COMPANY = {
   legalName: "Syeta Labs (Private) Limited",
@@ -9,11 +10,13 @@ export const COMPANY = {
 
 export default function LegalPage({ title, updated, children }: { title: string; updated: string; children: React.ReactNode }) {
   return (
-    <main className="bg-gray-50 min-h-screen py-16 px-4">
-      <article className="max-w-3xl mx-auto bg-white rounded-2xl shadow-sm p-8 sm:p-12 text-gray-700 leading-relaxed [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-gray-900 [&_h2]:mt-8 [&_h2]:mb-3 [&_p]:mb-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-4 [&_li]:mb-1 [&_a]:text-green-700 [&_a]:underline">
+    <>
+    <Header />
+    <main className="min-h-screen px-5 py-16 sm:px-8">
+      <article className="mx-auto max-w-3xl text-ink-soft leading-relaxed [&_h2]:font-serif [&_h2]:text-2xl [&_h2]:font-medium [&_h2]:text-ink [&_h2]:mt-10 [&_h2]:mb-3 [&_p]:mb-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-4 [&_li]:mb-1 [&_a]:text-moss [&_a]:underline">
         <Link href="/" className="text-sm !no-underline">← Back to home</Link>
-        <h1 className="text-3xl font-bold text-gray-900 mt-4 mb-2">{title}</h1>
-        <p className="text-sm text-gray-500">Last updated: {updated}</p>
+        <h1 className="mt-4 mb-2 font-serif text-4xl font-medium text-ink">{title}</h1>
+        <p className="text-sm">Last updated: {updated}</p>
         {children}
         <h2>Contact us</h2>
         <p>
@@ -23,5 +26,6 @@ export default function LegalPage({ title, updated, children }: { title: string;
         </p>
       </article>
     </main>
+    </>
   );
 }

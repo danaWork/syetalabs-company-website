@@ -1,11 +1,11 @@
 import Header from '@/components/Header';
-import Footer from '@/components/Footer';
 import HeroSection from '@/sections/HeroSection';
-import VisionMissionSection from '@/sections/VisionMissionSection';
-import GoalsSection from '@/sections/GoalsSection';
-import ServicesSection from '@/sections/ServicesSection';
-import TrustedBySection from '@/sections/TrustedBySection';
-import WhyChooseSection from '@/sections/WhyChooseSection';
+import WhatWeDoSection from '@/sections/WhatWeDoSection';
+import TeamsSection from '@/sections/TeamsSection';
+import ProductsSection from '@/sections/ProductsSection';
+import HowWeWorkSection from '@/sections/HowWeWorkSection';
+import PastClientsSection from '@/sections/PastClientsSection';
+import StorySection from '@/sections/StorySection';
 import EventsSection from '@/sections/EventsSection';
 import CTASection from '@/sections/CTASection';
 
@@ -15,11 +15,12 @@ export default function Home() {
       <Header />
       <main>
         <HeroSection />
-        <VisionMissionSection />
-        <GoalsSection />
-        <ServicesSection />
-        <TrustedBySection />
-        <WhyChooseSection />
+        <WhatWeDoSection />
+        <TeamsSection />
+        <ProductsSection />
+        <HowWeWorkSection />
+        <PastClientsSection />
+        <StorySection />
         <EventsSection />
         <CTASection />
       </main>
