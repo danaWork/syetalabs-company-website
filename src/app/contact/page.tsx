@@ -25,12 +25,20 @@ const TOPICS: Record<string, { value: string; hint: string }> = {
     value: "WhatsApp assistant pilot",
     hint: "What does your business do, and what do customers usually ask you on WhatsApp?",
   },
+  finance: {
+    value: "Finance or accounting team",
+    hint: "What does your finance function look like today, and where do you need help?",
+  },
   lendroots: {
     value: "LendRoots",
     hint: "Tell us a little about your lending business and how you manage loans today.",
   },
+  crowdfunding: {
+    value: "Crowdfunding platform",
+    hint: "Who would run the platform, and what kind of campaigns do you have in mind?",
+  },
   network: {
-    value: "Join the talent network",
+    value: "Careers and talent network",
     hint: "What do you do, how many years have you been at it, and how many hours a week could you give?",
   },
   other: {
@@ -100,10 +108,10 @@ export default function ContactPage() {
       <main className="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24">
         {submitted ? (
           <div className="mx-auto max-w-xl py-10">
-            <p className="font-serif text-5xl text-moss">Thank you.</p>
+            <p className="text-5xl font-semibold tracking-tight text-moss">Thank you.</p>
             <p className="mt-5 text-lg leading-relaxed text-ink-soft">
-              Your message is with us. A real person will read it and reply
-              within three working days, usually sooner.
+              Your message is with us. Our founder will reply within three
+              working days, usually sooner.
             </p>
             <Link
               href="/"
@@ -115,12 +123,12 @@ export default function ContactPage() {
         ) : (
           <div className="grid gap-14 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
             <div>
-              <h1 className="font-serif text-4xl leading-tight font-medium text-ink sm:text-5xl">
-                Tell us what you&apos;re working on.
+              <h1 className="text-4xl leading-tight font-semibold tracking-[-0.03em] text-ink sm:text-5xl">
+                Let&apos;s build your team.
               </h1>
               <p className="mt-5 text-lg leading-relaxed text-ink-soft">
-                A few lines is plenty. We&apos;ll read it properly, ask any
-                questions we have, and tell you honestly whether we can help.
+                Share a few details and our founder will get back to you
+                with next steps, usually within three working days.
               </p>
               <dl className="mt-10 space-y-5 border-t border-line pt-6 text-[15px]">
                 <div>

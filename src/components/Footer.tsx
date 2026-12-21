@@ -12,37 +12,38 @@ const socials = [
 
 const columns = [
   {
-    title: 'What we do',
+    title: 'Syeta Tech',
     links: [
-      { href: '/#teams', label: 'Syeta Teams' },
-      { href: '/#products', label: 'WhatsApp assistant' },
-      { href: '/#products', label: 'LendRoots' },
-      { href: '/#how-we-work', label: 'How we work' },
+      { href: '/tech#services', label: 'Dedicated teams' },
+      { href: '/tech#services', label: 'Staff augmentation' },
+      { href: '/tech#services', label: 'Product engineering' },
+      { href: '/tech#products', label: 'Syeta AI for WhatsApp' },
+    ],
+  },
+  {
+    title: 'Syeta Finance',
+    links: [
+      { href: '/finance#services', label: 'Finance teams' },
+      { href: '/finance#lendroots', label: 'LendRoots' },
+      { href: '/finance#crowdfunding', label: 'Crowdfunding platform' },
+      { href: '/finance#services', label: 'Fintech engineering' },
     ],
   },
   {
     title: 'Company',
     links: [
-      { href: '/#story', label: 'Our story' },
-      { href: 'https://blog.syetalabs.org/', label: 'Blog' },
+      { href: '/#about', label: 'About' },
+      { href: '/contact?topic=network', label: 'Careers' },
+      { href: 'https://blog.syetalabs.org/', label: 'Insights' },
       { href: '/#events', label: 'Events' },
-      { href: '/contact?topic=network', label: 'Join the network' },
-    ],
-  },
-  {
-    title: 'Get in touch',
-    links: [
-      { href: '/contact', label: 'Contact form' },
-      { href: `mailto:${COMPANY.email}`, label: COMPANY.email },
-      { href: '/privacy', label: 'Privacy policy' },
-      { href: '/terms', label: 'Terms of service' },
+      { href: '/contact', label: 'Contact' },
     ],
   },
 ];
 
 export default function Footer() {
   return (
-    <footer className="bg-ink text-paper/70">
+    <footer className="border-t border-white/10 bg-night text-white/60">
       <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div>
@@ -53,7 +54,7 @@ export default function Footer() {
               height={36}
             />
             <p className="mt-5 max-w-xs leading-relaxed">
-              Senior Sri Lankan teams and simple AI products. Made in Kandy.
+              Dedicated engineering and finance teams, and the software products that power them.
             </p>
             <div className="mt-6 flex gap-4">
               {socials.map((s) => (
@@ -73,7 +74,7 @@ export default function Footer() {
 
           {columns.map((c) => (
             <div key={c.title}>
-              <h4 className="text-sm font-medium text-paper">{c.title}</h4>
+              <h4 className="text-sm font-medium text-white">{c.title}</h4>
               <ul className="mt-4 space-y-2.5 text-[15px]">
                 {c.links.map((l) => (
                   <li key={l.label}>
@@ -87,11 +88,16 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-14 border-t border-paper/15 pt-6 text-sm text-paper/50">
+        <div className="mt-14 border-t border-white/10 pt-6 text-sm text-white/45">
           <p>
             {COMPANY.legalName} · Reg. no. {COMPANY.regNo} · {COMPANY.address}
           </p>
-          <p className="mt-1">&copy; {new Date().getFullYear()} Syeta Labs</p>
+          <p className="mt-1 flex flex-wrap gap-x-5 gap-y-1">
+            <span>&copy; {new Date().getFullYear()} Syeta Labs</span>
+            <Link href="/privacy" className="hover:text-leaf">Privacy policy</Link>
+            <Link href="/terms" className="hover:text-leaf">Terms of service</Link>
+            <a href={`mailto:${COMPANY.email}`} className="hover:text-leaf">{COMPANY.email}</a>
+          </p>
         </div>
       </div>
     </footer>

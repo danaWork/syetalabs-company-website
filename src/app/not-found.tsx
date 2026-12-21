@@ -7,12 +7,11 @@ export default function NotFound() {
       <Header />
       <main className="mx-auto flex min-h-[60vh] max-w-2xl flex-col justify-center px-5 py-24 sm:px-8">
         <p className="font-mono text-sm text-ink-soft">404</p>
-        <h1 className="mt-3 font-serif text-4xl font-medium text-ink sm:text-5xl">
+        <h1 className="mt-3 text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
           This page isn&apos;t here.
         </h1>
         <p className="mt-5 text-lg leading-relaxed text-ink-soft">
-          It may have moved when we rebuilt the site, or the link has a typo.
-          The home page will get you back on track.
+          The page may have moved, or the link may be mistyped.
         </p>
         <Link
           href="/"

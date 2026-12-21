@@ -8,23 +8,16 @@ const companies = [
   { name: 'SilverLeap', logo: 'silver.png' },
 ];
 
-export default function PastClientsSection() {
+export default function PastClientsSection({ label = 'Trusted by teams at' }: { label?: string }) {
+  const row = [...companies, ...companies, ...companies, ...companies];
   return (
-    <section className="border-y border-line">
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-14 sm:px-8 md:flex-row md:items-center md:gap-12">
-        <p className="shrink-0 text-sm leading-snug text-ink-soft md:w-40">
-          Some of the teams we&apos;ve worked with
-        </p>
-        <ul className="grid flex-1 grid-cols-3 items-center gap-6 sm:grid-cols-5">
-          {companies.map((c) => (
-            <li key={c.name} className="flex justify-center rounded-md bg-[#2b3f47] p-2">
-              <Image
-                src={`/assets/other-companies/${c.logo}`}
-                alt={c.name}
-                width={120}
-                height={120}
-                className="h-16 w-auto object-contain"
-              />
+    <section className="border-b border-white/10 bg-night py-12 text-white">
+      <p className="text-center text-xs font-semibold tracking-[0.18em] text-white/45 uppercase">{label}</p>
+      <div className="relative mt-8 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
+        <ul className="animate-marquee flex w-max items-center gap-6">
+          {row.map((c, i) => (
+            <li key={i} className="flex h-20 w-44 shrink-0 items-center justify-center rounded-xl bg-white px-4" aria-hidden={i >= companies.length}>
+              <Image src={`/assets/other-companies/${c.logo}`} alt={c.name} width={110} height={110} className="h-16 w-auto object-contain" />
             </li>
           ))}
         </ul>

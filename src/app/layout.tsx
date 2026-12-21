@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Fraunces } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import ContactQuickCard from "@/components/ContactQuickCard";
 import Footer from "@/components/Footer";
 import "./globals.css";
@@ -14,22 +14,15 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["opsz", "SOFT"],
-});
-
 export const metadata: Metadata = {
-  title: "Syeta Labs | Senior Sri Lankan teams and simple AI products",
+  title: { default: "Syeta Labs | Engineering and finance teams from Sri Lanka", template: "%s | Syeta Labs" },
   description:
-    "A small software studio in Kandy, Sri Lanka. We put experienced developers, designers and finance people on your project, and build simple AI products, starting with a WhatsApp assistant for local businesses.",
+    "Syeta Labs builds dedicated engineering and finance teams from Sri Lanka, and builds software products: AI on WhatsApp, LendRoots lending software and a crowdfunding platform.",
   metadataBase: new URL("https://syetalabs.org"),
   openGraph: {
     title: "Syeta Labs",
     description:
-      "Senior Sri Lankan engineers for your team, and a few products of our own.",
+      "Dedicated engineering and finance teams, and the software products that power them.",
     url: "https://syetalabs.org",
     siteName: "Syeta Labs",
     type: "website",
@@ -48,7 +41,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         {children}
         <ContactQuickCard
