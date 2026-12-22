@@ -91,7 +91,7 @@ export default function Footer() {
 
         <div className="mt-14 border-t border-white/10 pt-6 text-sm text-white/45">
           <p>
-            {COMPANY.legalName} · Reg. no. {COMPANY.regNo} · {COMPANY.address}
+            {COMPANY.legalName}, Reg. no. {COMPANY.regNo}, {COMPANY.address}
           </p>
           <p className="mt-1 flex flex-wrap gap-x-5 gap-y-1">
             <span>&copy; {new Date().getFullYear()} Syeta Labs</span>

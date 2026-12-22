@@ -12,7 +12,7 @@ export default function PastClientsSection({ label = 'Trusted by teams at' }: { 
   const row = [...companies, ...companies, ...companies, ...companies];
   return (
     <section className="border-b border-white/10 bg-night py-12 text-white">
-      <p className="text-center text-xs font-semibold tracking-[0.18em] text-white/45 uppercase">{label}</p>
+      <p className="text-center text-sm font-medium text-white/55">{label}</p>
       <div className="relative mt-8 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
         <ul className="animate-marquee flex w-max items-center gap-6">
           {row.map((c, i) => (

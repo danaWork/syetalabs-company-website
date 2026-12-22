@@ -93,7 +93,7 @@ export default function FinancePage() {
         <DarkHero
           accent="sky"
           eyebrow="Syeta Finance"
-          title={<>Technology and talent for <span className="text-sky">modern finance.</span></>}
+          title="Technology and talent for modern finance."
           lead="Finance teams for your back office, and the software behind modern lending and fundraising, from people who have built for the finance sector."
           actions={
             <>
@@ -117,7 +117,7 @@ export default function FinancePage() {
           <div className="mx-auto flex max-w-[76rem] flex-col items-start gap-8 rounded-3xl bg-white p-10 md:flex-row md:items-center md:gap-12">
             <Image src="/assets/other-companies/download (6).png" alt="LB Finance" width={120} height={120} className="h-24 w-24 shrink-0 object-contain" />
             <div>
-              <p className="text-xs font-semibold tracking-[0.14em] text-sky-deep uppercase">Track record</p>
+              <p className="text-[15px] font-medium text-sky-deep">Track record</p>
               <p className="mt-3 text-2xl leading-snug font-semibold tracking-tight text-ink">
                 Our engineers built a mobile wallet for LB Finance, one of Sri Lanka&apos;s leading finance companies.
               </p>
@@ -132,7 +132,7 @@ export default function FinancePage() {
               <Image src="/assets/products/lendroots-logo-v2.png" alt="LendRoots, grow together, rooted in trust" width={640} height={454} className="mb-8 h-24 w-auto" />
               <SectionHeading
                 accent="sky"
-                eyebrow="LendRoots · Early access"
+                eyebrow="Early access for lenders"
                 title="Lending software for finance and microfinance companies."
                 lead="LendRoots brings the full loan lifecycle into one platform, built for how lending works in Sri Lanka."
               />
@@ -151,7 +151,7 @@ export default function FinancePage() {
             </div>
             <SectionHeading
               accent="sky"
-              eyebrow="Syeta Crowdfunding · In development"
+              eyebrow="In development"
               title="A crowdfunding platform you can run under your own brand."
               lead="White-label software for organisations that raise funds from a community: campaigns, investors, payments and reporting in one system, designed to be operated within local regulations."
             />

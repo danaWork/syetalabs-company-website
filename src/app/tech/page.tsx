@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import Header from '@/components/Header';
 import PastClientsSection from '@/sections/PastClientsSection';
 import { ClosingCTA, DarkHero, FeatureGrid, GhostButton, Icon, PrimaryButton, Process, SectionHeading } from '@/sections/blocks';
-import { TeamPanel, WhatsAppMock } from '@/sections/mocks';
+import { TeamPanel } from '@/sections/mocks';
+import { ChatDemo } from '@/components/interactive';
 import { RELIGIOUS_AI_URL } from '@/data/company';
 
 export const metadata: Metadata = {
@@ -68,7 +69,7 @@ export default function TechPage() {
       <main>
         <DarkHero
           eyebrow="Syeta Tech"
-          title={<>Senior engineering teams that <span className="text-leaf">ship.</span></>}
+          title="Senior engineering teams that ship."
           lead="Dedicated developers, tech leads, designers and QA engineers who join your team and deliver from the first sprint."
           actions={
             <>
@@ -131,14 +132,14 @@ export default function TechPage() {
                 <PrimaryButton href="/contact?topic=whatsapp">Join the pilot programme</PrimaryButton>
               </div>
             </div>
-            <WhatsAppMock />
+            <ChatDemo />
           </div>
         </section>
 
         <section className="bg-night-2 py-20 text-white">
           <div className="mx-auto flex max-w-7xl flex-col gap-10 px-5 sm:px-8 md:flex-row md:items-center md:justify-between">
             <div className="max-w-2xl">
-              <p className="text-[13px] font-semibold tracking-[0.14em] text-leaf uppercase">Live product</p>
+              <p className="text-[15px] font-medium text-leaf">Live product</p>
               <h2 className="mt-4 text-3xl leading-tight font-semibold tracking-[-0.03em] sm:text-4xl">Multi-Religious AI Chatbot</h2>
               <p className="mt-4 text-lg leading-relaxed text-white/65">
                 Built by Syeta Labs: an AI companion that answers questions about the teachings of different faiths,

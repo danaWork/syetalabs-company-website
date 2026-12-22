@@ -67,7 +67,12 @@ export default function ContactPage() {
 
   // Preselect the topic when someone arrives from a link like /contact?topic=whatsapp
   useEffect(() => {
-    const topic = new URLSearchParams(window.location.search).get("topic");
+    const params = new URLSearchParams(window.location.search);
+    const topic = params.get("topic");
+    const team = params.get("team");
+    if (team) {
+      setFormData((prev) => ({ ...prev, message: `We'd like a remote team with: ${team.slice(0, 600)}.\n\n` }));
+    }
     if (topic && TOPICS[topic]) {
       setFormData((prev) => ({ ...prev, inquiryType: TOPICS[topic].value }));
     }

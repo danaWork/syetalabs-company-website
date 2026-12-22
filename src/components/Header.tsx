@@ -89,7 +89,7 @@ export default function Header() {
           <Image src="/assets/SyetaLogo-Alternative.png" alt="Syeta Labs" width={112} height={37} priority />
           {division !== 'group' && (
             <span className={`hidden border-l border-white/20 pl-3 text-sm font-semibold tracking-wide sm:inline ${division === 'tech' ? 'text-leaf' : 'text-sky'}`}>
-              {division === 'tech' ? 'TECH' : 'FINANCE'}
+              {division === 'tech' ? 'Tech' : 'Finance'}
             </span>
           )}
         </Link>

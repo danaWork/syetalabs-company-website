@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { CountUp } from '@/components/interactive';
 import Image from 'next/image';
 
 export type Accent = 'leaf' | 'sky';
@@ -8,14 +9,9 @@ const accentBg: Record<Accent, string> = {
   leaf: 'bg-leaf text-night hover:bg-white',
   sky: 'bg-sky text-night hover:bg-white',
 };
-const accentGlow: Record<Accent, string> = {
-  leaf: 'radial-gradient(60% 60% at 75% 20%, rgba(4,212,66,0.22) 0%, rgba(4,212,66,0) 70%)',
-  sky: 'radial-gradient(60% 60% at 75% 20%, rgba(58,168,255,0.25) 0%, rgba(58,168,255,0) 70%)',
-};
-
 export function Eyebrow({ children, accent = 'leaf', dark = false }: { children: React.ReactNode; accent?: Accent; dark?: boolean }) {
   return (
-    <p className={`text-[13px] font-semibold tracking-[0.14em] uppercase ${dark ? accentText[accent] : accent === 'leaf' ? 'text-moss' : 'text-sky-deep'}`}>
+    <p className={`text-[15px] font-medium ${dark ? accentText[accent] : accent === 'leaf' ? 'text-moss' : 'text-sky-deep'}`}>
       {children}
     </p>
   );
@@ -25,7 +21,6 @@ export function PrimaryButton({ href, children, accent = 'leaf' }: { href: strin
   return (
     <Link href={href} className={`inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-semibold transition ${accentBg[accent]}`}>
       {children}
-      <span aria-hidden>&rarr;</span>
     </Link>
   );
 }
@@ -55,10 +50,8 @@ export function DarkHero({
 }) {
   return (
     <section className="relative overflow-hidden bg-night text-white">
-      <div className="bg-grid pointer-events-none absolute inset-0" />
-      <div className="pointer-events-none absolute inset-0" style={{ background: accentGlow[accent] }} />
       <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 pt-20 pb-24 sm:px-8 md:pt-28 md:pb-32 lg:grid-cols-[1.25fr_1fr]">
-        <div>
+        <div className="hero-rise">
           <Eyebrow accent={accent} dark>{eyebrow}</Eyebrow>
           <h1 className="mt-6 text-[2.75rem] leading-[1.02] font-semibold tracking-[-0.035em] sm:text-6xl lg:text-7xl">
             {title}
@@ -66,7 +59,7 @@ export function DarkHero({
           <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/70 sm:text-xl">{lead}</p>
           <div className="mt-10 flex flex-wrap gap-4">{actions}</div>
         </div>
-        {aside && <div className="relative">{aside}</div>}
+        {aside && <div className="hero-aside relative">{aside}</div>}
       </div>
     </section>
   );
@@ -104,7 +97,7 @@ export function Stats({ items, dark = false }: { items: { value: string; label: 
       {items.map((s) => (
         <div key={s.label} className={`p-7 sm:p-8 ${dark ? 'bg-night-2' : 'bg-white'}`}>
           <dt className={`text-sm ${dark ? 'text-white/60' : 'text-ink-soft'}`}>{s.label}</dt>
-          <dd className={`mt-2 text-4xl font-semibold tracking-tight sm:text-5xl ${dark ? 'text-white' : 'text-ink'}`}>{s.value}</dd>
+          <dd className={`mt-2 text-4xl font-semibold tracking-tight sm:text-5xl ${dark ? 'text-white' : 'text-ink'}`}><CountUp value={s.value} /></dd>
         </div>
       ))}
     </dl>
@@ -174,7 +167,6 @@ export function ClosingCTA({
   return (
     <section className="bg-white px-5 py-24 sm:px-8">
       <div className="relative mx-auto max-w-[76rem] overflow-hidden rounded-3xl bg-night px-8 py-16 text-white sm:px-14 sm:py-20">
-        <div className="pointer-events-none absolute inset-0" style={{ background: accentGlow[accent] }} />
         <div className="relative grid items-center gap-12 lg:grid-cols-[1.4fr_1fr]">
           <div>
             <h2 className="text-4xl leading-[1.05] font-semibold tracking-[-0.03em] sm:text-5xl">{title}</h2>

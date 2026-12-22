@@ -18,7 +18,7 @@ export const products: Product[] = [
   {
     name: 'Multi-Religious AI Chatbot',
     division: 'Syeta Tech',
-    status: 'Live · Try it now',
+    status: 'Live now',
     body: 'An AI companion that answers questions about the teachings of different faiths, respectfully and side by side.',
     href: RELIGIOUS_AI_URL,
     external: true,

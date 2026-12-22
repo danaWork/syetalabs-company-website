@@ -1,10 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import Header from '@/components/Header';
+import { TeamBuilder } from '@/components/interactive';
 import PastClientsSection from '@/sections/PastClientsSection';
 import { ClosingCTA, DarkHero, GhostButton, Icon, PrimaryButton, Process, SectionHeading, Stats } from '@/sections/blocks';
 import { GroupOverviewPanel } from '@/sections/mocks';
-import { products, remoteFunctions } from '@/data/company';
+import { products } from '@/data/company';
 
 const divisions = [
   {
@@ -59,12 +60,12 @@ export default function Home() {
       <Header />
       <main>
         <DarkHero
-          eyebrow="Syeta Labs Group · Sri Lanka"
-          title={<>Remote teams, software and AI.<br /><span className="text-white/55">One partner for all of it.</span></>}
+          eyebrow="Syeta Labs Group, Sri Lanka"
+          title={<>Remote teams, software and AI.<br />One partner for all of it.</>}
           lead="We build dedicated remote teams for any function, from engineering and finance to marketing, sales, support, data entry and recovery. And we build our own AI and fintech products."
           actions={
             <>
-              <PrimaryButton href="/contact?topic=remote">Build your team</PrimaryButton>
+              <PrimaryButton href="#remote-teams">Build your team</PrimaryButton>
               <GhostButton href="#remote-teams">See what we do</GhostButton>
             </>
           }
@@ -85,18 +86,8 @@ export default function Home() {
               remote teams for almost any business function, so you can scale without opening a new office.
             </p>
           </div>
-          <ul className="mt-14 grid gap-px overflow-hidden rounded-2xl bg-line sm:grid-cols-2 lg:grid-cols-4">
-            {remoteFunctions.map((f) => (
-              <li key={f.name} className="bg-white p-6">
-                <p className="font-semibold text-ink">{f.name}</p>
-                <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{f.detail}</p>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-10 flex flex-wrap items-center gap-6">
-            <PrimaryButton href="/contact?topic=remote">Tell us the team you need</PrimaryButton>
-            <p className="text-ink-soft">Don&apos;t see your function? Ask us. Chances are we can staff it.</p>
-          </div>
+          <TeamBuilder />
+          <p className="mt-6 text-ink-soft">Don&apos;t see your function? Ask us. Chances are we can staff it.</p>
         </section>
 
         {/* About */}
@@ -164,7 +155,7 @@ export default function Home() {
                   <div className="flex items-center gap-3">
                     <span className={`h-2.5 w-2.5 rounded-full ${d.dot}`} />
                     <span className="text-xl font-semibold">{d.name}</span>
-                    <span className="ml-auto text-xs tracking-wider text-white/45 uppercase">{d.tag}</span>
+                    <span className="ml-auto text-sm text-white/55">{d.tag}</span>
                   </div>
                   <h3 className="mt-10 text-3xl leading-tight font-semibold tracking-tight">{d.title}</h3>
                   <p className="mt-4 leading-relaxed text-white/60">{d.body}</p>
@@ -176,7 +167,7 @@ export default function Home() {
                     ))}
                   </ul>
                   <span className={`mt-10 inline-flex items-center gap-2 font-semibold ${d.accent}`}>
-                    Visit {d.name} <span className="transition group-hover:translate-x-1">&rarr;</span>
+                    Visit {d.name}
                   </span>
                 </Link>
               ))}
@@ -201,12 +192,11 @@ export default function Home() {
                 ) : (
                   <div className={`flex h-12 w-12 items-center justify-center rounded-xl ${p.tone === 'leaf' ? 'bg-leaf/12 text-moss' : 'bg-sky/12 text-sky-deep'}`}>{Icon[p.icon]}</div>
                 )}
-                <p className="mt-6 text-xs font-semibold tracking-wider text-ink-soft uppercase">{p.division}</p>
+                <p className="mt-6 text-sm font-medium text-ink-soft">{p.division}</p>
                 <h3 className="mt-1 text-xl font-semibold tracking-tight text-ink">{p.name}</h3>
                 <p className="mt-3 flex-1 leading-relaxed text-ink-soft">{p.body}</p>
                 <p className="mt-6 flex items-center justify-between text-sm">
                   <span className={`rounded-full px-3 py-1 font-medium ${p.external ? 'bg-leaf/15 text-moss' : 'bg-paper-deep text-ink-soft'}`}>{p.status}</span>
-                  <span className="font-semibold text-ink transition group-hover:translate-x-1">&rarr;</span>
                 </p>
               </Link>
             ))}

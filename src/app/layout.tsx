@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Schibsted_Grotesk, Geist_Mono } from "next/font/google";
 import ContactQuickCard from "@/components/ContactQuickCard";
 import Footer from "@/components/Footer";
 import "./globals.css";
 
-const geistSans = Geist({
+const geistSans = Schibsted_Grotesk({
   variable: "--font-geist-sans",
   subsets: ["latin"],
 });

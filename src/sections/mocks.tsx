@@ -17,7 +17,7 @@ export function WhatsAppMock() {
         <div className="flex h-8 w-8 items-center justify-center rounded-full bg-white/20 text-sm font-semibold">K</div>
         <div>
           <p className="text-sm leading-tight font-semibold">Kandy Bakes</p>
-          <p className="text-xs text-white/70">AI assistant · online</p>
+          <p className="text-xs text-white/70">AI assistant, online</p>
         </div>
       </div>
       <div className="space-y-2">
@@ -31,19 +31,19 @@ export function WhatsAppMock() {
 }
 
 const financeTeam = [
-  { initials: 'FM', role: 'Finance Manager', meta: 'ACCA · 10 yrs', status: 'Active' },
-  { initials: 'SA', role: 'Senior Accountant', meta: 'CA · 7 yrs', status: 'Active' },
+  { initials: 'FM', role: 'Finance Manager', meta: 'ACCA, 10 yrs', status: 'Active' },
+  { initials: 'SA', role: 'Senior Accountant', meta: 'CA, 7 yrs', status: 'Active' },
   { initials: 'AC', role: 'Accounts Executive', meta: 'Xero, QuickBooks', status: 'Active' },
   { initials: 'PY', role: 'Payroll Specialist', meta: '5 yrs', status: 'Onboarding' },
-  { initials: 'FE', role: 'Fintech Engineer', meta: 'Payments · 8 yrs', status: 'Onboarding' },
+  { initials: 'FE', role: 'Fintech Engineer', meta: 'Payments, 8 yrs', status: 'Onboarding' },
 ];
 
 const team = [
-  { initials: 'TL', role: 'Tech Lead', meta: '11 yrs · Java, AWS', status: 'Active' },
-  { initials: 'SE', role: 'Senior Engineer', meta: '8 yrs · React, Node', status: 'Active' },
-  { initials: 'SE', role: 'Senior Engineer', meta: '7 yrs · Flutter', status: 'Active' },
-  { initials: 'QA', role: 'QA Engineer', meta: '6 yrs · Automation', status: 'Onboarding' },
-  { initials: 'UX', role: 'Product Designer', meta: '6 yrs · Figma', status: 'Onboarding' },
+  { initials: 'TL', role: 'Tech Lead', meta: '11 yrs, Java and AWS', status: 'Active' },
+  { initials: 'SE', role: 'Senior Engineer', meta: '8 yrs, React and Node', status: 'Active' },
+  { initials: 'SE', role: 'Senior Engineer', meta: '7 yrs, Flutter', status: 'Active' },
+  { initials: 'QA', role: 'QA Engineer', meta: '6 yrs, automation', status: 'Onboarding' },
+  { initials: 'UX', role: 'Product Designer', meta: '6 yrs, Figma', status: 'Onboarding' },
 ];
 
 export function TeamPanel({ variant = 'tech' }: { variant?: 'tech' | 'finance' }) {
@@ -54,8 +54,8 @@ export function TeamPanel({ variant = 'tech' }: { variant?: 'tech' | 'finance' }
     <div className="rounded-2xl border border-white/10 bg-night-2/90 p-6 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.7)] backdrop-blur">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-xs tracking-wider text-white/50 uppercase">Your dedicated team</p>
-          <p className="mt-1 text-lg font-semibold text-white">{finance ? 'Finance team' : 'Product squad'} · 5 people</p>
+          <p className="text-sm text-white/55">Your dedicated team</p>
+          <p className="mt-1 text-lg font-semibold text-white">{finance ? 'Finance team' : 'Product squad'}, 5 people</p>
         </div>
         <span className={`rounded-full px-3 py-1 text-xs font-semibold ${finance ? 'bg-sky/15 text-sky' : 'bg-leaf/15 text-leaf'}`}>Live in 2 weeks</span>
       </div>
@@ -83,7 +83,7 @@ export function LoanPanel() {
     <div className="rounded-2xl border border-white/10 bg-night-2/90 p-6 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.7)] backdrop-blur">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-xs tracking-wider text-white/50 uppercase">LendRoots · Portfolio</p>
+          <p className="text-sm text-white/55">LendRoots portfolio</p>
           <p className="mt-1 text-lg font-semibold text-white">Branch overview</p>
         </div>
         <span className="rounded-full bg-sky/15 px-3 py-1 text-xs font-semibold text-sky">This month</span>
@@ -125,14 +125,13 @@ const pillars = [
 export function GroupOverviewPanel() {
   return (
     <div className="rounded-2xl border border-white/10 bg-night-2/90 p-5 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.7)] backdrop-blur sm:p-6">
-      <p className="text-xs tracking-wider text-white/50 uppercase">Syeta Labs at a glance</p>
+      <p className="text-sm text-white/55">Syeta Labs at a glance</p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         {pillars.map((p) => (
           <a key={p.name} href={p.href} className="group rounded-xl border border-white/10 bg-white/[0.03] p-4 transition hover:border-white/30 hover:bg-white/[0.06]">
             <p className="flex items-center gap-2 font-semibold text-white">
               <span className={`h-2 w-2 rounded-full ${p.dot}`} />
               {p.name}
-              <span className="ml-auto text-white/40 transition group-hover:translate-x-0.5 group-hover:text-white">&rarr;</span>
             </p>
             <ul className="mt-3 flex flex-wrap gap-1.5">
               {p.items.map((i) => (
