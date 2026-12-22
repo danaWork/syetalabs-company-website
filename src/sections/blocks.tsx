@@ -185,9 +185,7 @@ export function ClosingCTA({
             </div>
           </div>
           <div className="flex items-center gap-5 rounded-2xl border border-white/10 bg-white/[0.04] p-6">
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-white/10">
-              <Image src="/assets/website-title.PNG" alt="" width={36} height={36} />
-            </div>
+            <Image src="/assets/founder-danushka.jpg" alt="Danushka Ariyarathne" width={80} height={80} className="h-20 w-20 shrink-0 rounded-full object-cover ring-2 ring-white/15" />
             <div>
               <p className="font-semibold">Danushka Ariyarathne</p>
               <p className="text-sm text-white/60">Founder &amp; CEO, Syeta Labs</p>
