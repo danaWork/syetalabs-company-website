@@ -89,9 +89,9 @@ export async function POST(req: Request) {
     }
 
     return NextResponse.json({ ok: true });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Contact form error:", err);
-    const msg = err?.message || "Invalid request";
+    const msg = err instanceof Error ? err.message : "Invalid request";
     return NextResponse.json({ ok: false, error: msg }, { status: 400 });
   }
 }
