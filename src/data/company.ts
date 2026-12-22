@@ -9,6 +9,7 @@ export type Product = {
   body: string;
   href: string;
   external?: boolean;
+  logo?: { src: string; width: number; height: number };
   icon: 'chat' | 'ledger' | 'coins' | 'globe';
   tone: 'leaf' | 'sky';
 };
@@ -39,6 +40,7 @@ export const products: Product[] = [
     status: 'Visit lendroots.com',
     body: 'Loan origination, servicing and collections for finance and microfinance companies, with WhatsApp reminders built in.',
     href: LENDROOTS_URL,
+    logo: { src: '/assets/products/lendroots-mark-v2.png', width: 236, height: 256 },
     external: true,
     icon: 'ledger',
     tone: 'sky',
@@ -49,6 +51,7 @@ export const products: Product[] = [
     status: 'Visit Syeta Funding',
     body: 'A white-label platform for running fundraising campaigns: campaign pages, investor onboarding, payments and reporting.',
     href: CROWDFUNDING_URL,
+    logo: { src: '/assets/products/syeta-funding-mark.png', width: 32, height: 45 },
     external: true,
     icon: 'coins',
     tone: 'sky',

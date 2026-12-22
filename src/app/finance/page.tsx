@@ -129,6 +129,7 @@ export default function FinancePage() {
         <section id="lendroots" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 md:py-32">
           <div className="grid gap-16 lg:grid-cols-[1.2fr_1fr] lg:items-start">
             <div>
+              <Image src="/assets/products/lendroots-logo-v2.png" alt="LendRoots, grow together, rooted in trust" width={640} height={454} className="mb-8 h-24 w-auto" />
               <SectionHeading
                 accent="sky"
                 eyebrow="LendRoots · Early access"
@@ -144,6 +145,10 @@ export default function FinancePage() {
 
         <section id="crowdfunding" className="bg-paper-deep py-24 md:py-32">
           <div className="mx-auto px-5 sm:px-8 max-w-7xl">
+            <div className="mb-8 flex items-center gap-3">
+              <Image src="/assets/products/syeta-funding-mark.png" alt="" width={32} height={45} className="h-10 w-auto" />
+              <span className="text-2xl font-semibold tracking-tight text-ink">Syeta Funding</span>
+            </div>
             <SectionHeading
               accent="sky"
               eyebrow="Syeta Crowdfunding · In development"

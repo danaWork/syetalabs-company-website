@@ -194,7 +194,13 @@ export default function Home() {
           <div className="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
             {products.map((p) => (
               <Link key={p.name} href={p.href} {...(p.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="group flex flex-col rounded-2xl border border-line p-8 transition hover:-translate-y-0.5 hover:shadow-[0_24px_48px_-28px_rgba(7,26,33,0.35)]">
-                <div className={`flex h-12 w-12 items-center justify-center rounded-xl ${p.tone === 'leaf' ? 'bg-leaf/12 text-moss' : 'bg-sky/12 text-sky-deep'}`}>{Icon[p.icon]}</div>
+                {p.logo ? (
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-line bg-white">
+                    <Image src={p.logo.src} alt={`${p.name} logo`} width={p.logo.width} height={p.logo.height} className="h-8 w-auto" />
+                  </div>
+                ) : (
+                  <div className={`flex h-12 w-12 items-center justify-center rounded-xl ${p.tone === 'leaf' ? 'bg-leaf/12 text-moss' : 'bg-sky/12 text-sky-deep'}`}>{Icon[p.icon]}</div>
+                )}
                 <p className="mt-6 text-xs font-semibold tracking-wider text-ink-soft uppercase">{p.division}</p>
                 <h3 className="mt-1 text-xl font-semibold tracking-tight text-ink">{p.name}</h3>
                 <p className="mt-3 flex-1 leading-relaxed text-ink-soft">{p.body}</p>
