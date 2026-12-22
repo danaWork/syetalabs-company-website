@@ -18,6 +18,7 @@ const columns = [
       { href: '/tech#services', label: 'Staff augmentation' },
       { href: '/tech#services', label: 'Product engineering' },
       { href: '/tech#products', label: 'Syeta AI for WhatsApp' },
+      { href: 'https://religious-ai.syetalabs.org/', label: 'Multi-Religious AI Chatbot' },
     ],
   },
   {
@@ -35,7 +36,7 @@ const columns = [
       { href: '/#about', label: 'About' },
       { href: '/contact?topic=network', label: 'Careers' },
       { href: 'https://blog.syetalabs.org/', label: 'Insights' },
-      { href: '/#events', label: 'Events' },
+      { href: '/#remote-teams', label: 'Remote teams' },
       { href: '/contact', label: 'Contact' },
     ],
   },

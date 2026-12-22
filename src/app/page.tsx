@@ -1,9 +1,9 @@
 import Link from 'next/link';
 import Header from '@/components/Header';
 import PastClientsSection from '@/sections/PastClientsSection';
-import EventsSection from '@/sections/EventsSection';
 import { ClosingCTA, DarkHero, GhostButton, Icon, PrimaryButton, Process, SectionHeading, Stats } from '@/sections/blocks';
-import { TeamPanel } from '@/sections/mocks';
+import { GroupOverviewPanel } from '@/sections/mocks';
+import { products, remoteFunctions } from '@/data/company';
 
 const divisions = [
   {
@@ -30,35 +30,6 @@ const divisions = [
   },
 ];
 
-const products = [
-  {
-    name: 'Syeta AI for WhatsApp',
-    division: 'Syeta Tech',
-    status: 'Pilot programme open',
-    body: 'An AI assistant that answers customers, takes orders and bookings, and hands over to your staff. Sinhala, Tamil and English.',
-    href: '/tech#products',
-    icon: Icon.chat,
-    tone: 'leaf',
-  },
-  {
-    name: 'LendRoots',
-    division: 'Syeta Finance',
-    status: 'Early access for lenders',
-    body: 'Loan origination, servicing and collections for finance and microfinance companies, with WhatsApp reminders built in.',
-    href: '/finance#lendroots',
-    icon: Icon.ledger,
-    tone: 'sky',
-  },
-  {
-    name: 'Syeta Crowdfunding',
-    division: 'Syeta Finance',
-    status: 'In development',
-    body: 'A white-label platform for running fundraising campaigns: campaign pages, investor onboarding, payments and reporting.',
-    href: '/finance#crowdfunding',
-    icon: Icon.coins,
-    tone: 'sky',
-  },
-];
 
 const reasons = [
   { title: 'Senior by default', body: 'Our network is built around senior engineers, associate tech leads and tech leads. You get judgement, not just capacity.', icon: Icon.team },
@@ -80,19 +51,45 @@ export default function Home() {
       <Header />
       <main>
         <DarkHero
-          eyebrow="Syeta Labs Group"
-          title={<>Build senior teams.<br /><span className="text-white/55">Ship better software.</span></>}
-          lead="Syeta Labs gives growing companies dedicated engineering and finance teams from Sri Lanka's senior talent, and builds the software products that power modern businesses."
+          eyebrow="Syeta Labs Group · Sri Lanka"
+          title={<>Remote teams, software and AI.<br /><span className="text-white/55">One partner for all of it.</span></>}
+          lead="We build dedicated remote teams for any function, from engineering and finance to marketing, sales, support, data entry and recovery. And we build our own AI and fintech products."
           actions={
             <>
-              <PrimaryButton href="/contact?topic=team">Build your team</PrimaryButton>
-              <GhostButton href="#divisions">Explore our divisions</GhostButton>
+              <PrimaryButton href="/contact?topic=remote">Build your team</PrimaryButton>
+              <GhostButton href="#remote-teams">See what we do</GhostButton>
             </>
           }
-          aside={<TeamPanel />}
+          aside={<GroupOverviewPanel />}
         />
 
         <PastClientsSection />
+
+        {/* Remote teams for any function */}
+        <section id="remote-teams" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 md:py-32">
+          <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-end">
+            <SectionHeading
+              eyebrow="Remote teams"
+              title="If it can be done remotely, we can build the team."
+            />
+            <p className="text-lg leading-relaxed text-ink-soft">
+              Engineering is where we started, but our clients now ask for much more. We recruit, vet and manage
+              remote teams for almost any business function, so you can scale without opening a new office.
+            </p>
+          </div>
+          <ul className="mt-14 grid gap-px overflow-hidden rounded-2xl bg-line sm:grid-cols-2 lg:grid-cols-4">
+            {remoteFunctions.map((f) => (
+              <li key={f.name} className="bg-white p-6">
+                <p className="font-semibold text-ink">{f.name}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{f.detail}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-10 flex flex-wrap items-center gap-6">
+            <PrimaryButton href="/contact?topic=remote">Tell us the team you need</PrimaryButton>
+            <p className="text-ink-soft">Don&apos;t see your function? Ask us. Chances are we can staff it.</p>
+          </div>
+        </section>
 
         {/* About */}
         <section id="about" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 md:py-32">
@@ -121,7 +118,7 @@ export default function Home() {
                 { value: '2020', label: 'Delivering since' },
                 { value: '50+', label: 'Senior engineers and tech leads in our network' },
                 { value: '100%', label: 'Job success score on Upwork' },
-                { value: '2', label: 'Divisions: Tech and Finance' },
+                { value: '12+', label: 'Business functions we staff remotely' },
               ]}
             />
           </div>
@@ -130,7 +127,8 @@ export default function Home() {
         {/* Divisions */}
         <section id="divisions" className="bg-night py-24 text-white md:py-32">
           <div className="mx-auto px-5 sm:px-8 max-w-7xl">
-            <SectionHeading dark eyebrow="Our divisions" title="Two divisions. One standard of delivery." />
+            <SectionHeading dark eyebrow="Our divisions" title="Two divisions. One standard of delivery."
+              lead="Syeta Tech and Syeta Finance each run their own specialist teams and products, backed by the same group." />
             <div className="mt-14 grid gap-6 lg:grid-cols-2">
               {divisions.map((d) => (
                 <Link key={d.name} href={d.href} className={`group flex flex-col rounded-3xl border border-white/10 bg-night-2 p-9 transition sm:p-11 ${d.ring}`}>
@@ -158,21 +156,21 @@ export default function Home() {
         </section>
 
         {/* Products */}
-        <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8 md:py-32">
+        <section id="products" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 md:py-32">
           <SectionHeading
             eyebrow="Our products"
             title="Software we build and own."
-            lead="Alongside client work, we build products for the markets we know best: small businesses and the finance sector."
+            lead="Alongside client work, we build and run our own AI and fintech products."
           />
-          <div className="mt-14 grid gap-6 md:grid-cols-3">
+          <div className="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
             {products.map((p) => (
-              <Link key={p.name} href={p.href} className="group flex flex-col rounded-2xl border border-line p-8 transition hover:-translate-y-0.5 hover:shadow-[0_24px_48px_-28px_rgba(7,26,33,0.35)]">
-                <div className={`flex h-12 w-12 items-center justify-center rounded-xl ${p.tone === 'leaf' ? 'bg-leaf/12 text-moss' : 'bg-sky/12 text-sky-deep'}`}>{p.icon}</div>
+              <Link key={p.name} href={p.href} {...(p.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="group flex flex-col rounded-2xl border border-line p-8 transition hover:-translate-y-0.5 hover:shadow-[0_24px_48px_-28px_rgba(7,26,33,0.35)]">
+                <div className={`flex h-12 w-12 items-center justify-center rounded-xl ${p.tone === 'leaf' ? 'bg-leaf/12 text-moss' : 'bg-sky/12 text-sky-deep'}`}>{Icon[p.icon]}</div>
                 <p className="mt-6 text-xs font-semibold tracking-wider text-ink-soft uppercase">{p.division}</p>
                 <h3 className="mt-1 text-xl font-semibold tracking-tight text-ink">{p.name}</h3>
                 <p className="mt-3 flex-1 leading-relaxed text-ink-soft">{p.body}</p>
                 <p className="mt-6 flex items-center justify-between text-sm">
-                  <span className="rounded-full bg-paper-deep px-3 py-1 font-medium text-ink-soft">{p.status}</span>
+                  <span className={`rounded-full px-3 py-1 font-medium ${p.external ? 'bg-leaf/15 text-moss' : 'bg-paper-deep text-ink-soft'}`}>{p.status}</span>
                   <span className="font-semibold text-ink transition group-hover:translate-x-1">&rarr;</span>
                 </p>
               </Link>
@@ -202,11 +200,9 @@ export default function Home() {
           </div>
         </section>
 
-        <EventsSection />
-
         <ClosingCTA
           title="Ready to build your team?"
-          lead="Tell us what you're building. You'll speak directly with our founder, and get a clear plan for the team, timeline and cost."
+          lead="Tell us the team you need, technical or not. You'll speak directly with our founder, and get a clear plan for the team, timeline and cost."
         />
       </main>
     </>

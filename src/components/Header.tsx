@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
+import { RELIGIOUS_AI_URL } from '@/data/company';
 
 type Division = 'group' | 'tech' | 'finance';
 
@@ -15,10 +16,11 @@ const divisions: { id: Division; href: string; label: string; dot: string }[] = 
 
 const navByDivision: Record<Division, { href: string; label: string }[]> = {
   group: [
+    { href: '/#remote-teams', label: 'Remote teams' },
     { href: '/tech', label: 'Tech' },
     { href: '/finance', label: 'Finance' },
+    { href: '/#products', label: 'Products' },
     { href: '/#about', label: 'About' },
-    { href: '/#process', label: 'How we work' },
     { href: 'https://blog.syetalabs.org/', label: 'Insights' },
   ],
   tech: [
@@ -74,6 +76,7 @@ export default function Header() {
             })}
           </nav>
           <div className="hidden items-center gap-5 text-[13px] text-white/55 md:flex">
+            <a href={RELIGIOUS_AI_URL} target="_blank" rel="noopener noreferrer" className="text-leaf hover:text-white">Try our Multi-Religious AI &#8599;</a>
             <Link href="/contact?topic=network" className="hover:text-white">Careers</Link>
             <Link href="/contact" className="hover:text-white">Contact</Link>
           </div>
@@ -91,7 +94,7 @@ export default function Header() {
           )}
         </Link>
 
-        <ul className="hidden items-center gap-8 text-[15px] text-white/75 lg:flex">
+        <ul className="hidden items-center gap-7 text-[15px] text-white/75 lg:flex">
           {nav.map((l) => (
             <li key={l.label}>
               <Link href={l.href} className="transition hover:text-white">{l.label}</Link>
@@ -128,6 +131,9 @@ export default function Header() {
                 </Link>
               </li>
             ))}
+ <li>
+              <a href={RELIGIOUS_AI_URL} target="_blank" rel="noopener noreferrer" className="block py-2 text-leaf">Try our Multi-Religious AI &#8599;</a>
+            </li>
             <li className="pt-3">
               <Link href="/contact" onClick={() => setOpen(false)} className={`inline-block rounded-full px-5 py-2.5 text-base font-semibold ${accent}`}>
                 Build your team

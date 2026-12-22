@@ -13,6 +13,10 @@ type FormData = {
 
 // The value is what reaches our inbox and Notion; the key matches ?topic= links on the site.
 const TOPICS: Record<string, { value: string; hint: string }> = {
+  remote: {
+    value: "Remote team (any function)",
+    hint: "Which function do you need (marketing, sales, support, data entry, recovery...), how many people, and from when?",
+  },
   team: {
     value: "Hire a developer or team",
     hint: "What are you building, what roles do you need, and roughly for how long?",
@@ -54,7 +58,7 @@ export default function ContactPage() {
   const [formData, setFormData] = useState<FormData>({
     fullName: "",
     email: "",
-    inquiryType: TOPICS.team.value,
+    inquiryType: TOPICS.remote.value,
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);

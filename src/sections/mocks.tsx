@@ -113,3 +113,39 @@ export function LoanPanel() {
     </div>
   );
 }
+
+const pillars = [
+  { name: 'Remote teams', href: '/#remote-teams', dot: 'bg-white', items: ['Engineering', 'Marketing', 'Sales', 'Support', 'Data entry', 'Recovery'] },
+  { name: 'Syeta Tech', href: '/tech', dot: 'bg-leaf', items: ['Dedicated teams', 'Product engineering', 'AI development'] },
+  { name: 'Syeta Finance', href: '/finance', dot: 'bg-sky', items: ['Finance teams', 'Fintech engineering', 'Lending software'] },
+  { name: 'Products', href: '/#products', dot: 'bg-leaf', items: ['Multi-Religious AI', 'WhatsApp AI', 'LendRoots', 'Crowdfunding'] },
+];
+
+/* The whole company at a glance, for the group hero. */
+export function GroupOverviewPanel() {
+  return (
+    <div className="rounded-2xl border border-white/10 bg-night-2/90 p-5 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.7)] backdrop-blur sm:p-6">
+      <p className="text-xs tracking-wider text-white/50 uppercase">Syeta Labs at a glance</p>
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        {pillars.map((p) => (
+          <a key={p.name} href={p.href} className="group rounded-xl border border-white/10 bg-white/[0.03] p-4 transition hover:border-white/30 hover:bg-white/[0.06]">
+            <p className="flex items-center gap-2 font-semibold text-white">
+              <span className={`h-2 w-2 rounded-full ${p.dot}`} />
+              {p.name}
+              <span className="ml-auto text-white/40 transition group-hover:translate-x-0.5 group-hover:text-white">&rarr;</span>
+            </p>
+            <ul className="mt-3 flex flex-wrap gap-1.5">
+              {p.items.map((i) => (
+                <li key={i} className="rounded-full bg-white/[0.07] px-2.5 py-0.5 text-[12px] text-white/70">{i}</li>
+              ))}
+            </ul>
+          </a>
+        ))}
+      </div>
+      <div className="mt-4 flex items-center justify-between rounded-xl bg-leaf/10 px-4 py-3 text-sm">
+        <span className="text-white/80">One partner, one point of contact</span>
+        <span className="font-semibold text-leaf">Since 2020</span>
+      </div>
+    </div>
+  );
+}

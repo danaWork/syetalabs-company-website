@@ -17,6 +17,12 @@ const services = [
     icon: Icon.chart,
   },
   {
+    title: 'Debt recovery and collections teams',
+    body: 'Trained remote teams that manage reminders, follow-ups and arrears for lenders and finance companies, with clear daily reporting.',
+    tags: ['Reminders', 'Follow-ups', 'Arrears'],
+    icon: Icon.megaphone,
+  },
+  {
     title: 'Fintech engineering',
     body: 'Engineers who have shipped regulated financial software: wallets, payments, lending and core integrations.',
     tags: ['Wallets', 'Payments', 'Integrations'],

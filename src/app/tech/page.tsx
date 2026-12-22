@@ -3,6 +3,7 @@ import Header from '@/components/Header';
 import PastClientsSection from '@/sections/PastClientsSection';
 import { ClosingCTA, DarkHero, FeatureGrid, GhostButton, Icon, PrimaryButton, Process, SectionHeading } from '@/sections/blocks';
 import { TeamPanel, WhatsAppMock } from '@/sections/mocks';
+import { RELIGIOUS_AI_URL } from '@/data/company';
 
 export const metadata: Metadata = {
   title: 'Syeta Tech',
@@ -30,19 +31,21 @@ const services = [
   },
   {
     title: 'AI and automation',
-    body: 'Practical AI built into your product and operations: assistants, document processing, workflow automation and LLM integrations.',
-    tags: ['LLMs', 'Chatbots', 'Automation'],
+    body: 'AI products and features built end to end: chatbots, AI agents, RAG over your documents, workflow automation and model integrations.',
+    tags: ['LLM apps', 'AI agents', 'RAG', 'Automation'],
     icon: Icon.spark,
   },
 ];
 
 const expertise = [
-  { area: 'Frontend', items: ['React', 'Next.js', 'Angular', 'Vue', 'TypeScript'] },
-  { area: 'Mobile', items: ['Flutter', 'React Native', 'iOS', 'Android'] },
-  { area: 'Backend', items: ['Node.js', 'Java', 'Spring', '.NET', 'Python'] },
-  { area: 'Cloud & DevOps', items: ['AWS', 'Azure', 'GCP', 'Docker', 'Kubernetes'] },
-  { area: 'Data & AI', items: ['OpenAI', 'Claude', 'LangChain', 'PostgreSQL', 'MongoDB'] },
-  { area: 'Quality', items: ['Test automation', 'Cypress', 'Playwright', 'Performance testing'] },
+  { area: 'Frontend', items: ['React', 'Next.js', 'Angular', 'Vue', 'Svelte', 'TypeScript'] },
+  { area: 'Mobile', items: ['Flutter', 'React Native', 'Kotlin Multiplatform', 'Swift / iOS', 'Kotlin / Android'] },
+  { area: 'Backend', items: ['Node.js', 'Go (Golang)', 'Rust', 'Java / Spring', 'Kotlin', '.NET / C#', 'Python', 'PHP / Laravel', 'Elixir'] },
+  { area: 'AI development', items: ['LLM apps', 'RAG', 'AI agents', 'Fine-tuning', 'Computer vision', 'OpenAI', 'Claude', 'LangChain', 'PyTorch'] },
+  { area: 'Cloud & DevOps', items: ['AWS', 'Azure', 'GCP', 'Docker', 'Kubernetes', 'Terraform', 'CI/CD'] },
+  { area: 'Data', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'Kafka', 'BigQuery'] },
+  { area: 'Integrations', items: ['Payments', 'REST & GraphQL', 'WhatsApp Business API', 'Stripe'] },
+  { area: 'Quality', items: ['Test automation', 'Cypress', 'Playwright', 'Appium', 'Performance testing'] },
 ];
 
 const models = [
@@ -82,7 +85,7 @@ export default function TechPage() {
           <SectionHeading
             eyebrow="Services"
             title="Engineering capacity, without the hiring headache."
-            lead="Choose a full team, a few specialists, or a fixed-scope build. Every engagement is led by senior people."
+            lead="Choose a full team, a few specialists, or a fixed-scope build. Every engagement is led by senior people. Need a non-technical team too? We staff marketing, sales, support and back office teams as well."
           />
           <div className="mt-14"><FeatureGrid items={services} /></div>
         </section>
@@ -90,7 +93,7 @@ export default function TechPage() {
         <section id="expertise" className="bg-paper-deep py-24 md:py-32">
           <div className="mx-auto px-5 sm:px-8 max-w-7xl">
             <SectionHeading eyebrow="Expertise" title="The stacks modern products run on." />
-            <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {expertise.map((e) => (
                 <div key={e.area} className="rounded-2xl bg-white p-7">
                   <h3 className="font-semibold text-ink">{e.area}</h3>
@@ -129,6 +132,22 @@ export default function TechPage() {
               </div>
             </div>
             <WhatsAppMock />
+          </div>
+        </section>
+
+        <section className="bg-night-2 py-20 text-white">
+          <div className="mx-auto flex max-w-7xl flex-col gap-10 px-5 sm:px-8 md:flex-row md:items-center md:justify-between">
+            <div className="max-w-2xl">
+              <p className="text-[13px] font-semibold tracking-[0.14em] text-leaf uppercase">Live product</p>
+              <h2 className="mt-4 text-3xl leading-tight font-semibold tracking-[-0.03em] sm:text-4xl">Multi-Religious AI Chatbot</h2>
+              <p className="mt-4 text-lg leading-relaxed text-white/65">
+                Built by Syeta Labs: an AI companion that answers questions about the teachings of different faiths,
+                respectfully and side by side. A working example of the AI products our teams design, build and run.
+              </p>
+            </div>
+            <a href={RELIGIOUS_AI_URL} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-leaf px-7 py-3.5 font-semibold text-night transition hover:bg-white">
+              Try the chatbot <span aria-hidden>&#8599;</span>
+            </a>
           </div>
         </section>
 
