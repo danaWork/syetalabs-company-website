@@ -18,15 +18,15 @@ const columns = [
       { href: '/tech#services', label: 'Staff augmentation' },
       { href: '/tech#services', label: 'Product engineering' },
       { href: '/tech#products', label: 'Syeta AI for WhatsApp' },
-      { href: 'https://religious-ai.syetalabs.org/', label: 'Multi-Religious AI Chatbot' },
+      { href: 'https://religious-ai.syetalabs.org/', label: 'Multi-Religious AI Chatbot \u2197' },
     ],
   },
   {
     title: 'Syeta Finance',
     links: [
       { href: '/finance#services', label: 'Finance teams' },
-      { href: '/finance#lendroots', label: 'LendRoots' },
-      { href: '/finance#crowdfunding', label: 'Crowdfunding platform' },
+      { href: 'https://www.lendroots.com', label: 'LendRoots \u2197' },
+      { href: 'https://fund.syetalabs.org', label: 'Syeta Funding \u2197' },
       { href: '/finance#services', label: 'Fintech engineering' },
     ],
   },
@@ -79,7 +79,7 @@ export default function Footer() {
               <ul className="mt-4 space-y-2.5 text-[15px]">
                 {c.links.map((l) => (
                   <li key={l.label}>
-                    <Link href={l.href} className="break-all transition hover:text-leaf sm:break-normal">
+                    <Link href={l.href} {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="break-all transition hover:text-leaf sm:break-normal">
                       {l.label}
                     </Link>
                   </li>

@@ -3,6 +3,15 @@ import Image from 'next/image';
 import Header from '@/components/Header';
 import { ClosingCTA, DarkHero, FeatureGrid, GhostButton, Icon, PrimaryButton, Process, SectionHeading } from '@/sections/blocks';
 import { LoanPanel, TeamPanel } from '@/sections/mocks';
+import { CROWDFUNDING_URL, LENDROOTS_URL } from '@/data/company';
+
+function SiteLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-ink/20 px-7 py-3.5 font-semibold text-ink transition hover:border-ink hover:bg-ink/5">
+      {children} <span aria-hidden>&#8599;</span>
+    </a>
+  );
+}
 
 export const metadata: Metadata = {
   title: 'Syeta Finance',
@@ -127,7 +136,7 @@ export default function FinancePage() {
                 lead="LendRoots brings the full loan lifecycle into one platform, built for how lending works in Sri Lanka."
               />
               <FeatureList items={lendroots} />
-              <div className="mt-10"><PrimaryButton accent="sky" href="/contact?topic=lendroots">Request early access</PrimaryButton></div>
+              <div className="mt-10 flex flex-wrap gap-3"><PrimaryButton accent="sky" href="/contact?topic=lendroots">Request early access</PrimaryButton><SiteLink href={LENDROOTS_URL}>Visit lendroots.com</SiteLink></div>
             </div>
             <div className="rounded-3xl bg-night p-6 sm:p-8"><LoanPanel /></div>
           </div>
@@ -142,7 +151,7 @@ export default function FinancePage() {
               lead="White-label software for organisations that raise funds from a community: campaigns, investors, payments and reporting in one system, designed to be operated within local regulations."
             />
             <FeatureList items={crowdfunding} />
-            <div className="mt-10"><PrimaryButton accent="sky" href="/contact?topic=crowdfunding">Register your interest</PrimaryButton></div>
+            <div className="mt-10 flex flex-wrap gap-3"><PrimaryButton accent="sky" href="/contact?topic=crowdfunding">Register your interest</PrimaryButton><SiteLink href={CROWDFUNDING_URL}>Visit Syeta Funding</SiteLink></div>
           </div>
         </section>
 

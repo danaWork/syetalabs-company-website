@@ -1,4 +1,6 @@
 export const RELIGIOUS_AI_URL = 'https://religious-ai.syetalabs.org/';
+export const LENDROOTS_URL = 'https://www.lendroots.com';
+export const CROWDFUNDING_URL = 'https://fund.syetalabs.org';
 
 export type Product = {
   name: string;
@@ -34,18 +36,20 @@ export const products: Product[] = [
   {
     name: 'LendRoots',
     division: 'Syeta Finance',
-    status: 'Early access for lenders',
+    status: 'Visit lendroots.com',
     body: 'Loan origination, servicing and collections for finance and microfinance companies, with WhatsApp reminders built in.',
-    href: '/finance#lendroots',
+    href: LENDROOTS_URL,
+    external: true,
     icon: 'ledger',
     tone: 'sky',
   },
   {
     name: 'Syeta Crowdfunding',
     division: 'Syeta Finance',
-    status: 'In development',
+    status: 'Visit Syeta Funding',
     body: 'A white-label platform for running fundraising campaigns: campaign pages, investor onboarding, payments and reporting.',
-    href: '/finance#crowdfunding',
+    href: CROWDFUNDING_URL,
+    external: true,
     icon: 'coins',
     tone: 'sky',
   },
