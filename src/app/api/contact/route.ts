@@ -14,6 +14,15 @@ const notion = new Client({
   auth: process.env.NOTION_API_KEY,
 });
 
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 export async function POST(req: Request) {
   try {
     const json = await req.json();
@@ -64,28 +73,40 @@ export async function POST(req: Request) {
       }
     }
 
-    // Send email notification
+    // Send email notification.
+    // Messages go to contact@syetalabs.org unless RESEND_TO overrides it.
+    // RESEND_FROM must be an address on a domain verified in Resend.
     const apiKey = process.env.RESEND_API_KEY;
-    const from = process.env.RESEND_FROM;
-    const to = process.env.RESEND_TO;
+    const to = process.env.RESEND_TO || "contact@syetalabs.org";
+    const from = process.env.RESEND_FROM || "Syeta Labs Website <website@syetalabs.org>";
 
-    if (apiKey && from && to) {
+    if (!apiKey) {
+      console.error("Contact form: RESEND_API_KEY is not set, so the message was not emailed.");
+      if (!process.env.NOTION_DATABASE_ID) {
+        // Nowhere to deliver it: tell the visitor instead of losing the message silently.
+        return NextResponse.json({ ok: false, error: "Contact form is not configured" }, { status: 503 });
+      }
+    } else {
       const resend = new Resend(apiKey);
-
-      await resend.emails.send({
+      const { error } = await resend.emails.send({
         from,
         to,
+        replyTo: parsed.email,
         subject: `New Contact: ${parsed.inquiryType} — ${parsed.fullName}`,
         text: `Name: ${parsed.fullName}\nEmail: ${parsed.email}\nType: ${parsed.inquiryType}\n\n${parsed.message}`,
         html: `
           <h2>New Contact Form Submission</h2>
-          <p><strong>Name:</strong> ${parsed.fullName}</p>
-          <p><strong>Email:</strong> ${parsed.email}</p>
-          <p><strong>Inquiry Type:</strong> ${parsed.inquiryType}</p>
+          <p><strong>Name:</strong> ${escapeHtml(parsed.fullName)}</p>
+          <p><strong>Email:</strong> ${escapeHtml(parsed.email)}</p>
+          <p><strong>Inquiry Type:</strong> ${escapeHtml(parsed.inquiryType)}</p>
           <p><strong>Message:</strong></p>
-          <p>${parsed.message.replace(/\n/g, "<br>")}</p>
+          <p>${escapeHtml(parsed.message).replace(/\n/g, "<br>")}</p>
         `,
       });
+      if (error) {
+        console.error("Resend error:", error);
+        return NextResponse.json({ ok: false, error: "Email could not be sent" }, { status: 502 });
+      }
     }
 
     return NextResponse.json({ ok: true });
