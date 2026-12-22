@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import LegalPage, { COMPANY } from "@/components/LegalPage";
 
-export const metadata: Metadata = { title: "Terms of Service · Syeta Labs" };
+export const metadata: Metadata = { title: "Terms of Service" };
 
 export default function TermsPage() {
   return (

@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { Geist, Geist_Mono } from "next/font/google";
-import Button from "@/components/Button";
-import TopBanner from "@/components/TopBanner";
-import SeasonalGreetingBar from "@/components/SeasonalGreetingBar";
+import { Schibsted_Grotesk, Geist_Mono } from "next/font/google";
 import ContactQuickCard from "@/components/ContactQuickCard";
-import "./globals.css";
 import Footer from "@/components/Footer";
+import "./globals.css";
 
-const geistSans = Geist({
+const geistSans = Schibsted_Grotesk({
   variable: "--font-geist-sans",
   subsets: ["latin"],
 });
@@ -19,20 +15,21 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Syeta Labs",
-  description: "Transform your business with AI-powered blockchain solutions. Web & mobile development, digital solutions, and tech consulting.",
+  title: { default: "Syeta Labs | Engineering and finance teams from Sri Lanka", template: "%s | Syeta Labs" },
+  description:
+    "Syeta Labs builds dedicated engineering and finance teams from Sri Lanka, and builds software products: AI on WhatsApp, LendRoots lending software and a crowdfunding platform.",
   metadataBase: new URL("https://syetalabs.org"),
+  openGraph: {
+    title: "Syeta Labs",
+    description:
+      "Dedicated engineering and finance teams, and the software products that power them.",
+    url: "https://syetalabs.org",
+    siteName: "Syeta Labs",
+    type: "website",
+  },
   icons: {
-    icon: [
-      { url: "/assets/website-title.ico", type: "image/x-icon", sizes: "any" },
-      { url: "/assets/website-title.png", type: "image/png", sizes: "32x32" },
-    ],
-    apple: [
-      { url: "/assets/website-title.png", sizes: "180x180" },
-    ],
-    shortcut: [
-      { url: "/assets/website-title.ico" },
-    ],
+    icon: [{ url: "/favicon.ico", sizes: "any" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
   },
 };
 
@@ -43,25 +40,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <head>
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32" />
-        <link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
-      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {/* <SeasonalGreetingBar /> */}
-        {/* <TopBanner /> */}
-        
         {children}
         <ContactQuickCard
-          email="hello@syetalabs.com"
-          whatsappNumber="+0000000000"
+          email="contact@syetalabs.org"
           phoneNumber="+94113613377"
         />
-        <Footer/>
+        <Footer />
       </body>
     </html>
   );
