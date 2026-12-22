@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { CountUp } from '@/components/interactive';
+import HeroNetwork from '@/components/HeroNetwork';
 import Image from 'next/image';
 
 export type Accent = 'leaf' | 'sky';
@@ -50,6 +51,8 @@ export function DarkHero({
 }) {
   return (
     <section className="relative overflow-hidden bg-night text-white">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_60%_at_80%_10%,#1b4a54_0%,transparent_70%)]" />
+      <HeroNetwork color={accent === 'sky' ? '58,168,255' : '43,193,107'} />
       <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 pt-20 pb-24 sm:px-8 md:pt-28 md:pb-32 lg:grid-cols-[1.25fr_1fr]">
         <div className="hero-rise">
           <Eyebrow accent={accent} dark>{eyebrow}</Eyebrow>
