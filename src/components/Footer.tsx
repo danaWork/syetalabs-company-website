@@ -17,7 +17,7 @@ const columns = [
       { href: '/tech#services', label: 'Dedicated teams' },
       { href: '/tech#services', label: 'Staff augmentation' },
       { href: '/tech#services', label: 'Product engineering' },
-      { href: '/tech#products', label: 'Syeta AI for WhatsApp' },
+      { href: '/whatsapp', label: 'Syeta AI for WhatsApp' },
       { href: 'https://religious-ai.syetalabs.org/', label: 'Multi-Religious AI Chatbot \u2197' },
     ],
   },
@@ -91,8 +91,9 @@ export default function Footer() {
 
         <div className="mt-14 border-t border-white/10 pt-6 text-sm text-white/45">
           <p>
-            {COMPANY.legalName}, Reg. no. {COMPANY.regNo}, {COMPANY.address}
+            {COMPANY.legalName}, Reg. no. {COMPANY.regNo}. Registered office: {COMPANY.address}
           </p>
+          <p className="mt-1">Correspondence: {COMPANY.correspondence}</p>
           <p className="mt-1 flex flex-wrap gap-x-5 gap-y-1">
             <span>&copy; {new Date().getFullYear()} Syeta Labs</span>
             <Link href="/privacy" className="hover:text-leaf">Privacy policy</Link>

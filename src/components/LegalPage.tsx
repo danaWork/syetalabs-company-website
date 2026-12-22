@@ -5,6 +5,7 @@ export const COMPANY = {
   legalName: "Syeta Labs (Private) Limited",
   regNo: "PV 00244644",
   address: "Incubation Center, Faculty of Engineering, University of Peradeniya, Kandy 20400, Sri Lanka",
+  correspondence: "No 41/4, Deiyannewela, Badulla 90000, Sri Lanka",
   email: "danushka@syetalabs.org",
 };
 
@@ -21,7 +22,8 @@ export default function LegalPage({ title, updated, children }: { title: string;
         <h2>Contact us</h2>
         <p>
           {COMPANY.legalName} (company no. {COMPANY.regNo})<br />
-          {COMPANY.address}<br />
+          Registered office: {COMPANY.address}<br />
+          Correspondence: {COMPANY.correspondence}<br />
           Email: <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
         </p>
       </article>

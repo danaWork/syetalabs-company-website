@@ -30,7 +30,7 @@ export const products: Product[] = [
     division: 'Syeta Tech',
     status: 'Pilot programme open',
     body: 'An AI assistant that answers customers, takes orders and bookings, and hands over to your staff. Sinhala, Tamil and English.',
-    href: '/tech#products',
+    href: '/whatsapp',
     icon: 'chat',
     tone: 'leaf',
   },
