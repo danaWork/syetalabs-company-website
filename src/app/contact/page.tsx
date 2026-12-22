@@ -161,6 +161,7 @@ export default function ContactPage() {
                   <dd className="font-medium text-ink">
                     Incubation Center, Faculty of Engineering, University of Peradeniya, Kandy
                   </dd>
+                  <dd className="mt-1 text-ink-soft">Correspondence: No 41/4, Deiyannewela, Badulla</dd>
                 </div>
               </dl>
             </div>

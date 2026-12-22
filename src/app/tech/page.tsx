@@ -129,7 +129,10 @@ export default function TechPage() {
                 ))}
               </ul>
               <div className="mt-10">
-                <PrimaryButton href="/contact?topic=whatsapp">Join the pilot programme</PrimaryButton>
+                <div className="flex flex-wrap gap-4">
+                  <PrimaryButton href="/contact?topic=whatsapp">Join the pilot programme</PrimaryButton>
+                  <GhostButton href="/whatsapp">How it works</GhostButton>
+                </div>
               </div>
             </div>
             <ChatDemo />
