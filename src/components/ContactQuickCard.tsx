@@ -1,4 +1,5 @@
 "use client";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 type Props = {
@@ -10,6 +11,7 @@ export default function ContactQuickCard({
   email = "contact@syetalabs.org",
   phoneNumber = "+94113613377",
 }: Props) {
+  const pathname = usePathname() ?? "";
   const [open, setOpen] = useState(false);
   const cardRef = useRef<HTMLDivElement | null>(null);
 
@@ -34,6 +36,9 @@ export default function ContactQuickCard({
     { href: `mailto:${email}`, title: "Email", sub: email },
     { href: `tel:${phoneNumber}`, title: "Call", sub: phoneNumber },
   ];
+
+  // The talent pages have forms where this button would cover the fields.
+  if (pathname.startsWith("/talent")) return null;
 
   return (
     <div className="fixed right-5 bottom-5 z-50" ref={cardRef}>

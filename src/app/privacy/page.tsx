@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: "Privacy Policy" };
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="19 December 2026">
+    <LegalPage title="Privacy Policy" updated="28 December 2026">
       <p>
         This policy explains how {COMPANY.legalName} (&quot;Syeta Labs&quot;, &quot;we&quot;) collects and uses personal
         information through our website and our products, including our WhatsApp AI assistant service that we provide to
@@ -25,6 +25,7 @@ export default function PrivacyPage() {
         <li><b>WhatsApp messages:</b> your WhatsApp phone number and profile name, the messages, photos and voice notes you send to a business using the Service, and the replies.</li>
         <li><b>Order details:</b> if you order from a business, your name, delivery address, city, phone number, the items, payment method and payment slip images you choose to send.</li>
         <li><b>Business customers:</b> account details of businesses that use the Service, such as their WhatsApp Business Account, phone number and settings.</li>
+        <li><b>Talent network:</b> if you create a profile, your name, email, WhatsApp number, city, CV, skills, experience, links, availability and rates.</li>
         <li><b>Technical data:</b> basic server logs (time, IP address, request type) used for security and fixing problems.</li>
       </ul>
 
@@ -32,6 +33,7 @@ export default function PrivacyPage() {
       <ul>
         <li>To answer questions, show products, take and track orders, send invoices, payment reminders and order updates.</li>
         <li>To let the business&apos;s staff read conversations and reply to you.</li>
+        <li>To match people in our talent network with client work. With your agreement, we prepare a CV from your profile for a specific job and send it to that company. It shows your first name, role, skills, work history, education and availability. We email you each time. We do not give out your surname, contact details, original CV or rate unless you agree first.</li>
         <li>To keep the Service secure and working, and to respond to inquiries sent through our website.</li>
       </ul>
       <p>We do not sell personal information and we do not use it for advertising.</p>
@@ -40,7 +42,9 @@ export default function PrivacyPage() {
       <ul>
         <li><b>Meta (WhatsApp Business Platform)</b> to send and receive WhatsApp messages.</li>
         <li><b>Google (Gemini API)</b> to understand messages, photos and voice notes and write replies.</li>
-        <li><b>Cloud hosting and database providers</b> (such as Render and Neon) to run the Service and store data.</li>
+        <li><b>Cloud hosting and database providers</b> (such as Netlify, Render and Neon) to run our website and the Service and store data.</li>
+        <li><b>Groq</b> to read CVs in our talent network and adapt them to a job. We remove email addresses, phone numbers and links first.</li>
+        <li><b>Resend</b> to send emails, such as sign-in codes.</li>
       </ul>
       <p>These providers may process data outside Sri Lanka, under their own security and privacy terms.</p>
 
@@ -48,12 +52,13 @@ export default function PrivacyPage() {
       <p>
         Chat history used by the assistant is limited to recent messages. Order records are kept for as long as the business
         needs them for its accounts, or until the business or you ask us to delete them. Website inquiries are kept for up
-        to 2 years.
+        to 2 years. Talent network profiles are kept until you delete yours on the profile page or ask us to.
       </p>
 
       <h2>Your choices and rights</h2>
       <ul>
         <li>Type <b>stop</b> in a WhatsApp chat to stop reminder messages, and <b>start</b> to turn them back on.</li>
+        <li>In the talent network, you can change or delete your profile and CV yourself at any time.</li>
         <li>You can ask to see, correct or delete your information by emailing us or the business you messaged.</li>
         <li>You can stop messaging the business at any time or block the number in WhatsApp.</li>
       </ul>
