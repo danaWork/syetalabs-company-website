@@ -11,7 +11,12 @@ import type { CvContent, Tailored } from "./text";
 const MODELS = (process.env.TALENT_AI_MODELS || "openai/gpt-oss-120b,openai/gpt-oss-20b").split(",");
 const BASE_URL = process.env.GROQ_BASE_URL || "https://api.groq.com/openai/v1";
 
-export class AiUnavailable extends Error {}
+export class AiUnavailable extends Error {
+  /** A short reason that is safe to show, so a problem can be found without the server logs. */
+  constructor(readonly reason: string, readonly retry: boolean) {
+    super(reason);
+  }
+}
 
 /** False once a person has used up today's AI requests, which keeps us inside the free plan. */
 export async function aiAllowed(email: string, perDay: number): Promise<boolean> {
@@ -25,10 +30,10 @@ export async function aiAllowed(email: string, perDay: number): Promise<boolean>
 }
 
 async function ask<T>(name: string, schema: z.ZodType<T>, system: string, user: string): Promise<T> {
-  if (!process.env.GROQ_API_KEY) throw new AiUnavailable("GROQ_API_KEY is not set");
+  if (!process.env.GROQ_API_KEY) throw new AiUnavailable("the AI key isn't set up yet", false);
   const jsonSchema: Record<string, unknown> = { ...z.toJSONSchema(schema, { target: "draft-7" }) };
   delete jsonSchema.$schema;
-  let last: unknown;
+  let status = 0;
   // Each model has its own free limit, so the second one also covers a busy first one.
   for (const model of MODELS) {
     try {
@@ -48,15 +53,17 @@ async function ask<T>(name: string, schema: z.ZodType<T>, system: string, user: 
           },
         }),
       });
+      status = res.status;
       if (!res.ok) throw new Error(`${model} answered ${res.status}: ${(await res.text()).slice(0, 300)}`);
       const body = await res.json();
       return schema.parse(JSON.parse(body.choices[0].message.content));
     } catch (err) {
       console.error("Talent AI error:", err instanceof Error ? err.message : err);
-      last = err;
     }
   }
-  throw new AiUnavailable("All models failed", { cause: last });
+  if (status === 401 || status === 403) throw new AiUnavailable("the AI key was refused", false);
+  if (status === 429) throw new AiUnavailable("the AI service is busy", true);
+  throw new AiUnavailable(`the AI service had a problem (${status || "no answer"})`, true);
 }
 
 const CvReading = z.object({

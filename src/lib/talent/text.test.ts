@@ -62,6 +62,16 @@ test("tailoring rewords, and rejects claims the profile doesn't support", () => 
   assert.deepEqual(bad, base);
 });
 
+test("a name in the middle of a two-column CV is found, and a GitHub profile beats a project", () => {
+  const c = findContacts(
+    ["Technical Skills", "Azure Service Bus", ...Array(30).fill("Built things"), "Boolean Labs", "Nimali Silva", "Kurunegala"].join("\n"),
+    ["https://github.com/acme/some-project", "tel:+94771234567", "https://github.com/nimalis"], "nimali.s@example.com",
+  );
+  assert.equal(c.full_name, "Nimali Silva");
+  assert.equal(c.portfolio_url, "https://github.com/nimalis");
+  assert.equal(c.whatsapp, "+94771234567");
+});
+
 test("contacts are found in the CV text", () => {
   const c = findContacts("CURRICULUM VITAE\nKASUN PERERA\nSoftware Engineer\n077 123 4567 | kasun@example.com\nlinkedin.com/in/kasunp", ["https://github.com/kasunp"]);
   assert.deepEqual(c, {

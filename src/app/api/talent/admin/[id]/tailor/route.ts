@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { aiAllowed, tailorCv } from "@/lib/talent/ai";
+import { AiUnavailable, aiAllowed, tailorCv } from "@/lib/talent/ai";
 import { fail, signedIn } from "@/lib/talent/api";
 import { adminProfile } from "@/lib/talent/profile";
 import { applyTailoring, profileContent } from "@/lib/talent/text";
@@ -30,7 +30,7 @@ export const POST = signedIn<Ctx>("admin", async (req, { params }, email) => {
     console.error("Tailor error:", err instanceof Error ? err.message : err);
     return NextResponse.json({
       ok: true, job_title: "", missing: [], content: base,
-      notice: "The AI couldn't tailor this one, so this is the general CV. You can edit it below, or try again in a minute.",
+      notice: `This is the general CV, not one for this job, because ${err instanceof AiUnavailable ? err.reason : "today's AI limit was reached"}. You can edit it below, or try again later.`,
     });
   }
 });

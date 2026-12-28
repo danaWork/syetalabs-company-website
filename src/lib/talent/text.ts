@@ -139,25 +139,33 @@ export function applyTailoring(base: CvContent, ai: Tailored, jobText: string): 
 export type Contacts = { full_name: string; whatsapp: string; linkedin_url: string; portfolio_url: string };
 
 /** Finds contact details in a CV on our own server, so they never go to the AI service. */
-export function findContacts(text: string, links: string[]): Contacts {
+export function findContacts(text: string, links: string[], ownEmail = ""): Contacts {
   const all = [...links, ...(text.match(/(?:https?:\/\/|www\.)\S+|(?:linkedin|github)\.com\/\S+/gi) ?? [])]
     .filter((l) => !/^(mailto|tel):/i.test(l))
     .map((l) => l.replace(/[),.;]+$/, ""));
-  const phone = text.match(/(?:\+|\b0)(?!\d[.\s-](?:19|20)\d\d)\d(?:[\s().-]?\d){7,13}\b/)?.[0] ?? "";
-  const name = text
-    .split("\n")
-    .slice(0, 12)
-    .map((l) => l.replace(/\s+/g, " ").trim())
-    .find(
+  const phone = text.match(/(?:\+|\b0)(?!\d[.\s-](?:19|20)\d\d)\d(?:[\s().-]?\d){7,13}\b/)?.[0] ??
+    links.find((l) => /^tel:/i.test(l))?.slice(4) ?? "";
+  const rows = text.split("\n").map((l) => l.replace(/\s+/g, " ").trim());
+  const names = (list: string[]) =>
+    list.filter(
       (l) =>
         /^(?:[\p{Lu}][\p{L}'’.-]*\s){1,4}[\p{Lu}][\p{L}'’.-]*$/u.test(l) &&
         !/\b(curriculum|resume|vitae|profile|engineer|developer|designer|manager|accountant|summary|experience|address|about|contact|skills|lead|analyst)\b/i.test(l),
     );
+  // A name often shows up in the person's own email or profile address. That finds it even when a
+  // two-column layout puts it in the middle of the text.
+  const handles = [ownEmail, ...links, ...(text.match(/\S+@\S+/g) ?? []), ...all]
+    .filter((l) => l.includes("@") || /linkedin\.com\/in\//i.test(l))
+    .map((l) => l.replace(/@.*|^mailto:/gi, ""))
+    .join(" ")
+    .toLowerCase();
+  const inHandle = (l: string) => l.toLowerCase().split(/[\s.]+/).some((w) => w.length > 3 && handles.includes(w));
+  const name = names(rows).find((l) => l.split(" ").length <= 4 && inHandle(l)) ?? names(rows.slice(0, 12))[0];
   const title = (s: string) => (s === s.toUpperCase() ? s.toLowerCase().replace(/(^|[\s.'-])\p{L}/gu, (c) => c.toUpperCase()) : s);
   return {
     full_name: name ? title(name) : "",
     whatsapp: phone && `+${normalisePhone(phone)}`,
     linkedin_url: all.find((l) => /linkedin\.com\/in\//i.test(l)) ?? "",
-    portfolio_url: all.find((l) => /github\.com\//i.test(l)) ?? all.find((l) => !/linkedin\.com/i.test(l)) ?? "",
+    portfolio_url: all.find((l) => /github\.com\/[^/]+\/?$/i.test(l)) ?? all.find((l) => !/linkedin\.com/i.test(l)) ?? "",
   };
 }
