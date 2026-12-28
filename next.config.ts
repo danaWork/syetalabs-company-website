@@ -34,16 +34,6 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  async redirects() {
-    return [
-      {
-        source: "/",
-        has: [{ type: "host", value: "talent.syetalabs.org" }],
-        destination: "/talent",
-        permanent: false,
-      },
-    ];
-  },
   images: { qualities: [75, 90] },
 };
 

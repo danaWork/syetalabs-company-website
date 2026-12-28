@@ -60,7 +60,7 @@ export default function AdminList({ profiles }: { profiles: AdminProfile[] }) {
 
       {shown.length === 0 ? (
         <p className="mt-12 text-lg text-ink-soft">
-          {profiles.length ? "Nobody matches. Try fewer words or clear a filter." : "No profiles yet. Share talent.syetalabs.org in your WhatsApp group to get the first ones."}
+          {profiles.length ? "Nobody matches. Try fewer words or clear a filter." : "No profiles yet. Share syetalabs.org/talent in your WhatsApp group to get the first ones."}
         </p>
       ) : (
         <ul className="mt-8 divide-y divide-line border-y border-line">

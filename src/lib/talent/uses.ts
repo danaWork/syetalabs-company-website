@@ -53,7 +53,7 @@ We prepared your CV to put you forward for this remote job: ${title}
 You don't need to do anything now. We'll message you if the client wants to talk. This isn't a promise of work, and many applications get no reply.
 
 If you're no longer free, or don't want this job, reply to this email or update your availability here:
-https://talent.syetalabs.org/talent/profile
+https://syetalabs.org/talent/profile
 
 Syeta Labs`,
   };

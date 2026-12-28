@@ -48,7 +48,7 @@ Optional local Git settings:
 - Normalize to LF on commit, no conversion on checkout:
 	- `git config --global core.autocrlf input`
 
-## Talent network (`/talent`, talent.syetalabs.org)
+## Talent network (syetalabs.org/talent)
 
 Engineers upload a CV, check the details read from it, and save a profile. The Syeta Labs team searches
 the list, pastes a job description and downloads a CV written for that job. The engineer is emailed.
@@ -60,6 +60,5 @@ the list, pastes a job description and downloads a CV written for that job. The 
    - `RESEND_API_KEY`: already used by the contact form.
    - `TALENT_ADMIN_EMAILS` (optional): who can see all profiles, separated by commas. Default: contact@syetalabs.org.
    - `TALENT_AI_MODELS` (optional): Groq models to try in order, if the default ones are retired.
-3. Add `talent.syetalabs.org` as a domain alias of the site in Netlify.
 
 Run the tests with `npm test`. In development, sign-in codes are printed in the terminal.
