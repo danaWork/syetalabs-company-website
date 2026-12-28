@@ -5,16 +5,20 @@ types.setTypeParser(1082, (v) => v);
 
 const globalForPool = globalThis as unknown as { talentPool?: Pool };
 
+// Neon can copy the string as a command, psql 'postgresql://...', so take only the address out of it.
+const databaseUrl = () => process.env.TALENT_DATABASE_URL?.match(/postgres(?:ql)?:\/\/[^\s'"]+/)?.[0];
+
 /** False until TALENT_DATABASE_URL is set, so the rest of the site works without it. */
 export function talentConfigured() {
-  return Boolean(process.env.TALENT_DATABASE_URL);
+  return Boolean(databaseUrl());
 }
 
 export function db(): Pool {
-  if (!process.env.TALENT_DATABASE_URL) throw new Error("TALENT_DATABASE_URL is not set");
+  const connectionString = databaseUrl();
+  if (!connectionString) throw new Error("TALENT_DATABASE_URL is not set");
   if (!globalForPool.talentPool) {
     const pool = new Pool({
-      connectionString: process.env.TALENT_DATABASE_URL,
+      connectionString,
       max: 3,
       idleTimeoutMillis: 10_000,
       connectionTimeoutMillis: 10_000,
