@@ -47,3 +47,18 @@ Optional local Git settings:
 	- `git config --global core.autocrlf false`
 - Normalize to LF on commit, no conversion on checkout:
 	- `git config --global core.autocrlf input`
+
+## Talent network (syetalabs.org/talent)
+
+Engineers upload a CV, check the details read from it, and save a profile. The Syeta Labs team searches
+the list, pastes a job description and downloads a CV written for that job. The engineer is emailed.
+
+1. Create a Postgres database (Neon free plan) and run `db/talent.sql` on it.
+2. Set these environment variables in Netlify:
+   - `TALENT_DATABASE_URL`: the pooled connection string. Until it is set, `/talent` says it opens soon.
+   - `GROQ_API_KEY`: a free key from console.groq.com. Without it, people fill in the form by hand and CVs aren't tailored.
+   - `RESEND_API_KEY`: already used by the contact form.
+   - `TALENT_ADMIN_EMAILS` (optional): who can see all profiles, separated by commas. Default: contact@syetalabs.org.
+   - `TALENT_AI_MODELS` (optional): Groq models to try in order, if the default ones are retired.
+
+Run the tests with `npm test`. In development, sign-in codes are printed in the terminal.

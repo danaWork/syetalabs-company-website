@@ -77,7 +77,7 @@ export default function Header() {
           </nav>
           <div className="hidden items-center gap-5 text-[13px] text-white/55 md:flex">
             <a href={RELIGIOUS_AI_URL} target="_blank" rel="noopener noreferrer" className="text-leaf hover:text-white">Try our Multi-Religious AI &#8599;</a>
-            <Link href="/contact?topic=network" className="hover:text-white">Careers</Link>
+            <Link href="/talent" className="hover:text-white">Careers</Link>
             <Link href="/contact" className="hover:text-white">Contact</Link>
           </div>
         </div>
@@ -133,6 +133,9 @@ export default function Header() {
             ))}
  <li>
               <a href={RELIGIOUS_AI_URL} target="_blank" rel="noopener noreferrer" className="block py-2 text-leaf">Try our Multi-Religious AI &#8599;</a>
+            </li>
+            <li>
+              <Link href="/talent" onClick={() => setOpen(false)} className="block py-2 text-white/80 hover:text-white">Careers</Link>
             </li>
             <li className="pt-3">
               <Link href="/contact" onClick={() => setOpen(false)} className={`inline-block rounded-full px-5 py-2.5 text-base font-semibold ${accent}`}>
