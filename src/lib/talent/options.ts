@@ -20,6 +20,8 @@ export const AVAILABILITY = {
   now: "Available now",
   from: "Available from a date",
   no: "Not available",
+  // Only for profiles our team adds from a CV, until the person tells us.
+  unknown: "Not confirmed yet",
 } as const;
 export type Availability = keyof typeof AVAILABILITY;
 

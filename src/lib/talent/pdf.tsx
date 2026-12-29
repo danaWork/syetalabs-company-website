@@ -31,13 +31,14 @@ const s = StyleSheet.create({
 });
 
 function CvPdf({ facts: f, cv }: { facts: CvFacts; cv: CvContent }) {
-  const facts: [string, string][] = [
+  // Details the person hasn't confirmed yet are left out.
+  const facts = [
     ["Level", f.level],
     ["Experience", `${f.years} ${f.years === 1 ? "year" : "years"}`],
     ["English", f.english],
     ["Available", f.availability],
-    ["Hours", `${f.hours} a week`],
-  ];
+    ["Hours", f.hours ? `${f.hours} a week` : ""],
+  ].filter(([, value]) => value);
   return (
     <Document title={`${f.name}, ${cv.headline}`} author="Syeta Labs">
       <Page size="A4" style={s.page}>

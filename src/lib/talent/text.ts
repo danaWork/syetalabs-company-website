@@ -85,7 +85,7 @@ export function cvFacts(p: {
     years: p.years,
     english: p.english,
     availability:
-      p.availability === "no"
+      p.availability === "no" || p.availability === "unknown"
         ? "On request"
         : p.availability === "from" && from
           ? new Date(`${from}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })
@@ -136,7 +136,7 @@ export function applyTailoring(base: CvContent, ai: Tailored, jobText: string): 
   };
 }
 
-export type Contacts = { full_name: string; whatsapp: string; linkedin_url: string; portfolio_url: string };
+export type Contacts = { email: string; full_name: string; whatsapp: string; linkedin_url: string; portfolio_url: string };
 
 /** Finds contact details in a CV on our own server, so they never go to the AI service. */
 export function findContacts(text: string, links: string[], ownEmail = ""): Contacts {
@@ -164,6 +164,7 @@ export function findContacts(text: string, links: string[], ownEmail = ""): Cont
   const title = (s: string) => (s === s.toUpperCase() ? s.toLowerCase().replace(/(^|[\s.'-])\p{L}/gu, (c) => c.toUpperCase()) : s);
   return {
     full_name: name ? title(name) : "",
+    email: (text.match(/[^\s@<>()|,;:]+@[^\s@<>()|,;:]+\.[a-z]{2,}/i)?.[0] ?? links.find((l) => /^mailto:/i.test(l))?.slice(7).split("?")[0] ?? "").toLowerCase(),
     whatsapp: phone && `+${normalisePhone(phone)}`,
     linkedin_url: all.find((l) => /linkedin\.com\/in\//i.test(l)) ?? "",
     portfolio_url: all.find((l) => /github\.com\/[^/]+\/?$/i.test(l)) ?? all.find((l) => !/linkedin\.com/i.test(l)) ?? "",

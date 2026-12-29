@@ -1,10 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { AVAILABILITY, ENGLISH, FIELDS, LEVELS, MAX_CV_BYTES } from "@/lib/talent/options";
 import type { Profile } from "@/lib/talent/profile";
 import type { Job } from "@/lib/talent/text";
+import DeleteProfile from "./DeleteProfile";
 import ExperienceEditor from "./ExperienceEditor";
 import { buttonClass, fieldClass, quietButtonClass, send } from "./ui";
 
@@ -39,11 +41,14 @@ function Group({ title, note, children }: { title: string; note?: string; childr
 const row = "grid gap-6 sm:grid-cols-2";
 
 /** Values the form starts with: a saved profile, what we read from a CV, or nothing. */
-type Values = Partial<Omit<Profile, "id" | "email" | "updated_at">>;
+type Values = Partial<Omit<Profile, "updated_at">>;
 type Parsed = { values: Values; notice: string };
 
-/** Asks for the CV first, then shows the form with the CV's details filled in. */
-export default function ProfileEditor({ profile }: { profile: Profile | null }) {
+/**
+ * Asks for the CV first, then shows the form with the CV's details filled in. With `team`, someone at
+ * Syeta Labs is filling it in for a person who sent us their CV, and details we don't know can stay empty.
+ */
+export default function ProfileEditor({ profile, team = false }: { profile: Profile | null; team?: boolean }) {
   const [values, setValues] = useState<Values | null>(profile);
   const [cv, setCv] = useState<File | null>(null);
   const [version, setVersion] = useState(0);
@@ -51,33 +56,34 @@ export default function ProfileEditor({ profile }: { profile: Profile | null }) 
   const [notice, setNotice] = useState<{ ok: boolean; text: string } | null>(null);
 
   async function read(file: File, typed: Values) {
-    if (file.size > MAX_CV_BYTES) return setNotice({ ok: false, text: "Your CV must be smaller than 4 MB." });
+    if (file.size > MAX_CV_BYTES) return setNotice({ ok: false, text: "The CV must be smaller than 4 MB." });
     setBusy(true);
     setNotice(null);
     const body = new FormData();
     body.set("cv", file);
+    if (team) body.set("for", "other");
     const res = await send<Parsed>("/api/talent/parse", "POST", body);
     setBusy(false);
     if (!res.ok) return setNotice({ ok: false, text: res.error ?? "Please try again." });
     const found = Object.fromEntries(Object.entries(res.values ?? {}).filter(([, v]) => (Array.isArray(v) ? v.length : v !== "")));
     // Contact details the person already typed win over what we found in the CV.
     const own = Object.fromEntries(
-      (["full_name", "whatsapp", "linkedin_url", "portfolio_url"] as const).filter((k) => typed[k]).map((k) => [k, typed[k]]),
+      (["email", "full_name", "whatsapp", "linkedin_url", "portfolio_url"] as const).filter((k) => typed[k]).map((k) => [k, typed[k]]),
     );
     setCv(file);
     setValues({ ...typed, ...found, ...own });
     setVersion((v) => v + 1);
-    setNotice({ ok: !res.notice, text: res.notice ?? "We filled in the form from your CV. Check it, add your availability and rate, then save." });
+    setNotice({ ok: !res.notice, text: res.notice ?? (team ? "The form is filled in from the CV. Check it, then save." : "We filled in the form from your CV. Check it, add your availability and rate, then save.") });
   }
 
   return (
     <>
       {!values && (
         <div className="mt-8 rounded-lg border-2 border-dashed border-line bg-paper-deep p-7 sm:p-10">
-          <label htmlFor="first-cv" className="text-xl font-semibold">Upload your CV</label>
+          <label htmlFor="first-cv" className="text-xl font-semibold">{team ? "Upload their CV" : "Upload your CV"}</label>
           <p className="mt-1.5 leading-relaxed text-ink-soft">
-            PDF or Word (.docx), up to 4 MB. No CV ready? Open your LinkedIn profile on a computer, choose
-            Resources, then &quot;Save to PDF&quot;, and upload that file.
+            PDF or Word (.docx), up to 4 MB.
+            {!team && ' No CV ready? Open your LinkedIn profile on a computer, choose Resources, then "Save to PDF", and upload that file.'}
           </p>
           <input
             id="first-cv" type="file" accept=".pdf,.docx" disabled={busy}
@@ -85,13 +91,13 @@ export default function ProfileEditor({ profile }: { profile: Profile | null }) 
             className="mt-5 block w-full file:mr-4 file:rounded-full file:border-0 file:bg-ink file:px-6 file:py-3 file:font-medium file:text-white"
           />
           <p className="mt-5 text-sm leading-relaxed text-ink-soft">
-            We remove your phone, email and links, then an AI service (Groq) reads the text to fill in the form. Nothing
+            We remove the phone number, email and links, then an AI service (Groq) reads the text to fill in the form. Nothing
             is saved until you press Save.
           </p>
         </div>
       )}
       <div role="status" className="mt-6 empty:hidden">
-        {busy && <p className="rounded-md bg-paper-deep px-4 py-3 font-medium">Reading your CV. This can take up to 30 seconds...</p>}
+        {busy && <p className="rounded-md bg-paper-deep px-4 py-3 font-medium">Reading the CV. This can take up to 30 seconds...</p>}
         {!busy && notice && (
           <p className={`rounded-md border px-4 py-3 ${notice.ok ? "border-leaf/50 bg-leaf/10" : "border-clay/40 bg-clay/10"}`}>{notice.text}</p>
         )}
@@ -101,22 +107,25 @@ export default function ProfileEditor({ profile }: { profile: Profile | null }) 
           Fill in the form myself
         </button>
       )}
-      {values && <ProfileForm key={version} values={values} saved={Boolean(profile)} cv={cv} reading={busy} onCv={read} />}
+      {values && <ProfileForm key={version} values={values} saved={Boolean(profile)} team={team} cv={cv} reading={busy} onCv={read} />}
     </>
   );
 }
 
-function ProfileForm({ values: p, saved, cv, reading, onCv }: {
-  values: Values; saved: boolean; cv: File | null; reading: boolean; onCv: (file: File, typed: Values) => void;
+function ProfileForm({ values: p, saved, team, cv, reading, onCv }: {
+  values: Values; saved: boolean; team: boolean; cv: File | null; reading: boolean; onCv: (file: File, typed: Values) => void;
 }) {
   const router = useRouter();
   const form = useRef<HTMLFormElement>(null);
-  const [availability, setAvailability] = useState<string>(p.availability ?? "now");
+  const [availability, setAvailability] = useState<string>(
+    team ? (p.availability ?? "unknown") : p.availability === "unknown" ? "" : (p.availability ?? "now"),
+  );
   const [experience, setExperience] = useState<Job[]>(p.experience ?? []);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
-  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [added, setAdded] = useState<{ id: string; text: string } | null>(null);
+  const t = (own: string, their: string) => (team ? their : own);
 
   // Shared props for each input: name, saved value, and the link to its note or error.
   const input = (name: string, saved?: string | number | null) => ({
@@ -147,6 +156,8 @@ function ProfileForm({ values: p, saved, cv, reading, onCv }: {
       skills: typed.skills.split(",").map((k) => k.trim()).filter(Boolean),
       experience,
       cv_filename: p.cv_filename,
+      id: p.id,
+      added_by_us: p.added_by_us,
     });
   }
 
@@ -157,33 +168,50 @@ function ProfileForm({ values: p, saved, cv, reading, onCv }: {
     if (cv) data.set("cv", cv);
     setBusy(true);
     setMessage(null);
-    const res = await send("/api/talent/profile", "POST", data);
+    if (team && p.id) data.set("id", p.id);
+    const res = await send<{ id: string; emailed: boolean | null }>(team ? "/api/talent/admin/profiles" : "/api/talent/profile", "POST", data);
     setBusy(false);
     if (!res.ok) return showErrors(res.fields ?? {}, res.error ?? "Please try again.");
     setErrors({});
+    if (team && saved) return router.push(`/talent/admin/${res.id}`);
+    if (team && res.id) {
+      window.scrollTo({ top: 0 });
+      const name = String(data.get("full_name"));
+      return setAdded({
+        id: res.id,
+        text: `${name} is in the talent pool.${res.emailed ? " We emailed them a link to check their profile." : res.emailed === false ? " The email to them didn't go through, so please tell them yourself." : ""}`,
+      });
+    }
     setMessage({ ok: true, text: "Saved. We'll email you each time we use your CV for a job." });
     router.refresh();
   }
 
-  async function remove() {
-    setBusy(true);
-    const res = await send("/api/talent/profile", "DELETE");
-    if (res.ok) window.location.href = "/talent";
-    else {
-      setBusy(false);
-      setMessage({ ok: false, text: res.error ?? "Please try again." });
-    }
+  if (added) {
+    return (
+      <div className="mt-8 rounded-lg border border-leaf/50 bg-leaf/10 p-7">
+        <p role="status" className="text-lg font-medium">{added.text}</p>
+        <div className="mt-5 flex flex-wrap items-center gap-5">
+          <button onClick={() => window.location.reload()} className={buttonClass}>Add another CV</button>
+          <Link href={`/talent/admin/${added.id}`} className="font-medium text-moss underline underline-offset-2">Open the profile</Link>
+        </div>
+      </div>
+    );
   }
 
   return (
     <>
+      {!team && p.added_by_us && (
+        <p className="mt-6 rounded-md border border-leaf/50 bg-leaf/10 px-4 py-3">
+          We created this profile from the CV you sent us. Check it, add your availability and rate, and save it to make it yours.
+        </p>
+      )}
       <div id="field-cv" className="mt-8 flex scroll-mt-40 flex-wrap items-center justify-between gap-4 rounded-lg bg-paper-deep p-5">
         <p className="min-w-0 break-words">
-          <span className="block text-sm text-ink-soft">Your CV</span>
+          <span className="block text-sm text-ink-soft">{t("Your CV", "Their CV")}</span>
           {cv ? (
             <span className="font-medium">{cv.name}</span>
           ) : p.cv_filename ? (
-            <a href="/api/talent/cv" className="font-medium text-moss underline underline-offset-2">{p.cv_filename}</a>
+            <a href={team ? `/api/talent/admin/${p.id}/cv` : "/api/talent/cv"} className="font-medium text-moss underline underline-offset-2">{p.cv_filename}</a>
           ) : (
             <span className="font-medium">Not added yet</span>
           )}
@@ -198,10 +226,11 @@ function ProfileForm({ values: p, saved, cv, reading, onCv }: {
         </label>
       </div>
       <form ref={form} onSubmit={submit} noValidate className="mt-10 space-y-10">
-        <Group title="Availability and rate" note="Only the Syeta Labs team sees your rate. We add our own fee on top when we quote a client.">
-          <Field name="availability" label="Are you free for work?" error={errors.availability}>
+        <Group title="Availability and rate" note={t("Only the Syeta Labs team sees your rate. We add our own fee on top when we quote a client.", "Leave out what you don't know. They can add it when they check their profile.")}>
+          <Field name="availability" label={t("Are you free for work?", "Are they free for work?")} error={errors.availability}>
             <select {...input("availability", availability)} onChange={(e) => setAvailability(e.target.value)}>
-              {Object.entries(AVAILABILITY).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+              {availability === "" && <option value="">Choose one</option>}
+              {Object.entries(AVAILABILITY).filter(([k]) => team || k !== "unknown").map(([k, v]) => <option key={k} value={k}>{v}</option>)}
             </select>
           </Field>
           <div className={row}>
@@ -210,12 +239,12 @@ function ProfileForm({ values: p, saved, cv, reading, onCv }: {
                 <input type="date" {...input("available_from", p.available_from)} />
               </Field>
             )}
-            <Field name="hours_per_week" label="Hours you can give per week" help="40 is full time" error={errors.hours_per_week}>
-              <input type="number" inputMode="numeric" min={1} max={60} {...input("hours_per_week", p.hours_per_week)} />
+            <Field name="hours_per_week" label={t("Hours you can give per week", "Hours per week")} help="40 is full time" error={errors.hours_per_week}>
+              <input type="number" inputMode="numeric" min={1} max={60} {...input("hours_per_week", p.hours_per_week || "")} />
             </Field>
           </div>
           <div className={row}>
-            <Field name="hourly_usd" label="Hourly rate (USD)" help="What you want to be paid. Fill in at least one rate." error={errors.hourly_usd}>
+            <Field name="hourly_usd" label="Hourly rate (USD)" help={t("What you want to be paid. Fill in at least one rate.", "What they want to be paid")} error={errors.hourly_usd}>
               <input type="number" inputMode="decimal" step="0.5" min={0} {...input("hourly_usd", p.hourly_usd)} />
             </Field>
             <Field name="monthly_usd" label="Full-time monthly rate (USD)" error={errors.monthly_usd}>
@@ -224,8 +253,8 @@ function ProfileForm({ values: p, saved, cv, reading, onCv }: {
           </div>
         </Group>
 
-        <Group title="Your work" note="We build your CV for each job from this part, so check it carefully.">
-          <Field name="headline" label="Your role" help="For example: Senior backend engineer, Node.js and AWS" error={errors.headline}>
+        <Group title={t("Your work", "Their work")} note={t("We build your CV for each job from this part, so check it carefully.", "We build their CV for each job from this part, so check it carefully.")}>
+          <Field name="headline" label={t("Your role", "Role")} help="For example: Senior backend engineer, Node.js and AWS" error={errors.headline}>
             <input type="text" maxLength={80} {...input("headline", p.headline)} />
           </Field>
           <div className={row}>
@@ -244,17 +273,17 @@ function ProfileForm({ values: p, saved, cv, reading, onCv }: {
             <Field name="years" label="Years of experience" error={errors.years}>
               <input type="number" inputMode="numeric" min={0} max={60} {...input("years", p.years)} />
             </Field>
-            <Field name="english" label="Spoken English" error={errors.english}>
+            <Field name="english" label={t("Spoken English", "Spoken English (optional)")} error={errors.english}>
               <select {...input("english", p.english)}>
-                <option value="">Choose one</option>
+                <option value="">{t("Choose one", "Not known")}</option>
                 {ENGLISH.map((f) => <option key={f}>{f}</option>)}
               </select>
             </Field>
           </div>
-          <Field name="skills" label="Skills" help="Separate them with commas. Put your strongest first." error={errors.skills}>
+          <Field name="skills" label="Skills" help="Separate them with commas. Put the strongest first." error={errors.skills}>
             <textarea rows={2} maxLength={1000} {...input("skills", p.skills?.join(", "))} />
           </Field>
-          <Field name="summary" label="About your work" help="Two to four sentences: what you do, for how long, and what you're best at." error={errors.summary}>
+          <Field name="summary" label={t("About your work", "About their work")} help={t("Two to four sentences: what you do, for how long, and what you're best at.", "Two to four sentences")} error={errors.summary}>
             <textarea rows={5} maxLength={900} {...input("summary", p.summary)} />
           </Field>
           <div id="field-experience" className="scroll-mt-40">
@@ -267,13 +296,18 @@ function ProfileForm({ values: p, saved, cv, reading, onCv }: {
           </Field>
         </Group>
 
-        <Group title="Your details" note="Only the Syeta Labs team sees these.">
+        <Group title={t("Your details", "Their details")} note="Only the Syeta Labs team sees these.">
+          {team && (
+            <Field name="email" label="Email" help="We use it to tell them when their CV is used, and they can sign in with it" error={errors.email}>
+              <input type="email" maxLength={200} {...input("email", p.email)} />
+            </Field>
+          )}
           <div className={row}>
             <Field name="full_name" label="Full name" error={errors.full_name}>
-              <input type="text" maxLength={100} autoComplete="name" {...input("full_name", p.full_name)} />
+              <input type="text" maxLength={100} autoComplete={t("name", "off")} {...input("full_name", p.full_name)} />
             </Field>
-            <Field name="whatsapp" label="WhatsApp number" help="Outside Sri Lanka, start with + and the country code" error={errors.whatsapp}>
-              <input type="tel" maxLength={25} autoComplete="tel" {...input("whatsapp", p.whatsapp && `+${p.whatsapp.replace(/^\+/, "")}`)} />
+            <Field name="whatsapp" label={t("WhatsApp number", "WhatsApp number (optional)")} help="Outside Sri Lanka, start with + and the country code" error={errors.whatsapp}>
+              <input type="tel" maxLength={25} autoComplete={t("tel", "off")} {...input("whatsapp", p.whatsapp && `+${p.whatsapp.replace(/^\+/, "")}`)} />
             </Field>
             <Field name="city" label="City (optional)" error={errors.city}>
               <input type="text" maxLength={80} {...input("city", p.city)} />
@@ -289,13 +323,26 @@ function ProfileForm({ values: p, saved, cv, reading, onCv }: {
 
         <div id="field-consent" className="border-t border-line pt-8">
           <label className="flex items-start gap-3 leading-relaxed">
-            <input type="checkbox" name="consent" value="yes" defaultChecked={saved} className="mt-1.5 h-4 w-4 shrink-0 accent-moss" />
-            <span>
-              Syeta Labs may keep my profile, prepare CVs from it for remote jobs, and send them to those companies with my
-              first name, skills, work history and availability. I&apos;ll get an email each time. I understand this is not a promise of work, and I can delete my profile at any time. See the{" "}
-              <a href="/privacy" target="_blank" className="text-moss underline underline-offset-2">privacy policy</a>.
-            </span>
+            <input type="checkbox" name="consent" value="yes" defaultChecked={saved && (team || !p.added_by_us)} className="mt-1.5 h-4 w-4 shrink-0 accent-moss" />
+            {team ? (
+              <span>
+                This person agreed that Syeta Labs can keep their CV and send it, under their first name, to companies with
+                remote jobs.
+              </span>
+            ) : (
+              <span>
+                Syeta Labs may keep my profile, prepare CVs from it for remote jobs, and send them to those companies with my
+                first name, skills, work history and availability. I&apos;ll get an email each time. I understand this is not a promise of work, and I can delete my profile at any time. See the{" "}
+                <a href="/privacy" target="_blank" className="text-moss underline underline-offset-2">privacy policy</a>.
+              </span>
+            )}
           </label>
+          {team && !saved && (
+            <label className="mt-4 flex items-start gap-3 leading-relaxed">
+              <input type="checkbox" name="tell" value="yes" defaultChecked className="mt-1.5 h-4 w-4 shrink-0 accent-moss" />
+              <span>Email them a link to check their profile, add their rate, or delete it.</span>
+            </label>
+          )}
           {errors.consent && <p className="mt-2 text-sm font-medium text-clay">{errors.consent}</p>}
         </div>
 
@@ -308,23 +355,11 @@ function ProfileForm({ values: p, saved, cv, reading, onCv }: {
               {message.text}
             </p>
           )}
-          <button disabled={busy} className={buttonClass}>{busy ? "One moment..." : saved ? "Save changes" : "Save my profile"}</button>
+          <button disabled={busy} className={buttonClass}>{busy ? "One moment..." : saved ? "Save changes" : t("Save my profile", "Add to the talent pool")}</button>
         </div>
       </form>
 
-      {saved && (
-        <div className="mt-14 border-t border-line pt-6">
-          {confirmDelete ? (
-            <div className="flex flex-wrap items-center gap-4">
-              <p className="w-full font-medium">Delete your profile and CV for good? This can&apos;t be undone.</p>
-              <button onClick={remove} disabled={busy} className="rounded-full bg-clay px-5 py-2.5 font-medium text-white disabled:opacity-60">Delete my profile</button>
-              <button onClick={() => setConfirmDelete(false)} className="font-medium underline underline-offset-2">Keep it</button>
-            </div>
-          ) : (
-            <button onClick={() => setConfirmDelete(true)} className="text-sm font-medium text-clay underline underline-offset-2">Delete my profile</button>
-          )}
-        </div>
-      )}
+      {saved && !team && <DeleteProfile url="/api/talent/profile" label="Delete my profile" next="/talent" />}
     </>
   );
 }

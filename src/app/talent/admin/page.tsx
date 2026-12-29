@@ -13,9 +13,10 @@ export default async function AdminPage() {
   if (!isAdmin(email)) notFound();
   return (
     <main className="mx-auto max-w-7xl px-5 py-10 sm:px-8 md:py-14">
-      <div className="flex flex-wrap items-baseline justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-4xl font-semibold tracking-[-0.03em]">Talent network</h1>
-        <span className="flex gap-5 text-sm">
+        <span className="flex flex-wrap items-center gap-5 text-sm">
+          <Link href="/talent/admin/add" className="rounded-full bg-ink px-5 py-2.5 text-base font-medium text-paper transition hover:bg-moss">Add a CV</Link>
           <Link href="/talent/profile" className="font-medium text-moss underline underline-offset-2">My own profile</Link>
           <SignOut />
         </span>

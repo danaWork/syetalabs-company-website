@@ -2,34 +2,15 @@ import { NextResponse } from "next/server";
 import { fail, signedIn } from "@/lib/talent/api";
 import { endSession } from "@/lib/talent/auth";
 import { db } from "@/lib/talent/db";
-import { MAX_CV_BYTES } from "@/lib/talent/options";
-import { checkProfile, cvType, profileByEmail, saveProfile } from "@/lib/talent/profile";
+import { profileByEmail, readProfileForm, saveProfile } from "@/lib/talent/profile";
 
 export const POST = signedIn("member", async (req, _ctx, email) => {
-  const form = await req.formData().catch(() => null);
+  const form = await readProfileForm(req, "self");
   if (!form) return fail(400, "We couldn't read the form. If your CV is large, try a smaller file.");
-
-  const file = form.get("cv");
-  form.delete("cv");
-  // Browsers send line breaks as \r\n in forms.
-  const values = Object.fromEntries([...form].map(([k, v]) => [k, String(v).replace(/\r\n/g, "\n")]));
-  const { data: profile, errors: fields } = checkProfile(values);
-
-  let cv: { filename: string; mime: string; data: Buffer } | null = null;
-  if (file instanceof File && file.size > 0) {
-    if (file.size > MAX_CV_BYTES) fields.cv = "Your CV must be smaller than 4 MB";
-    else {
-      const data = Buffer.from(await file.arrayBuffer());
-      const mime = cvType(file.name, data);
-      if (mime) cv = { filename: file.name.slice(-150), mime, data };
-      else fields.cv = "Upload your CV as a PDF or Word file";
-    }
-  } else if (!(await profileByEmail(email))?.cv_filename) {
-    fields.cv = "Add your CV";
-  }
-
-  if (!profile || Object.keys(fields).length) return fail(400, "Please check the marked answers.", fields);
-  await saveProfile(email, profile, cv);
+  const { profile, errors, cv } = form;
+  if (!cv && !errors.cv && !(await profileByEmail(email))?.cv_filename) errors.cv = "Add your CV";
+  if (!profile || Object.keys(errors).length) return fail(400, "Please check the marked answers.", errors);
+  await saveProfile({ by: "self", email }, profile, cv);
   return NextResponse.json({ ok: true });
 });
 

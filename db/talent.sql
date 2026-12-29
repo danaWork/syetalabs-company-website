@@ -77,3 +77,6 @@ create table if not exists talent_ai_calls (
   created_at timestamptz not null default now()
 );
 create index if not exists talent_ai_calls_idx on talent_ai_calls (email, created_at desc);
+
+-- Set when our team added the profile from a CV sent to us. Cleared once the person saves it themselves.
+alter table talent_profiles add column if not exists added_by text;

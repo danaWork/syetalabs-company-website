@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { db } from "./db";
-import { AVAILABILITY, CV_TYPES, ENGLISH, FIELDS, LEVELS, type Availability, type Status } from "./options";
+import { AVAILABILITY, CV_TYPES, ENGLISH, FIELDS, LEVELS, MAX_CV_BYTES, type Availability, type Status } from "./options";
 import { normalisePhone, type Job } from "./text";
 
 export type Profile = {
@@ -27,6 +27,8 @@ export type Profile = {
   monthly_usd: number | null;
   updated_at: string;
   cv_filename: string | null;
+  /** True while the profile is one our team added and the person hasn't saved it yet. */
+  added_by_us: boolean;
 };
 
 /** What the Syeta Labs team sees on top of the person's own fields. */
@@ -90,7 +92,7 @@ const ProfileSchema = z
     english: z.enum(ENGLISH, "Choose your English level"),
     portfolio_url: url,
     linkedin_url: url,
-    availability: z.enum(Object.keys(AVAILABILITY) as [Availability, ...Availability[]], "Choose your availability"),
+    availability: z.enum(["now", "from", "no"], "Choose your availability"),
     available_from: z.string().trim().default(""),
     hours_per_week: z
       .string()
@@ -103,19 +105,52 @@ const ProfileSchema = z
     consent: z.literal("yes", "Please agree before saving, so we can share your profile"),
   });
 
+// A CV sent to us often leaves these out, so our team can save without them. Unknown is "" or 0.
+const TeamSchema = ProfileSchema.extend({
+  whatsapp: z.string().transform(normalisePhone).refine((v) => v === "" || /^\d{9,15}$/.test(v), "Check the WhatsApp number, or leave it empty"),
+  english: z.enum(["", ...ENGLISH]),
+  availability: z.enum(Object.keys(AVAILABILITY) as [Availability, ...Availability[]], "Choose the availability"),
+  hours_per_week: z.string().trim().regex(/^\d{0,2}$/, "Enter hours per week").transform(Number).refine((v) => v <= 60, "Enter up to 60 hours"),
+  consent: z.literal("yes", "Ask the person first, then tick this"),
+});
+
 /** Checks the whole form at once, so the person sees every problem in one go. */
-export function checkProfile(values: Record<string, string>) {
-  const parsed = ProfileSchema.safeParse(values);
+export function checkProfile(values: Record<string, string>, by: "self" | "team" = "self") {
+  const parsed = (by === "team" ? TeamSchema : ProfileSchema).safeParse(values);
   const errors: Record<string, string> = {};
   if (!parsed.success) for (const i of parsed.error.issues) errors[String(i.path[0])] ??= i.message;
   if (values.availability === "from" && !z.iso.date().safeParse(values.available_from).success) {
     errors.available_from ??= "Choose the date you can start";
   }
-  if (!values.hourly_usd?.trim() && !values.monthly_usd?.trim()) errors.hourly_usd ??= "Add an hourly or a monthly rate";
+  if (by === "self" && !values.hourly_usd?.trim() && !values.monthly_usd?.trim()) errors.hourly_usd ??= "Add an hourly or a monthly rate";
   return { data: parsed.success && Object.keys(errors).length === 0 ? parsed.data : null, errors };
 }
 
-export type ProfileInput = z.infer<typeof ProfileSchema>;
+export type ProfileInput = z.infer<typeof ProfileSchema> | z.infer<typeof TeamSchema>;
+export type CvFile = { filename: string; mime: string; data: Buffer };
+
+/** Reads the profile form that both engineers and our team send. */
+export async function readProfileForm(req: Request, by: "self" | "team") {
+  const form = await req.formData().catch(() => null);
+  if (!form) return null;
+  const file = form.get("cv");
+  form.delete("cv");
+  // Browsers send line breaks as \r\n in forms.
+  const values = Object.fromEntries([...form].map(([k, v]) => [k, String(v).replace(/\r\n/g, "\n")]));
+  const { data: profile, errors } = checkProfile(values, by);
+
+  let cv: CvFile | null = null;
+  if (file instanceof File && file.size > 0) {
+    if (file.size > MAX_CV_BYTES) errors.cv = "The CV must be smaller than 4 MB";
+    else {
+      const data = Buffer.from(await file.arrayBuffer());
+      const mime = cvType(file.name, data);
+      if (mime) cv = { filename: file.name.slice(-150), mime, data };
+      else errors.cv = "Upload the CV as a PDF or Word (.docx) file";
+    }
+  }
+  return { values, profile, errors, cv };
+}
 
 /** Checks the file's own first bytes, not only its name. Returns the type to store, or null. */
 export function cvType(filename: string, head: Uint8Array): string | null {
@@ -130,7 +165,7 @@ export function cvType(filename: string, head: Uint8Array): string | null {
 const OWN = `p.id, p.email, p.full_name, p.whatsapp, p.city, p.headline, p.field, p.level, p.years, p.skills,
   p.summary, p.experience, p.education, p.english, p.portfolio_url, p.linkedin_url, p.availability, p.available_from,
   p.hours_per_week, p.hourly_usd::float8 as hourly_usd, p.monthly_usd::float8 as monthly_usd,
-  p.updated_at, c.filename as cv_filename`;
+  p.updated_at, c.filename as cv_filename, p.added_by is not null as added_by_us`;
 const ADMIN = `${OWN}, p.status, p.admin_note, p.created_at`;
 const FROM = `from talent_profiles p left join talent_cvs c on c.profile_id = p.id`;
 
@@ -153,34 +188,49 @@ export async function adminProfile(id: string): Promise<AdminProfile | null> {
   return rows[0] ? plain(rows[0]) : null;
 }
 
-export async function saveProfile(
-  email: string,
-  p: ProfileInput,
-  cv: { filename: string; mime: string; data: Buffer } | null,
-) {
+type Target =
+  | { by: "self"; email: string }
+  | { by: "team"; email: string; teamMember: string; id: string | null };
+
+/**
+ * Creates or updates a profile and returns its id. Our team can only change profiles it added:
+ * null means the email already has a profile, or the person has taken this one over.
+ */
+export async function saveProfile(target: Target, p: ProfileInput, cv: CvFile | null): Promise<string | null> {
+  const row: Record<string, unknown> = {
+    email: target.email, full_name: p.full_name, whatsapp: p.whatsapp, city: p.city, headline: p.headline,
+    field: p.field, level: p.level, years: p.years, skills: p.skills, summary: p.summary,
+    experience: JSON.stringify(p.experience), education: p.education, english: p.english,
+    portfolio_url: p.portfolio_url, linkedin_url: p.linkedin_url, availability: p.availability,
+    available_from: p.availability === "from" ? p.available_from : null, hours_per_week: p.hours_per_week,
+    hourly_usd: p.hourly_usd, monthly_usd: p.monthly_usd, added_by: target.by === "team" ? target.teamMember : null,
+  };
+  const columns = Object.keys(row);
+  const values = Object.values(row);
+  const insert = `insert into talent_profiles (${columns.join(", ")}, consent_at, status)
+    values (${columns.map((_, i) => `$${i + 1}`).join(", ")}, now(), '${target.by === "team" ? "approved" : "new"}')`;
+  const set = (value: (column: string, i: number) => string) =>
+    `${columns.map((c, i) => `${c} = ${value(c, i)}`).join(", ")}, consent_at = now(), updated_at = now()`;
+
   const client = await db().connect();
   try {
     await client.query("begin");
-    const { rows } = await client.query(
-      `insert into talent_profiles (email, full_name, whatsapp, city, headline, field, level, years, skills, summary,
-         experience, education, english, portfolio_url, linkedin_url, availability, available_from, hours_per_week,
-         hourly_usd, monthly_usd, consent_at)
-       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20, now())
-       on conflict (email) do update set
-         full_name = excluded.full_name, whatsapp = excluded.whatsapp, city = excluded.city,
-         headline = excluded.headline, field = excluded.field, level = excluded.level, years = excluded.years,
-         skills = excluded.skills, summary = excluded.summary, experience = excluded.experience,
-         education = excluded.education,         english = excluded.english, portfolio_url = excluded.portfolio_url, linkedin_url = excluded.linkedin_url,
-         availability = excluded.availability, available_from = excluded.available_from,
-         hours_per_week = excluded.hours_per_week, hourly_usd = excluded.hourly_usd,
-         monthly_usd = excluded.monthly_usd, consent_at = excluded.consent_at, updated_at = now()
-       returning id`,
-      [
-        email, p.full_name, p.whatsapp, p.city, p.headline, p.field, p.level, p.years, p.skills, p.summary,
-        JSON.stringify(p.experience), p.education, p.english, p.portfolio_url, p.linkedin_url, p.availability,
-        p.availability === "from" ? p.available_from : null, p.hours_per_week, p.hourly_usd, p.monthly_usd,
-      ],
-    );
+    const { rows } =
+      target.by === "self"
+        ? await client.query(`${insert} on conflict (email) do update set ${set((c) => `excluded.${c}`)} returning id`, values)
+        : target.id === null
+          ? await client.query(`${insert} on conflict (email) do nothing returning id`, values)
+          : await client.query(
+              `update talent_profiles set ${set((_, i) => `$${i + 1}`)}
+               where id = $${columns.length + 1} and added_by is not null
+                 and not exists (select 1 from talent_profiles o where o.email = $1 and o.id <> $${columns.length + 1})
+               returning id`,
+              [...values, target.id],
+            );
+    if (!rows[0]) {
+      await client.query("rollback");
+      return null;
+    }
     if (cv) {
       await client.query(
         `insert into talent_cvs (profile_id, filename, mime, size, data) values ($1,$2,$3,$4,$5)
@@ -190,6 +240,7 @@ export async function saveProfile(
       );
     }
     await client.query("commit");
+    return rows[0].id;
   } catch (err) {
     await client.query("rollback").catch(() => {});
     throw err;

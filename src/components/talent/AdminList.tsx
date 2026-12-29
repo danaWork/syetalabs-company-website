@@ -70,16 +70,17 @@ export default function AdminList({ profiles }: { profiles: AdminProfile[] }) {
                 <div>
                   <p className="text-lg font-semibold">{p.full_name}</p>
                   <p className="text-ink-soft">{p.headline}</p>
-                  <p className="mt-1 text-sm text-ink-soft">{p.level}, {p.years} {p.years === 1 ? "year" : "years"}, {p.english} English</p>
+                  <p className="mt-1 text-sm text-ink-soft">{p.level}, {p.years} {p.years === 1 ? "year" : "years"}{p.english && `, ${p.english} English`}</p>
                 </div>
                 <div className="flex flex-wrap content-start gap-1.5">
                   {p.skills.slice(0, 8).map((s) => <span key={s} className="rounded bg-paper-deep px-2 py-0.5 text-sm">{s}</span>)}
                   {p.skills.length > 8 && <span className="py-0.5 text-sm text-ink-soft">and {p.skills.length - 8} more</span>}
                 </div>
                 <div className="text-sm">
-                  <p className={`font-semibold ${availableNow(p) ? "text-moss" : ""}`}>{availabilityText(p)}, {p.hours_per_week}h a week</p>
+                  <p className={`font-semibold ${availableNow(p) ? "text-moss" : ""}`}>{availabilityText(p)}{p.hours_per_week > 0 && `, ${p.hours_per_week}h a week`}</p>
                   <p className="mt-0.5">{rateText(p)}</p>
                   <p className="mt-0.5 text-ink-soft">{updatedText(p.updated_at)}</p>
+                  {p.added_by_us && <p className="mt-0.5 text-ink-soft">Added by our team</p>}
                   {p.status !== "approved" && <p className="mt-0.5 font-medium text-clay">{STATUSES[p.status]}</p>}
                 </div>
               </Link>

@@ -16,3 +16,11 @@ export const POST = signedIn<Ctx>("admin", async (req, { params }) => {
   ]);
   return rowCount ? NextResponse.json({ ok: true }) : fail(404, "This profile was deleted.");
 });
+
+/** For when a person asks us to remove them, or a CV was added by mistake. Deletes the CV and job CVs too. */
+export const DELETE = signedIn<Ctx>("admin", async (_req, { params }) => {
+  const id = z.uuid().safeParse((await params).id);
+  if (!id.success) return fail(404, "Not found");
+  await db().query(`delete from talent_profiles where id = $1`, [id.data]);
+  return NextResponse.json({ ok: true });
+});
