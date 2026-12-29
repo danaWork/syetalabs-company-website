@@ -117,10 +117,10 @@ export function TeamBuilder() {
 }
 
 const chat: { mine?: boolean; text: string }[] = [
-  { text: 'Hi, do you have chocolate cake for tomorrow? 1kg' },
-  { mine: true, text: 'Yes! A 1kg chocolate cake is Rs. 4,200. Would you like a message on it?' },
-  { text: '“Happy birthday Amma” please. Pick up at 5' },
-  { mine: true, text: 'Confirmed for tomorrow, 5 pm. We’ll send you a reminder in the morning.' },
+  { text: 'Hi, do you have chocolate cake? 1kg' },
+  { mine: true, text: 'Yes! A 1kg chocolate cake is Rs. 4,200. Where should we deliver it?' },
+  { text: 'Peradeniya Road, Kandy. Cash on delivery' },
+  { mine: true, text: 'Delivery is Rs. 350, so the total is Rs. 4,550. Tap Confirm to place your order.' },
 ];
 
 /* The WhatsApp assistant demo: plays the conversation when it comes into view. */

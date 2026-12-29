@@ -1,72 +1,46 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Header from '@/components/Header';
-import { ClosingCTA, DarkHero, FeatureGrid, GhostButton, Icon, PrimaryButton, Process, SectionHeading } from '@/sections/blocks';
+import { DarkHero, FeatureGrid, GhostButton, Icon, PrimaryButton, SectionHeading } from '@/sections/blocks';
 import { ChatDemo } from '@/components/interactive';
+import { SYETA_SELL_URL } from '@/data/company';
+
+const SIGNUP_URL = `${SYETA_SELL_URL}/admin/signup`;
 
 export const metadata: Metadata = {
-  title: 'Syeta AI for WhatsApp',
+  title: 'Syeta Sell: WhatsApp AI for online shops',
   description:
-    'An AI sales assistant for your WhatsApp Business number. It answers customers in Sinhala, Tamil and English, takes orders, sends invoices and hands over to your staff. Built on the official WhatsApp Business Platform.',
+    'Syeta Sell answers your WhatsApp customers in Sinhala, Tamil and English, takes the order, collects the payment slip and reminds people who forgot to pay. Free for 14 days.',
 };
 
 const features = [
   {
-    title: 'Answers every customer, instantly',
-    body: 'Replies around the clock in Sinhala, Tamil, English or Singlish, and understands voice notes. It only uses your own products, prices and policies, so it never makes things up.',
-    tags: ['Sinhala', 'Tamil', 'English', 'Voice notes'],
+    title: 'Answers in their language',
+    body: 'Sinhala, Tamil, English or a mix, by text or voice note. Prices and stock come from your own product list.',
     icon: Icon.chat,
   },
   {
-    title: 'Sells from your catalog',
-    body: 'Shows products with photos, prices and colours in stock. Customers coming from a Facebook or Instagram ad see the product they clicked on straight away.',
-    tags: ['Catalog', 'Photos', 'Click-to-WhatsApp ads'],
-    icon: Icon.spark,
-  },
-  {
-    title: 'Takes the order end to end',
-    body: 'Collects delivery details, calculates delivery fees, sends a PDF invoice and bank details, and accepts payment slips or cash on delivery. Stock updates automatically.',
-    tags: ['Orders', 'Invoices', 'Bank transfer', 'COD'],
+    title: 'Takes the whole order',
+    body: 'Products, sizes, address and delivery fee, then cash on delivery or a bank transfer with a PDF invoice.',
     icon: Icon.ledger,
   },
   {
-    title: 'Hands over to your team',
-    body: 'Returns, complaints or anything unusual go to a person. Your staff reply from the dashboard, and the assistant steps back until they are done.',
-    tags: ['Human handover', 'Staff replies'],
-    icon: Icon.team,
-  },
-  {
-    title: 'Follows up for you',
-    body: 'Gentle reminders for unpaid orders and forgotten carts, plus updates when an order is paid, shipped or delivered. Customers can stop reminders at any time.',
-    tags: ['Payment reminders', 'Order updates', 'Opt-out'],
+    title: 'Chases unpaid orders',
+    body: 'It reminds customers who forgot to pay. If they still don’t, it cancels the order and puts the stock back.',
     icon: Icon.megaphone,
   },
   {
-    title: 'A dashboard for the whole shop',
-    body: 'Orders, products, stock, customers and chats in one place, with sales numbers, Excel exports and separate logins for owners, managers and staff. Works on your phone.',
-    tags: ['Orders', 'Stock', 'Team logins', 'Mobile'],
-    icon: Icon.chart,
+    title: 'Calls you when it matters',
+    body: 'Upset customers and unusual questions come to you with a WhatsApp alert, and the bot waits while you reply. On Growth and Pro.',
+    icon: Icon.team,
   },
 ];
 
-const steps = [
-  { title: 'Connect', body: 'Log in with Facebook and connect your WhatsApp Business number through Meta’s official sign-up. Your account stays yours.' },
-  { title: 'Set up', body: 'Add your products, prices, delivery fees, payment details and any shop rules the assistant must follow.' },
-  { title: 'Test', body: 'Chat with the assistant yourself and with a few customers during a short pilot, and adjust the answers.' },
-  { title: 'Go live', body: 'Point your ads and page to WhatsApp. The assistant handles conversations and your team handles the rest.' },
-];
-
-const trust = [
-  ['Official WhatsApp Business Platform', 'Messages go through Meta’s WhatsApp Business Platform (Cloud API). No unofficial apps or browser tricks that get numbers banned.'],
-  ['You own your number and account', 'Your WhatsApp Business account sits in your own Meta business portfolio, and Meta bills you directly for any messaging charges.'],
-  ['Your data stays your data', 'We use conversation and order data only to run the service for your shop. You can ask us to delete it at any time.'],
-];
-
-const faqs = [
-  ['Can I keep using the WhatsApp Business app?', 'Yes, where Meta supports it, your existing number can stay on the WhatsApp Business app while the assistant replies through the platform. We help you choose the right setup during onboarding.'],
-  ['What does it cost?', 'A monthly subscription based on your shop’s size, plus Meta’s own WhatsApp charges, which Meta bills to you directly. Replies to customers who message you first are free on Meta’s side.'],
-  ['Which businesses is it for?', 'Online sellers and service businesses in Sri Lanka that get most of their customers through WhatsApp, Facebook and Instagram: fashion, bags, electronics, cosmetics, food and more.'],
-  ['What if the assistant can’t answer?', 'It tells the customer a team member will reply, alerts you on WhatsApp and shows the chat in your dashboard so you can take over.'],
+/* Keep in step with the plans on sell.syetalabs.org. */
+const plans = [
+  { name: 'Starter', price: '4,900', detail: '1,000 AI replies a month and 30 products' },
+  { name: 'Growth', price: '8,900', detail: '3,000 AI replies, 150 products, photo search and discount codes' },
+  { name: 'Pro', price: '14,900', detail: '10,000 AI replies, 500 products and broadcasts' },
 ];
 
 export default function WhatsAppPage() {
@@ -75,69 +49,61 @@ export default function WhatsAppPage() {
       <Header />
       <main>
         <DarkHero
-          eyebrow="Syeta Tech · AI product"
-          title="Syeta AI for WhatsApp."
-          lead="An AI sales assistant for your WhatsApp Business number. It answers customers in Sinhala, Tamil and English, takes orders and payments, and hands over to your staff when needed."
+          eyebrow="Syeta Sell, by Syeta Labs"
+          title="Your WhatsApp can take the order."
+          lead="Syeta Sell answers your customers in Sinhala, Tamil and English, takes the order and collects the payment slip. Set it up yourself, on the WhatsApp number you already have."
           actions={
             <>
-              <PrimaryButton href="/contact?topic=whatsapp">Join the pilot programme</PrimaryButton>
-              <GhostButton href="#features">See what it does</GhostButton>
+              <PrimaryButton href={SIGNUP_URL}>Start free for 14 days</PrimaryButton>
+              <GhostButton href={SYETA_SELL_URL}>See how it works</GhostButton>
             </>
           }
           aside={<ChatDemo />}
         />
 
-        <section id="features" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 md:py-32">
-          <SectionHeading
-            eyebrow="What it does"
-            title="From the first message to a delivered order."
-            lead="Built for shops that sell on WhatsApp. The assistant does the repetitive work, and your team stays in control."
-          />
-          <div className="mt-14"><FeatureGrid items={features} /></div>
+        <section id="features" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 md:py-28">
+          <SectionHeading title="From “price?” to a packed parcel." />
+          <div className="mt-12"><FeatureGrid items={features} /></div>
         </section>
 
-        <section className="bg-night py-24 text-white md:py-32">
+        <section id="prices" className="bg-paper-deep py-24 md:py-28">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
-            <SectionHeading dark eyebrow="How it works" title="Live on your number in days." />
-            <div className="mt-14"><Process steps={steps} /></div>
-          </div>
-        </section>
-
-        <section id="trust" className="bg-paper-deep py-24 md:py-32">
-          <div className="mx-auto max-w-7xl px-5 sm:px-8">
-            <SectionHeading eyebrow="Built the right way" title="Official, secure and yours." />
-            <div className="mt-14 grid gap-6 md:grid-cols-3">
-              {trust.map(([t, b]) => (
-                <div key={t} className="rounded-2xl bg-white p-8">
-                  <h3 className="text-xl font-semibold tracking-tight text-ink">{t}</h3>
-                  <p className="mt-3 leading-relaxed text-ink-soft">{b}</p>
+            <SectionHeading title="Simple monthly prices." lead="Every shop starts with 14 free days. No card needed." />
+            <dl className="mt-12 grid gap-6 md:grid-cols-3">
+              {plans.map((p) => (
+                <div key={p.name} className="rounded-2xl bg-white p-8">
+                  <dt className="text-lg font-semibold text-ink">{p.name}</dt>
+                  <dd className="mt-3 text-4xl font-semibold tracking-tight text-ink">
+                    Rs. {p.price} <span className="text-base font-normal tracking-normal text-ink-soft">a month</span>
+                  </dd>
+                  <dd className="mt-4 leading-relaxed text-ink-soft">{p.detail}</dd>
                 </div>
               ))}
-            </div>
-            <p className="mt-8 text-ink-soft">
-              Read our <Link href="/privacy" className="font-medium text-moss underline">privacy policy</Link> and{' '}
-              <Link href="/terms" className="font-medium text-moss underline">terms of service</Link> to see how the assistant handles customer data, and how to ask for it to be deleted.
+            </dl>
+            <p className="mt-8 max-w-3xl leading-relaxed text-ink-soft">
+              Google (for the AI) and Meta (for WhatsApp messages) charge your shop directly.{' '}
+              <Link href={`${SYETA_SELL_URL}/#prices`} className="font-medium text-moss underline">See what they cost and compare plans</Link>.
             </p>
           </div>
         </section>
 
-        <section id="faq" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 md:py-32">
-          <SectionHeading eyebrow="Questions" title="Common questions." />
-          <div className="mt-14 grid gap-6 md:grid-cols-2">
-            {faqs.map(([q, a]) => (
-              <div key={q} className="rounded-2xl border border-line p-8">
-                <h3 className="text-lg font-semibold text-ink">{q}</h3>
-                <p className="mt-3 leading-relaxed text-ink-soft">{a}</p>
-              </div>
-            ))}
+        <section className="bg-night py-24 text-white">
+          <div className="mx-auto max-w-7xl px-5 sm:px-8">
+            <h2 className="max-w-3xl text-4xl leading-[1.08] font-semibold tracking-[-0.03em] sm:text-5xl">Ask our demo shop anything.</h2>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/70">
+              Chat with a real Syeta Sell bot on WhatsApp, then open your own shop.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-4">
+              <PrimaryButton href={`${SYETA_SELL_URL}/#demo`}>Try the demo shop</PrimaryButton>
+              <GhostButton href="/contact?topic=whatsapp">Ask us a question</GhostButton>
+            </div>
+            <p className="mt-10 text-sm text-white/60">
+              <Link href="/privacy" className="underline hover:text-white">Privacy policy</Link>
+              <span className="mx-3" aria-hidden="true" />
+              <Link href="/terms" className="underline hover:text-white">Terms of service</Link>
+            </p>
           </div>
         </section>
-
-        <ClosingCTA
-          topic="whatsapp"
-          title="Let your WhatsApp sell while you sleep."
-          lead="Tell us about your shop and what customers usually ask. We'll set up a pilot on your own number and show you the results."
-        />
       </main>
     </>
   );
