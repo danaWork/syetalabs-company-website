@@ -1,5 +1,6 @@
 export const RELIGIOUS_AI_URL = 'https://religious-ai.syetalabs.org/';
 export const LENDROOTS_URL = 'https://www.lendroots.com';
+export const SYETA_SELL_URL = 'https://sell.syetalabs.org';
 export const CROWDFUNDING_URL = 'https://fund.syetalabs.org';
 
 export type Product = {
@@ -26,10 +27,10 @@ export const products: Product[] = [
     tone: 'leaf',
   },
   {
-    name: 'Syeta AI for WhatsApp',
+    name: 'Syeta Sell',
     division: 'Syeta Tech',
-    status: 'Pilot programme open',
-    body: 'An AI assistant that answers customers, takes orders and bookings, and hands over to your staff. Sinhala, Tamil and English.',
+    status: 'Free for 14 days',
+    body: 'A WhatsApp assistant for online shops. It answers customers in Sinhala, Tamil and English, takes the order and hands over to your staff.',
     href: '/whatsapp',
     icon: 'chat',
     tone: 'leaf',

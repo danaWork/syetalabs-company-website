@@ -17,7 +17,7 @@ const columns = [
       { href: '/tech#services', label: 'Dedicated teams' },
       { href: '/tech#services', label: 'Staff augmentation' },
       { href: '/tech#services', label: 'Product engineering' },
-      { href: '/whatsapp', label: 'Syeta AI for WhatsApp' },
+      { href: '/whatsapp', label: 'Syeta Sell for WhatsApp' },
       { href: 'https://religious-ai.syetalabs.org/', label: 'Multi-Religious AI Chatbot \u2197' },
     ],
   },

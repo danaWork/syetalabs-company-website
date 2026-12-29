@@ -26,7 +26,7 @@ const TOPICS: Record<string, { value: string; hint: string }> = {
     hint: "What should it do, who is it for, and is there a deadline?",
   },
   whatsapp: {
-    value: "WhatsApp assistant pilot",
+    value: "Syeta Sell for WhatsApp",
     hint: "What does your business do, and what do customers usually ask you on WhatsApp?",
   },
   finance: {

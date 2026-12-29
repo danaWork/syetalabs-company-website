@@ -115,13 +115,13 @@ export default function TechPage() {
               <SectionHeading
                 dark
                 eyebrow="AI products"
-                title="Syeta AI for WhatsApp."
+                title="Syeta Sell for WhatsApp."
                 lead="Your customers already message you on WhatsApp. Our AI assistant answers them instantly, around the clock, in Sinhala, Tamil and English."
               />
               <ul className="mt-8 space-y-3 text-white/80">
                 {[
-                  'Trained on your products, prices, hours and policies',
-                  'Takes orders and bookings, sends reminders',
+                  'Answers from your own products, prices and policies',
+                  'Takes orders and reminds customers who forgot to pay',
                   'Hands the conversation to your staff when needed',
                   'Built on the official WhatsApp Business Platform',
                 ].map((t) => (
@@ -130,7 +130,7 @@ export default function TechPage() {
               </ul>
               <div className="mt-10">
                 <div className="flex flex-wrap gap-4">
-                  <PrimaryButton href="/contact?topic=whatsapp">Join the pilot programme</PrimaryButton>
+                  <PrimaryButton href="https://sell.syetalabs.org">Visit Syeta Sell</PrimaryButton>
                   <GhostButton href="/whatsapp">How it works</GhostButton>
                 </div>
               </div>
