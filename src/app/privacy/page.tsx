@@ -25,7 +25,7 @@ export default function PrivacyPage() {
         <li><b>WhatsApp messages:</b> your WhatsApp phone number and profile name, the messages, photos and voice notes you send to a business using the Service, and the replies.</li>
         <li><b>Order details:</b> if you order from a business, your name, delivery address, city, phone number, the items, payment method and payment slip images you choose to send.</li>
         <li><b>Business customers:</b> account details of businesses that use the Service, such as their WhatsApp Business Account, phone number and settings.</li>
-        <li><b>Talent network:</b> if you create a profile, your name, email, WhatsApp number, city, CV, skills, experience, links, availability and rates.</li>
+        <li><b>Talent network:</b> if you create a profile, or send us your CV another way and agree that we add it, your name, email, WhatsApp number, city, CV, skills, experience, links, availability and rates.</li>
         <li><b>Technical data:</b> basic server logs (time, IP address, request type) used for security and fixing problems.</li>
       </ul>
 

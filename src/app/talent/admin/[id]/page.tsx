@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import AdminControls from "@/components/talent/AdminControls";
 import { availabilityText, dateText, rateText, updatedText } from "@/components/talent/format";
+import DeleteProfile from "@/components/talent/DeleteProfile";
 import TailorCv from "@/components/talent/TailorCv";
 import { quietButtonClass } from "@/components/talent/ui";
 import { isAdmin, sessionEmail } from "@/lib/talent/auth";
@@ -20,12 +21,12 @@ export default async function AdminProfilePage({ params }: { params: Promise<{ i
   const uses = await usesOf(p.id);
 
   const name = firstName(p.full_name);
-  const hello = `Hi ${name}, this is Syeta Labs. We found a remote job that may fit you. Are you free, and is your rate still ${rateText(p)}?`;
+  const hello = `Hi ${name}, this is Syeta Labs. We found a remote job that may fit you. Are you free, and ${p.hourly_usd || p.monthly_usd ? `is your rate still ${rateText(p)}` : "what is your rate"}?`;
   const link = "break-all underline underline-offset-2";
   const details: [string, React.ReactNode][] = [
-    ["Availability", `${availabilityText(p)}, ${p.hours_per_week} hours a week`],
+    ["Availability", availabilityText(p) + (p.hours_per_week ? `, ${p.hours_per_week} hours a week` : "")],
     ["Their rate", rateText(p)],
-    ["WhatsApp", `+${p.whatsapp}`],
+    ["WhatsApp", p.whatsapp ? `+${p.whatsapp}` : "Not given"],
     ["Email", <a key="email" href={`mailto:${p.email}`} className={link}>{p.email}</a>],
   ];
   if (p.city) details.push(["City", p.city]);
@@ -37,7 +38,12 @@ export default async function AdminProfilePage({ params }: { params: Promise<{ i
       <Link href="/talent/admin" className="text-sm font-medium text-moss underline underline-offset-2">All engineers</Link>
       <h1 className="mt-4 text-4xl font-semibold tracking-[-0.03em]">{p.full_name}</h1>
       <p className="mt-1 text-lg text-ink-soft">{p.headline}</p>
-      <p className="mt-1 text-sm text-ink-soft">{p.level}, {p.years} {p.years === 1 ? "year" : "years"}, {p.english} English. {updatedText(p.updated_at)}.</p>
+      <p className="mt-1 text-sm text-ink-soft">{p.level}, {p.years} {p.years === 1 ? "year" : "years"}{p.english && `, ${p.english} English`}. {updatedText(p.updated_at)}.</p>
+      {p.added_by_us && (
+        <p className="mt-1 text-sm text-ink-soft">
+          Our team added this profile. <Link href={`/talent/admin/${p.id}/edit`} className="font-medium text-moss underline underline-offset-2">Edit it</Link>, until {name} signs in and saves it.
+        </p>
+      )}
       <p className="mt-4 flex flex-wrap gap-1.5">
         {p.skills.map((s) => <span key={s} className="rounded bg-paper-deep px-2 py-0.5 text-sm">{s}</span>)}
       </p>
@@ -86,10 +92,11 @@ export default async function AdminProfilePage({ params }: { params: Promise<{ i
             ))}
           </dl>
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href={`https://wa.me/${p.whatsapp}?text=${encodeURIComponent(hello)}`} target="_blank" rel="noopener noreferrer" className={quietButtonClass}>Message on WhatsApp</a>
+            {p.whatsapp && <a href={`https://wa.me/${p.whatsapp}?text=${encodeURIComponent(hello)}`} target="_blank" rel="noopener noreferrer" className={quietButtonClass}>Message on WhatsApp</a>}
             {p.cv_filename && <a href={`/api/talent/admin/${p.id}/cv`} className={quietButtonClass}>Original CV</a>}
           </div>
           <AdminControls id={p.id} status={p.status} note={p.admin_note} />
+          <DeleteProfile url={`/api/talent/admin/${p.id}`} label={`Delete ${name}'s profile`} next="/talent/admin" />
         </aside>
       </div>
     </main>

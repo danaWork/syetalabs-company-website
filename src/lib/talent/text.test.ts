@@ -75,6 +75,6 @@ test("a name in the middle of a two-column CV is found, and a GitHub profile bea
 test("contacts are found in the CV text", () => {
   const c = findContacts("CURRICULUM VITAE\nKASUN PERERA\nSoftware Engineer\n077 123 4567 | kasun@example.com\nlinkedin.com/in/kasunp", ["https://github.com/kasunp"]);
   assert.deepEqual(c, {
-    full_name: "Kasun Perera", whatsapp: "+94771234567", linkedin_url: "linkedin.com/in/kasunp", portfolio_url: "https://github.com/kasunp",
+    email: "kasun@example.com", full_name: "Kasun Perera", whatsapp: "+94771234567", linkedin_url: "linkedin.com/in/kasunp", portfolio_url: "https://github.com/kasunp",
   });
 });
