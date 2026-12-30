@@ -1,4 +1,4 @@
-export const RELIGIOUS_AI_URL = 'https://religious-ai.syetalabs.org/';
+export const RELIGIOUS_AI_URL = 'https://wisdom.syetalabs.org/';
 export const LENDROOTS_URL = 'https://www.lendroots.com';
 export const SYETA_SELL_URL = 'https://sell.syetalabs.org';
 export const CROWDFUNDING_URL = 'https://fund.syetalabs.org';
