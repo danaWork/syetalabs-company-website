@@ -49,7 +49,10 @@ export default function WhatsAppPage() {
       <Header />
       <main>
         <DarkHero
-          eyebrow="Syeta Sell, by Syeta Labs"
+          eyebrow={
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src="/assets/products/syeta-sell-logo-white.svg" alt="Syeta Sell" width={218} height={56} className="h-14 w-auto" />
+          }
           title="Your WhatsApp can take the order."
           lead="Syeta Sell answers your customers in Sinhala, Tamil and English, takes the order and collects the payment slip. Set it up yourself, on the WhatsApp number you already have."
           actions={
