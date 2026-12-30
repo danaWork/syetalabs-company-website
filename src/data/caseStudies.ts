@@ -30,4 +30,23 @@ export const caseStudies: CaseStudy[] = [
     },
     ground: '#5f0a2e',
   },
+  {
+    href: '/case-studies/religious-ai',
+    client: 'Syeta Labs’ own product',
+    title: 'A religious AI chatbot in Sinhala, Tamil and English',
+    summary:
+      'We built a free chatbot that answers questions about Buddhism, Christianity, Hinduism and Islam from their scriptures, so people can ask in the language they speak at home.',
+    facts: [
+      { label: 'Our part', value: 'Idea, design and build' },
+      { label: 'Team', value: 'Two people' },
+      { label: 'Launched', value: 'March 2026' },
+    ],
+    image: {
+      src: '/assets/case-studies/religious-ai-cover.webp',
+      width: 1600,
+      height: 1200,
+      alt: 'Two phone screens of the Buddhist chatbot in Sinhala: the start screen with suggested questions, and an answer explaining the Four Noble Truths',
+    },
+    ground: '#262b73',
+  },
 ];
