@@ -34,6 +34,7 @@ const columns = [
     title: 'Company',
     links: [
       { href: '/#about', label: 'About' },
+      { href: '/case-studies', label: 'Case studies' },
       { href: '/talent', label: 'Careers' },
       { href: 'https://blog.syetalabs.org/', label: 'Insights' },
       { href: '/#remote-teams', label: 'Remote teams' },

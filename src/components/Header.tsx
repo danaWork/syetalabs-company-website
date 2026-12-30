@@ -21,6 +21,7 @@ const navByDivision: Record<Division, { href: string; label: string }[]> = {
     { href: '/finance', label: 'Finance' },
     { href: '/#products', label: 'Products' },
     { href: '/#about', label: 'About' },
+    { href: '/case-studies', label: 'Case studies' },
     { href: 'https://blog.syetalabs.org/', label: 'Insights' },
   ],
   tech: [
@@ -28,6 +29,7 @@ const navByDivision: Record<Division, { href: string; label: string }[]> = {
     { href: '/tech#expertise', label: 'Expertise' },
     { href: '/tech#products', label: 'AI products' },
     { href: '/tech#models', label: 'Engagement models' },
+    { href: '/case-studies', label: 'Case studies' },
     { href: 'https://blog.syetalabs.org/', label: 'Insights' },
   ],
   finance: [
@@ -35,6 +37,7 @@ const navByDivision: Record<Division, { href: string; label: string }[]> = {
     { href: '/finance#lendroots', label: 'LendRoots' },
     { href: '/finance#crowdfunding', label: 'Crowdfunding' },
     { href: '/finance#process', label: 'How we work' },
+    { href: '/case-studies', label: 'Case studies' },
     { href: 'https://blog.syetalabs.org/', label: 'Insights' },
   ],
 };

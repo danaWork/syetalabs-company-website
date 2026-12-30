@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Header from '@/components/Header';
+import { CaseStudyFeature } from '@/sections/CaseStudyFeature';
 import PastClientsSection from '@/sections/PastClientsSection';
 import { ClosingCTA, DarkHero, FeatureGrid, GhostButton, Icon, PrimaryButton, Process, SectionHeading } from '@/sections/blocks';
 import { TeamPanel } from '@/sections/mocks';
@@ -89,6 +90,11 @@ export default function TechPage() {
             lead="Choose a full team, a few specialists, or a fixed-scope build. Every engagement is led by senior people. Need a non-technical team too? We staff marketing, sales, support and back office teams as well."
           />
           <div className="mt-14"><FeatureGrid items={services} /></div>
+        </section>
+
+        <section id="case-study" className="mx-auto max-w-7xl px-5 pb-24 md:pb-32 sm:px-8">
+          <h2 className="mb-10 text-4xl leading-[1.08] font-semibold tracking-[-0.03em] text-ink sm:text-5xl">See our work</h2>
+          <CaseStudyFeature />
         </section>
 
         <section id="expertise" className="bg-paper-deep py-24 md:py-32">
