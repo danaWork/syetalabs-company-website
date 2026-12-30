@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Header from '@/components/Header';
 import { ClosingCTA, DarkHero, FeatureGrid, GhostButton, Icon, PrimaryButton, Process, SectionHeading } from '@/sections/blocks';
+import { CaseStudyFeature } from '@/sections/CaseStudyFeature';
 import { LoanPanel, TeamPanel } from '@/sections/mocks';
 import { CROWDFUNDING_URL, LENDROOTS_URL } from '@/data/company';
 
@@ -113,16 +114,10 @@ export default function FinancePage() {
           <div className="mt-14"><FeatureGrid accent="sky" items={services} /></div>
         </section>
 
-        <section className="bg-paper-deep px-5 py-20 sm:px-8">
-          <div className="mx-auto flex max-w-[76rem] flex-col items-start gap-8 rounded-3xl bg-white p-10 md:flex-row md:items-center md:gap-12">
-            <Image src="/assets/other-companies/download (6).png" alt="LB Finance" width={120} height={120} className="h-24 w-24 shrink-0 object-contain" />
-            <div>
-              <p className="text-[15px] font-medium text-sky-deep">Track record</p>
-              <p className="mt-3 text-2xl leading-snug font-semibold tracking-tight text-ink">
-                Our engineers built a mobile wallet for LB Finance, one of Sri Lanka&apos;s leading finance companies.
-              </p>
-              <p className="mt-3 text-ink-soft">That experience shapes everything we build for lenders today.</p>
-            </div>
+        <section id="case-study" className="bg-paper-deep py-20 md:py-28">
+          <div className="mx-auto max-w-7xl px-5 sm:px-8">
+            <h2 className="mb-10 text-4xl leading-[1.08] font-semibold tracking-[-0.03em] text-ink">Work we have done in finance</h2>
+            <CaseStudyFeature />
           </div>
         </section>
 

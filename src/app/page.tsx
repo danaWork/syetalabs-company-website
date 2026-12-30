@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import { TeamBuilder } from '@/components/interactive';
+import { CaseStudyFeature } from '@/sections/CaseStudyFeature';
 import PastClientsSection from '@/sections/PastClientsSection';
 import { ClosingCTA, DarkHero, GhostButton, Icon, PrimaryButton, Process, SectionHeading, Stats } from '@/sections/blocks';
 import { GroupOverviewPanel } from '@/sections/mocks';
@@ -90,6 +91,12 @@ export default function Home() {
           <p className="mt-6 text-ink-soft">Don&apos;t see your function? Ask us. Chances are we can staff it.</p>
         </section>
 
+        {/* Case study */}
+        <section id="case-study" className="mx-auto max-w-7xl px-5 pb-8 sm:px-8">
+          <h2 className="mb-10 text-4xl leading-[1.08] font-semibold tracking-[-0.03em] text-ink sm:text-5xl">See our work</h2>
+          <CaseStudyFeature />
+        </section>
+
         {/* About */}
         <section id="about" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 md:py-32">
           <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
@@ -101,8 +108,7 @@ export default function Home() {
               <p>
                 Syeta Labs was founded in 2020 with a simple belief: great companies shouldn&apos;t be limited by
                 access to great engineers. Since then we have delivered web, mobile and fintech products for
-                clients in Sri Lanka and abroad, including a mobile wallet for one of the country&apos;s leading
-                finance companies.
+                clients in Sri Lanka and abroad, including the Flutter app for LB CIM, LB Finance&apos;s mobile finance app.
               </p>
               <p>
                 Today we operate as a group with two divisions, Syeta Tech and Syeta Finance, headquartered at the
