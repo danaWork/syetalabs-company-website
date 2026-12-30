@@ -14,6 +14,17 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async redirects() {
+    // The chatbot moved, so links to its old address go to the new one.
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "religious-ai.syetalabs.org" }],
+        destination: "https://wisdom.syetalabs.org/:path*",
+        permanent: false,
+      },
+    ];
+  },
   async rewrites() {
     return [
       {
