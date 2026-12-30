@@ -43,7 +43,7 @@ export function DarkHero({
   aside,
 }: {
   accent?: Accent;
-  eyebrow: string;
+  eyebrow: React.ReactNode;
   title: React.ReactNode;
   lead: string;
   actions: React.ReactNode;

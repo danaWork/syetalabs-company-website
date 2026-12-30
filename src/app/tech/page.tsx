@@ -112,6 +112,8 @@ export default function TechPage() {
         <section id="products" className="relative overflow-hidden bg-night py-24 text-white md:py-32">
           <div className="mx-auto grid px-5 sm:px-8 max-w-7xl items-center gap-16 lg:grid-cols-2">
             <div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/assets/products/syeta-sell-logo-white.svg" alt="" width={187} height={48} className="mb-8 h-12 w-auto" />
               <SectionHeading
                 dark
                 eyebrow="AI products"

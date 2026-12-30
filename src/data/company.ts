@@ -32,6 +32,7 @@ export const products: Product[] = [
     status: 'Free for 14 days',
     body: 'A WhatsApp assistant for online shops. It answers customers in Sinhala, Tamil and English, takes the order and hands over to your staff.',
     href: '/whatsapp',
+    logo: { src: '/assets/products/syeta-sell-mark.png', width: 256, height: 256 },
     icon: 'chat',
     tone: 'leaf',
   },
