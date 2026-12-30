@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { COMPANY } from './LegalPage';
+import { RELIGIOUS_AI_URL } from '@/data/company';
 
 const socials = [
   { href: 'https://web.facebook.com/syetalabsofficial', icon: 'facebook_footer.svg', label: 'Facebook' },
@@ -18,7 +19,7 @@ const columns = [
       { href: '/tech#services', label: 'Staff augmentation' },
       { href: '/tech#services', label: 'Product engineering' },
       { href: '/whatsapp', label: 'Syeta Sell for WhatsApp' },
-      { href: 'https://religious-ai.syetalabs.org/', label: 'Multi-Religious AI Chatbot \u2197' },
+      { href: RELIGIOUS_AI_URL, label: 'Multi-Religious AI Chatbot \u2197' },
     ],
   },
   {
