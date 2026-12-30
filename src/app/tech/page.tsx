@@ -157,9 +157,12 @@ export default function TechPage() {
                 respectfully and side by side. A working example of the AI products our teams design, build and run.
               </p>
             </div>
-            <a href={RELIGIOUS_AI_URL} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-leaf px-7 py-3.5 font-semibold text-night transition hover:bg-white">
-              Try the chatbot <span aria-hidden>&#8599;</span>
-            </a>
+            <div className="flex shrink-0 flex-wrap gap-4">
+              <a href={RELIGIOUS_AI_URL} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-leaf px-7 py-3.5 font-semibold text-night transition hover:bg-white">
+                Try the chatbot <span aria-hidden>&#8599;</span>
+              </a>
+              <GhostButton href="/case-studies/religious-ai">Read the case study</GhostButton>
+            </div>
           </div>
         </section>
 

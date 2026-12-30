@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Header from '@/components/Header';
 import { caseStudies } from '@/data/caseStudies';
+import { Chapter } from '@/sections/CaseStudyChapter';
 import { ClosingCTA } from '@/sections/blocks';
 
 const study = caseStudies.find((s) => s.href === '/case-studies/lb-finance')!;
@@ -37,15 +38,6 @@ const features = [
   ['Gold loan top-ups', 'Top up an existing gold loan from the app.'],
   ['Push notifications', 'Messages sent to the customer’s phone through Firebase.'],
 ];
-
-function Chapter({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section className="grid gap-5 border-t border-line py-12 md:py-16 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
-      <h2 className="text-3xl leading-tight font-semibold tracking-[-0.03em] text-ink">{title}</h2>
-      <div className="max-w-2xl space-y-5 text-lg leading-relaxed text-ink-soft">{children}</div>
-    </section>
-  );
-}
 
 /* The system in layers, with our layer filled in, so credit is clear at a glance. */
 function WhoDidWhat() {
