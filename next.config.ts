@@ -23,6 +23,8 @@ const nextConfig: NextConfig = {
         destination: "https://wisdom.syetalabs.org/:path*",
         permanent: false,
       },
+      // The case study list became the Our work page.
+      { source: "/case-studies", destination: "/our-work", permanent: true },
     ];
   },
   async rewrites() {

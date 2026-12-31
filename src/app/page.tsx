@@ -95,6 +95,9 @@ export default function Home() {
         <section id="case-study" className="mx-auto max-w-7xl px-5 pb-8 sm:px-8">
           <h2 className="mb-10 text-4xl leading-[1.08] font-semibold tracking-[-0.03em] text-ink sm:text-5xl">See our work</h2>
           <CaseStudyFeature />
+          <Link href="/our-work" className="mt-8 inline-block font-semibold text-moss underline decoration-moss/30 underline-offset-4 transition hover:decoration-moss">
+            See all our work
+          </Link>
         </section>
 
         {/* About */}
