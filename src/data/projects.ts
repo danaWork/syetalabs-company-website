@@ -8,7 +8,7 @@ export type Project = {
   link?: { href: string; label: string };
 };
 
-/* Strongest first. The first fills the row on the Our work page and the next two are shown larger. */
+/* Strongest first. The first two fill a row each on the Our work page and the next two are shown larger. */
 export const projects: Project[] = [
   {
     name: 'Techxeed',
@@ -18,6 +18,15 @@ export const projects: Project[] = [
       alt: 'Techxeed home page, with a search box for software and AI services and links to popular searches',
     },
     link: { href: 'https://www.techxeed.com/', label: 'Visit techxeed.com' },
+  },
+  {
+    name: 'WorkSuite',
+    summary: 'A business platform from Livezen Technologies that keeps sales, stock, accounts, HR, email and point of sale in one system. Our work on it included the data visualisations.',
+    image: {
+      src: '/assets/projects/worksuite.webp',
+      alt: 'WorkSuite home page, showing its business apps and a point of sale screen beside a café worker',
+    },
+    link: { href: 'https://worksuitecloud.com/', label: 'Visit worksuitecloud.com' },
   },
   {
     name: 'University of Sri Saddhamma',
