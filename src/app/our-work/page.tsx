@@ -33,7 +33,7 @@ export default function OurWorkPage() {
         <section className="mx-auto max-w-7xl px-5 pt-24 sm:px-8 md:pt-32">
           <h2 className="text-4xl leading-[1.08] font-semibold tracking-[-0.03em] text-ink sm:text-5xl">More projects</h2>
           <div className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-6">
-            {projects.map((p, i) => <ProjectCard key={p.name} project={p} large={i < 2} />)}
+            {projects.map((p, i) => <ProjectCard key={p.name} project={p} size={i < 2 ? 'wide' : i < 4 ? 'large' : 'small'} />)}
           </div>
         </section>
         <ClosingCTA topic="build" title="Have a project in mind?" lead="Tell us what you want to build or improve. You'll speak directly with our founder." />
