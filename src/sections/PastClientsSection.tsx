@@ -6,6 +6,7 @@ const companies = [
   { name: 'HungerLink', logo: 'hunger.png' },
   { name: 'BooleanLabs', logo: 'noolean.png' },
   { name: 'SilverLeap', logo: 'silver.png' },
+  { name: 'Marx', logo: 'marx.svg' },
 ];
 
 export default function PastClientsSection({ label = 'Trusted by teams at' }: { label?: string }) {
