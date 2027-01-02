@@ -1,15 +1,24 @@
 export type Project = {
   name: string;
   summary: string;
-  builtWith: string;
+  builtWith?: string;
   image: { src: string; alt: string };
   /* Which edge of the picture to keep when the card crops it. */
   position?: string;
   link?: { href: string; label: string };
 };
 
-/* Strongest first. The first two are shown larger on the Our work page. */
+/* Strongest first. The first fills the row on the Our work page and the next two are shown larger. */
 export const projects: Project[] = [
+  {
+    name: 'Techxeed',
+    summary: 'A UK marketplace for software and AI products. We built the web app and an admin dashboard with data visualisations, and have done most of the company’s outsourced work.',
+    image: {
+      src: '/assets/projects/techxeed.webp',
+      alt: 'Techxeed home page, with a search box for software and AI services and links to popular searches',
+    },
+    link: { href: 'https://www.techxeed.com/', label: 'Visit techxeed.com' },
+  },
   {
     name: 'University of Sri Saddhamma',
     summary: 'The website for the Buddhist Institute of Higher Education and Research, with a page for each of its diploma courses.',
